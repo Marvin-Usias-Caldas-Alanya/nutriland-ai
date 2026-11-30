@@ -1,6 +1,13 @@
 # Registro de cambios
 
-El formato se inspira en Keep a Changelog. La aplicación pública corresponde al commit `02baacd`. La etiqueta `v1.0.0` todavía no existe.
+El formato se inspira en Keep a Changelog. La aplicación publicada y la etiqueta `v1.0.0` corresponden al commit `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`. Un commit posterior de documentación en `develop` no mueve esa etiqueta ni cambia el despliegue.
+
+## [Sin publicar en Vercel] — documentación posterior a v1.0.0 — 2026-11-30
+
+### Documentado
+
+- El paquete técnico, el índice maestro y el registro de evidencias quedan alineados con el commit etiquetado.
+- La etiqueta no se mueve por este cambio documental.
 
 ## [Sin publicar] — corrección posterior a `02baacd` — 2026-11-30
 

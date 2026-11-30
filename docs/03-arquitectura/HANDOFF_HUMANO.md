@@ -26,7 +26,7 @@ stateDiagram-v2
   AI_RESUMED --> AI_ACTIVE
 ```
 
-`claim_conversation` toma la fila en cola, impide otra asignación activa y pasa a `HUMAN_ACTIVE`. Durante ese estado, la función rechaza un mensaje del asistente visible para el cliente. La sugerencia del copiloto queda en `copilot_suggestions` y no se envía sola.
+`claim_conversation` toma la fila en cola, impide otra asignación activa y pasa a `HUMAN_ACTIVE`. Durante ese estado, la función rechaza un mensaje del asistente visible para el cliente. La sugerencia del copiloto queda en `copilot_suggestions` y no se envía sola. El diagrama muestra el recorrido principal. `private.conversation_transition_allowed` también permite cerrar desde varios estados, devolver `HANDOFF_REQUESTED` a `AI_ACTIVE` y pasar de `RESOLVED` a `AI_RESUMED`.
 
 La bandeja está en `/equipo/bandeja`. Si no hay personal, la solicitud permanece en `QUEUED`. No se muestra un tiempo de espera inventado.
 

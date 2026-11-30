@@ -14,12 +14,12 @@
 
 Aplicar prácticas alineadas con OWASP: validación de servidor, consultas parametrizadas, prevención de XSS, CORS con orígenes explícitos, mínimo privilegio, RLS y ausencia de contraseñas o tokens en los registros.
 
-## Pendiente de validación
+## Comprobado en la versión etiquetada
 
-- Políticas RLS, porque todavía no hay tablas.
-- Configuración de Auth, callbacks y CORS del proyecto alojado.
-- Límites de solicitud y presupuesto del proveedor de IA.
-- Análisis SonarQube y pruebas de seguridad ejecutadas. El directorio `tests/security/` está reservado.
+- 56 tablas públicas tienen RLS. El detalle está en `docs/04-base-datos/POLITICAS_RLS.md`.
+- El propietario configuró Site URL `https://nutriland-ai.vercel.app` y las cuatro redirecciones registradas en `docs/12-despliegue/GUIA_DESPLIEGUE.md`.
+- Gemini solo atiende cuentas controladas y tiene cuota horaria. La protección de contraseñas filtradas de Supabase Auth no está disponible en el plan gratuito usado y no se contrató.
+- SonarQube del commit `0bf604d` aprobó el Quality Gate. Esa lectura no sustituye una auditoría de seguridad. No hay una suite en `tests/security/`.
 
 ## Reporte
 

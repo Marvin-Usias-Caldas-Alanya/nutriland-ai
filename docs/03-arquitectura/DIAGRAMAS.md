@@ -77,7 +77,7 @@ flowchart LR
   supabase --> gemini
 ```
 
-`main` y Vercel todavía no contienen esta versión. Gemini solo lo llama la función `assistant`.
+`v1.0.0` está en `main` y en https://nutriland-ai.vercel.app/. Gemini solo lo llama la función `assistant`. Las transiciones completas, incluidas las que llegan a `CLOSED`, están en `private.conversation_transition_allowed`.
 
 ## Handoff
 

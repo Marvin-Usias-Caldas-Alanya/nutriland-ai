@@ -32,4 +32,4 @@ npm run test:e2e
 
 ## Publicado
 
-https://nutriland-ai.vercel.app/ sirve el commit `02baacd`. La función `assistant` sigue en Supabase. Deno no está instalado en la máquina de desarrollo, así que el adaptador de la función no tiene LCOV.
+https://nutriland-ai.vercel.app/ sirve el commit `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`, etiqueta `v1.0.0`. La función `assistant` sigue en Supabase. Deno no está instalado en la máquina de desarrollo, así que el adaptador de la función no tiene LCOV. La instalación local está en el `README.md`. No hay un manual de mantenimiento aparte.

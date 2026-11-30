@@ -2,7 +2,7 @@
 
 Sistema web empresarial para Nutriland Sport. Forma parte de una investigación universitaria de Ingeniería de Sistemas e Informática sobre un sistema híbrido de inteligencia artificial y transferencia a atención humana para redes sociales y ventas.
 
-La aplicación pública es https://nutriland-ai.vercel.app/, commit `02baacd28566e07d3e88db52fd8e1653efbc596f`. La etiqueta `v1.0.0` queda pendiente de una corrección de textos que todavía no está desplegada. La existencia importada sigue sin registrar. No hay búsqueda vectorial ni publicación automática en redes. Esta demostración académica no equivale a un sistema comercial completamente validado.
+La aplicación pública es https://nutriland-ai.vercel.app/, etiqueta `v1.0.0`, commit `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`. La existencia importada sigue sin registrar. No hay búsqueda vectorial ni publicación automática en redes. Esta demostración académica no equivale a un sistema comercial completamente validado. El punto de entrada para la tesis es `docs/09-investigacion/PAQUETE_TECNICO.md`.
 
 ## Confirmado
 
@@ -10,12 +10,12 @@ La aplicación pública es https://nutriland-ai.vercel.app/, commit `02baacd2856
 - Contrato compartido en `shared/`.
 - Supabase en `backend/supabase/`, con 27 migraciones aplicadas al proyecto `kcqnainnntrnmyoqvyna`.
 - Calidad local: ESLint, Prettier, Vitest, Testing Library, Playwright y configuración de SonarQube.
-- El análisis de SonarQube de `main` sobre `02baacd` aprobó el Quality Gate el 2026-11-30. No cubre commits posteriores.
+- El análisis de SonarQube de `main` sobre `0bf604d` aprobó el Quality Gate el 2026-11-30T19:53:30Z. La cobertura global fue 83.2 % y la cobertura nueva 83.3 %. No es la cobertura de líneas de Vitest.
 
-## Pendiente
+## Pendiente de la investigación, fuera de esta entrega
 
-- Autorizar la fusión de la corrección de textos del panel y, tras el despliegue, crear la etiqueta `v1.0.0`.
 - Registro real de existencias y embeddings de conocimiento.
+- Observación académica de la intervención. No forma parte del software etiquetado.
 
 ## Requisitos locales
 

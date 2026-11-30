@@ -2,7 +2,7 @@
 
 ## Confirmado en la fase 03
 
-El 2026-11-30 la CLI aplicó 11 migraciones al proyecto `kcqnainnntrnmyoqvyna`. Una consulta real contó 55 tablas en `public`, 55 con RLS, 103 políticas, 14 funciones en `private`, 29 disparadores públicos, 104 índices y las extensiones `pgcrypto` y `vector`, entre otras del proveedor. El 2026-11-30 se importaron 237 productos publicados desde la Store API. No tienen existencias contadas.
+El 2026-11-30 la CLI aplicó 11 migraciones al proyecto `kcqnainnntrnmyoqvyna`. Una consulta real contó 55 tablas en `public`, 55 con RLS, 103 políticas, 14 funciones en `private`, 29 disparadores públicos, 104 índices y las extensiones `pgcrypto` y `vector`, entre otras del proveedor. El 2026-11-30 se importaron 237 productos publicados desde la Store API. No tienen existencias contadas. El cierre de `v1.0.0` verificó después 56 tablas públicas, las 56 con RLS y 27 migraciones. Este cierre no volvió a enumerar cada nombre.
 
 ## Diseño de la fase 02
 
