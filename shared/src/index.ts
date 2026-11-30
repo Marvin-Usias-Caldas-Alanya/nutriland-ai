@@ -37,6 +37,9 @@ export {
 export type { ConversationStatus, HandoffCategory } from "./conversations/lifecycle.ts";
 export { AI_ASSISTANT_CODES, AI_TOOL_NAMES, toolChangesState } from "./ai/tools.ts";
 export type { AiAssistantCode, AiToolName } from "./ai/tools.ts";
+export { ASSISTANT_TOOLS, decideBeforeModel, minimizeForModel, toolAllowed } from "./ai/policy.ts";
+export { orchestrate, ProviderLimitError, ProviderUnavailableError } from "./ai/orchestrator.ts";
+export type { OrchestratorResult } from "./ai/orchestrator.ts";
 export {
   DATA_ORIGINS,
   MEASUREMENT_EVENT_TYPES,
