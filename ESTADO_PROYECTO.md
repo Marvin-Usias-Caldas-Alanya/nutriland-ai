@@ -3,7 +3,7 @@
 - Fase activa: 08, entrega de la versión 1.0.0, el 2026-11-30. El pull request #1 está abierto y sin fusionar. Vercel todavía no tiene una URL pública verificada.
 - Fases 01 y 02: cerradas en local y conservadas en el commit `93f240b` de `main`.
 - Rama de trabajo: `develop`.
-- Supabase: proyecto `kcqnainnntrnmyoqvyna`, 26 migraciones aplicadas. La última es `20261130160000_revoke_anonymous_execute.sql`. No se ejecutó `db reset`.
+- Supabase: proyecto `kcqnainnntrnmyoqvyna`, 27 migraciones aplicadas. La última es `20261130180000_business_indicators_search_path.sql`. No se ejecutó `db reset`.
 - Edge Function desplegada: `assistant`. La clave `GEMINI_API_KEY` ya existía y no se volvió a crear ni se mostró.
 - Despliegue de la aplicación web: no realizado.
 - SonarQube Cloud: los secretos `SONAR_TOKEN` y `SONAR_HOST_URL` ya están en GitHub. Su análisis todavía no se ha comprobado. El plan gratuito documentado solo analiza `main` y los pull requests hacia `main`.
@@ -69,6 +69,19 @@
 - `anon` solo puede ejecutar las siete funciones públicas del catálogo. `authenticated` conserva `place_order` y `search_products`.
 - Las siete incidencias críticas de SonarQube son complejidad cognitiva. No son bugs ni vulnerabilidades. No se refactorizó el código para el despliegue.
 - El pull request #1 está `mergeable` y `clean`. `main` sigue en `93f240b`. No se fusionó ni se etiquetó `v1.0.0`.
+
+## Comprobado en el ajuste previo al despliegue
+
+- La cuenta `74020389@continental.edu.pe` está confirmada, activa y conserva el rol `administrator`. No se cambió su contraseña. Queda 1 administrador activo.
+- El rol `administrator` del administrador fixture quedó revocado. La cuenta sigue existiendo, con el rol `customer`. Siguen 1 empleado fixture y 3 clientes fixture, contando el rol `customer` de esas cuentas. No se borraron ventas ni existencias de prueba.
+- `commercial_summary()` sin el filtro devuelve 237 publicados, 237 registrados, 0 unidades, 0 ventas y 0 pagos verificados. Excluye 1 venta y 4 unidades fixture. Con `p_include_fixtures` true, un administrador vuelve a ver 238 registrados, 4 unidades, S/ 10.00 en ventas y S/ 10.00 verificados.
+- `search_products('creatina de 300 g')` devolvió total 9, 8 presentaciones de 300 g, 0 de 1000 g y 9 existencias `unknown`.
+- Las cinco funciones privadas que tenían `search_path` mutable quedaron con `search_path` definido: `assert_origin`, `effective_unit_price`, `require_commercial_write`, `require_conversation_server` y `require_order_transition_function`.
+- Un alta o cambio de correo hacia `@nutriland.invalid` hecho por el servicio público de Auth queda rechazado con `fixture_domain_closed`. Las cuentas fixture ya creadas siguen pudiendo llamar a Gemini. `AI_ALLOWED_EMAILS` no se modificó.
+- La protección de contraseñas filtradas de Supabase Auth exige el plan Pro o superior, según la documentación oficial de contraseñas y la tabla de precios consultadas el 2026-11-30. No se contrató.
+- La función `assistant` no se volvió a desplegar. La búsqueda que ya ejecuta quedó corregida en PostgreSQL.
+- `npm run check` terminó con código 0. Vitest: 13 archivos, 77 pruebas, 0 fallos. Líneas 92.70 % (1423/1535), sentencias 86.88 % (1530/1761), ramas 71.98 % (1020/1417), funciones 90.78 % (463/510). Playwright: 8 pruebas, 0 fallos, 11.8 s. Índice de producción 241.98 kB, gzip 74.69 kB.
+- Vercel no se desplegó. `main` no se fusionó.
 
 ## Comprobado en la fase 05
 

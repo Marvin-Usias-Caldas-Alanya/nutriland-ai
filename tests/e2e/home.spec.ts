@@ -63,7 +63,7 @@ test("una cuenta de prueba entra al espacio que corresponde a su rol", async ({ 
   await expect(page.getByRole("heading", { name: "Espacio del cliente" })).toBeVisible();
 });
 
-test("un administrador de prueba abre el resumen comercial", async ({ page }) => {
+test("la cuenta fixture ya no abre el panel administrativo", async ({ page }) => {
   test.skip(
     !process.env.E2E_ADMINISTRATOR_EMAIL || !process.env.E2E_ADMINISTRATOR_PASSWORD,
     "sin cuenta local",
@@ -74,7 +74,8 @@ test("un administrador de prueba abre el resumen comercial", async ({ page }) =>
   await page.getByLabel("Contraseña").fill(process.env.E2E_ADMINISTRATOR_PASSWORD ?? "");
   await page.getByRole("button", { name: "Ingresar" }).click();
 
-  await expect(page).toHaveURL(/\/admin$/);
-  await expect(page.getByRole("heading", { name: "Resumen comercial" })).toBeVisible();
-  await expect(page.getByText("Variantes sin existencia")).toBeVisible();
+  await expect(page).toHaveURL(/\/cliente$/);
+  await page.goto("/admin");
+  await expect(page).toHaveURL(/\/cliente$/);
+  await expect(page.getByRole("heading", { name: "Resumen comercial" })).toHaveCount(0);
 });

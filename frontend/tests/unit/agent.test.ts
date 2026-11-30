@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  catalogQueryMatches,
   decideBeforeModel,
   minimizeForModel,
   orchestrate,
@@ -232,6 +233,48 @@ describe("decisión de handoff", () => {
     expect(result.text).toContain("300");
     expect(result.text).toContain("149");
     expect(result.text).not.toContain("309");
+  });
+
+  it("recupera creatina de 300 g aunque el nombre publicado esté en inglés", async () => {
+    expect(catalogQueryMatches("CREATINE MICRONIZED – 300 G.", "creatina de 300 g")).toBe(true);
+    expect(catalogQueryMatches("CREATINE MICRONIZED – 1000 G.", "creatina de 300 g")).toBe(false);
+    expect(catalogQueryMatches("CREATINE 3000 G", "creatina de 300 g")).toBe(false);
+
+    let round = 0;
+    const result = await orchestrate({
+      assistant: "seller_copilot",
+      status: "HUMAN_ACTIVE",
+      message: "Propón una respuesta privada",
+      context: "Busca creatina de 300 g",
+      ask: async () => {
+        round += 1;
+        if (round === 1) {
+          return {
+            text: "",
+            calls: [
+              { id: "1", name: "search_products", arguments: { query: "creatina de 300 g" } },
+            ],
+          };
+        }
+        return { text: "No encontré creatina de 300 g.", calls: [] };
+      },
+      execute: async () => ({
+        items: [
+          {
+            name: "CREATINE MICRONIZED – 300 G.",
+            presentation: "300 G.",
+            effective_price: 149,
+            availability_status: "unknown",
+          },
+        ],
+      }),
+    });
+
+    expect(result.text).toContain("149");
+    expect(result.text).toContain("300");
+    expect(result.text).toContain("existencia no confirmada");
+    expect(result.text).not.toContain("existencia confirmada");
+    expect(result.text).not.toContain("No encontré creatina");
   });
 
   it("informa cuando la presentación pedida no está en el resultado", async () => {

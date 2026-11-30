@@ -114,7 +114,16 @@ export async function orchestrate(input: {
       providerCalls += 1;
       pending = [];
       if (response.calls.length === 0) {
-        return done(response.text, providerCalls, records, staffOnly);
+        return done(
+          reconcileCatalogDenial(
+            response.text,
+            records,
+            `${input.context ?? ""}\n${input.message}`,
+          ),
+          providerCalls,
+          records,
+          staffOnly,
+        );
       }
 
       for (const call of response.calls) {
@@ -233,13 +242,92 @@ function presentationToken(text: string): { amount: string; unit: string } | nul
   return null;
 }
 
+const SEARCH_STOPWORDS = new Set([
+  "de",
+  "del",
+  "la",
+  "el",
+  "los",
+  "las",
+  "un",
+  "una",
+  "en",
+  "con",
+  "por",
+  "para",
+  "y",
+  "o",
+  "que",
+  "su",
+  "sus",
+  "g",
+  "gr",
+  "kg",
+  "ml",
+  "l",
+]);
+
+export function foldCatalogText(value: string): string {
+  return value
+    .toLowerCase()
+    .replaceAll("á", "a")
+    .replaceAll("é", "e")
+    .replaceAll("í", "i")
+    .replaceAll("ó", "o")
+    .replaceAll("ú", "u")
+    .replaceAll("ü", "u")
+    .replaceAll("creatina", "creatine")
+    .replaceAll("proteina", "protein");
+}
+
+export function containsAmount(haystack: string, amount: string): boolean {
+  let cursor = 0;
+  while (cursor < haystack.length) {
+    const found = haystack.indexOf(amount, cursor);
+    if (found < 0) return false;
+    const before = found === 0 ? "" : haystack[found - 1];
+    const after = haystack[found + amount.length] ?? "";
+    const beforeDigit = before >= "0" && before <= "9";
+    const afterDigit = after >= "0" && after <= "9";
+    if (!beforeDigit && !afterDigit) return true;
+    cursor = found + 1;
+  }
+  return false;
+}
+
+function isDigits(token: string): boolean {
+  if (token.length === 0) return false;
+  for (const letter of token) {
+    if (letter < "0" || letter > "9") return false;
+  }
+  return true;
+}
+
+export function catalogQueryMatches(haystack: string, query: string): boolean {
+  const foldedHaystack = foldCatalogText(haystack);
+  let cleaned = "";
+  const foldedQuery = foldCatalogText(query);
+  for (const letter of foldedQuery) {
+    const word = (letter >= "a" && letter <= "z") || (letter >= "0" && letter <= "9");
+    cleaned += word ? letter : " ";
+  }
+  const tokens = cleaned
+    .trim()
+    .split(" ")
+    .filter((token) => token.length >= 2 && !SEARCH_STOPWORDS.has(token));
+  if (tokens.length === 0) return true;
+  return tokens.every((token) =>
+    isDigits(token) ? containsAmount(foldedHaystack, token) : foldedHaystack.includes(token),
+  );
+}
+
 function matchesPresentation(
   item: Record<string, unknown>,
   token: { amount: string; unit: string },
 ) {
-  const haystack = `${item.name ?? ""} ${item.presentation ?? ""}`.toLowerCase();
+  const haystack = foldCatalogText(`${item.name ?? ""} ${item.presentation ?? ""}`);
   const unit = token.unit.startsWith("unidad") ? "unidad" : token.unit;
-  return haystack.includes(token.amount) && haystack.includes(unit);
+  return containsAmount(haystack, token.amount) && haystack.includes(unit);
 }
 
 function plain(value: unknown): string {
@@ -255,7 +343,13 @@ function describeItem(item: Record<string, unknown>): string {
   const price = plain(item.effective_price ?? item.price_pen ?? item.pricePen) || "no informado";
   const availability =
     typeof item.availability_status === "string" ? item.availability_status : "unknown";
-  return `${name}${presentation}. Precio publicado: ${price} PEN. Existencia: ${availability}.`;
+  const stock =
+    availability === "in_stock"
+      ? "publicado; existencia confirmada"
+      : availability === "out_of_stock"
+        ? "publicado; sin existencia"
+        : "publicado; existencia no confirmada";
+  return `${name}${presentation}. Precio publicado: ${price} PEN. ${stock}.`;
 }
 
 function describeTool(output: unknown, request: string): string {
@@ -281,6 +375,15 @@ function describeTool(output: unknown, request: string): string {
     return `Productos publicados: ${plain(record.publishedProducts)}. Ventas empresariales: ${plain(record.salesCount)}. Pruebas excluidas: ${plain(record.fixtureSalesExcluded) || "0"}.`;
   }
   return "";
+}
+
+function reconcileCatalogDenial(text: string, records: ToolRecord[], request: string): string {
+  if (!/no encontr|no hay|no ubiq|no localic/i.test(text)) return text;
+  const recovered = records
+    .filter((record) => record.status === "succeeded" && record.name === "search_products")
+    .map((record) => describeTool(record.output, request))
+    .find((item) => item.length > 0 && !item.startsWith("No encontré"));
+  return recovered ?? text;
 }
 
 function staffSuggestion(records: ToolRecord[], request: string): string {

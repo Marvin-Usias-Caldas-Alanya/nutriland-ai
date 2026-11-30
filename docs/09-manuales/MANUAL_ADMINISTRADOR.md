@@ -2,15 +2,7 @@
 
 ## Cuenta humana
 
-El correo autorizado es `74020389@continental.edu.pe`. El 2026-11-30 Supabase aceptó el envío de un código de acceso y `private.grant_administrator` le asignó el rol `administrator`. También conserva el rol `customer` que crea el alta automática. La cuenta todavía no está confirmada.
-
-Para definir la contraseña:
-
-1. Abre el mensaje de Supabase en ese correo. No compartas el enlace ni el código.
-2. Si el enlace abre `localhost`, ejecuta `npm run dev` en este repositorio y completa el acceso en `http://127.0.0.1:5173`.
-3. Entra a `/actualizar-contrasena` y elige la contraseña. No la escribas en el repositorio ni en el chat.
-4. Cierra la sesión y vuelve a entrar en `/ingresar`.
-5. Abre `/admin`. Si la pantalla no es el panel, el rol no quedó activo.
+El correo autorizado es `74020389@continental.edu.pe`. El 2026-11-30 la cuenta quedó confirmada y activa, con el rol `administrator`, y el propietario ingresó a `/admin`. También conserva el rol `customer` que crea el alta automática. La contraseña no está en el repositorio.
 
 El registro público crea clientes. No crea administradores. Retirar el último administrador activo produce el error `last_administrator`.
 
@@ -20,8 +12,12 @@ El panel reúne productos, inventario, pedidos, ventas, clientes, promociones, m
 
 ## Cuentas de prueba
 
-Siguen un administrador, un empleado y un cliente de prueba del dominio `@nutriland.invalid`. Sus contraseñas no están en el repositorio. No se retiran hasta comprobar el ingreso humano a `/admin`.
+Siguen un empleado y un cliente de prueba del dominio `@nutriland.invalid`. La cuenta que era administradora de prueba conserva solo el rol `customer`. Sus contraseñas no están en el repositorio. Los pedidos, ventas y existencias de prueba no se borraron.
+
+El resumen comercial, las ventas, los pagos, el inventario y la exportación omiten los productos cuyo nombre empieza por `FIXTURE`. Un administrador puede marcar «Incluir datos de prueba» para verlos.
 
 ## Gemini
 
-Solo las cuentas `@nutriland.invalid` y el correo institucional pueden llamar al modelo. La clave permanece en los secretos de Supabase.
+Las cuentas fixture ya creadas y el correo institucional pueden llamar al modelo. Un registro nuevo no puede usar `@nutriland.invalid`. La clave permanece en los secretos de Supabase.
+
+La revisión de contraseñas filtradas de Supabase Auth está documentada para el plan Pro o superior. Este proyecto permanece en el plan gratuito y no contrata ese servicio.

@@ -1,14 +1,25 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 
 import { commerceMessage } from "@/features/commerce/commerce-client.ts";
 import { formatPen } from "@/features/catalog/catalog-service.ts";
+import { useAuth } from "@/features/auth/use-auth.ts";
 
 import { listPayments, listSales, reviewPayment } from "../admin-service.ts";
+import { FixtureDataFilter } from "./FixtureDataFilter.tsx";
 
 export function AdminSalesPage() {
+  const auth = useAuth();
+  const [includeFixtures, setIncludeFixtures] = useState(false);
   const queryClient = useQueryClient();
-  const sales = useQuery({ queryKey: ["sales"], queryFn: listSales });
-  const payments = useQuery({ queryKey: ["payments"], queryFn: listPayments });
+  const sales = useQuery({
+    queryKey: ["sales", includeFixtures],
+    queryFn: () => listSales(includeFixtures),
+  });
+  const payments = useQuery({
+    queryKey: ["payments", includeFixtures],
+    queryFn: () => listPayments(includeFixtures),
+  });
   const review = useMutation({
     mutationFn: ({ id, status }: { id: string; status: "verified" | "rejected" }) =>
       reviewPayment(id, status),
@@ -33,13 +44,18 @@ export function AdminSalesPage() {
     <section className="grid gap-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-2xl font-semibold">Ventas</h1>
-        <button
-          type="button"
-          className="rounded-lg border border-border px-3 py-2 text-sm"
-          onClick={exportSummary}
-        >
-          Exportar resumen interno
-        </button>
+        <div className="flex flex-wrap items-center gap-3">
+          {auth.roles.includes("administrator") ? (
+            <FixtureDataFilter checked={includeFixtures} onChange={setIncludeFixtures} />
+          ) : null}
+          <button
+            type="button"
+            className="rounded-lg border border-border px-3 py-2 text-sm"
+            onClick={exportSummary}
+          >
+            Exportar resumen interno
+          </button>
+        </div>
       </div>
       {sales.data?.length === 0 ? <p role="status">No hay ventas registradas.</p> : null}
       <ul className="grid gap-2">

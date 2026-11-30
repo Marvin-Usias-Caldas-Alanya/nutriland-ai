@@ -44,7 +44,12 @@ export {
   reviewMarketingDraft,
   toolAllowed,
 } from "./ai/policy.ts";
-export { orchestrate, ProviderLimitError, ProviderUnavailableError } from "./ai/orchestrator.ts";
+export {
+  catalogQueryMatches,
+  orchestrate,
+  ProviderLimitError,
+  ProviderUnavailableError,
+} from "./ai/orchestrator.ts";
 export { handleAssistantRequest } from "./ai/http.ts";
 export type { AssistantDatabase, AssistantQuery } from "./ai/http.ts";
 export {

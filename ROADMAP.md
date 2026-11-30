@@ -40,7 +40,7 @@ Estado: el 2026-11-30 el pull request #1 aprobó el Quality Gate en el commit `4
 
 ## Fase 08 — Publicación
 
-Estado: preparada el 2026-11-30. El administrador humano tiene el rol y falta que confirme su contraseña. El pull request #1 no se fusionó. Vercel no tiene URL verificada.
+Estado: preparada el 2026-11-30. El administrador humano está confirmado y entró a `/admin`. El administrador fixture ya no tiene ese rol. El pull request #1 no se fusionó. Vercel no tiene URL verificada.
 
 ## Fase posterior — Evidencia de la intervención
 

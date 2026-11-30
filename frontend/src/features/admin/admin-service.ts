@@ -37,12 +37,41 @@ export type CommercialSummary = {
   recordedSalesTotal: number;
   verifiedSalesTotal: number;
   pendingPayments: number;
+  fixtureUnitsExcluded?: number;
+  fixtureSalesExcluded?: number;
+  fixturesIncluded?: boolean;
 };
 
-export async function loadCommercialSummary(): Promise<CommercialSummary> {
+export function includesFixtureProduct(row: unknown): boolean {
+  const names: string[] = [];
+  collectProductNames(row, names, "");
+  return names.some((name) => name.trim().toLowerCase().startsWith("fixture"));
+}
+
+function collectProductNames(value: unknown, names: string[], parentKey: string): void {
+  if (Array.isArray(value)) {
+    for (const item of value) collectProductNames(item, names, parentKey);
+    return;
+  }
+  if (!value || typeof value !== "object") return;
+  const record = value as Record<string, unknown>;
+  if (parentKey === "products" && typeof record.name === "string") names.push(record.name);
+  for (const [key, nested] of Object.entries(record)) {
+    if (nested && typeof nested === "object") collectProductNames(nested, names, key);
+  }
+}
+
+function omitFixtureRows<T>(rows: T[] | null, includeFixtures: boolean): T[] {
+  if (includeFixtures) return rows ?? [];
+  return (rows ?? []).filter((row) => !includesFixtureProduct(row));
+}
+
+export async function loadCommercialSummary(includeFixtures = false): Promise<CommercialSummary> {
   const client = getCommerceClient();
   if (!client) throw new Error("catalog_unavailable");
-  return callCommerce<CommercialSummary>(client, "commercial_summary");
+  return callCommerce<CommercialSummary>(client, "commercial_summary", {
+    p_include_fixtures: includeFixtures,
+  });
 }
 
 export async function recordStockEntry(input: z.infer<typeof inventoryMovementSchema>) {
@@ -57,40 +86,44 @@ export async function recordStockEntry(input: z.infer<typeof inventoryMovementSc
   });
 }
 
-export async function listBalances() {
+export async function listBalances(includeFixtures = false) {
   const client = getCommerceClient();
   if (!client) throw new Error("catalog_unavailable");
   const { data, error } = await client
     .from("inventory_balances")
-    .select("id,quantity_on_hand,reorder_level,variant_id")
+    .select("id,quantity_on_hand,reorder_level,variant_id,product_variants(products(name))")
     .order("updated_at", { ascending: false })
     .limit(40);
   if (error) throw error;
-  return data;
+  return omitFixtureRows(data, includeFixtures);
 }
 
-export async function listSales() {
+export async function listSales(includeFixtures = false) {
   const client = getCommerceClient();
   if (!client) throw new Error("catalog_unavailable");
   const { data, error } = await client
     .from("sales")
-    .select("id,total_pen,recorded_at,order_id,customer_id")
+    .select(
+      "id,total_pen,recorded_at,order_id,customer_id,sale_items(product_variants(products(name)))",
+    )
     .order("recorded_at", { ascending: false })
     .limit(40);
   if (error) throw error;
-  return data;
+  return omitFixtureRows(data, includeFixtures);
 }
 
-export async function listPayments() {
+export async function listPayments(includeFixtures = false) {
   const client = getCommerceClient();
   if (!client) throw new Error("catalog_unavailable");
   const { data, error } = await client
     .from("payment_records")
-    .select("id,amount_pen,method,status,reference_note,order_id")
+    .select(
+      "id,amount_pen,method,status,reference_note,order_id,orders(order_items(product_variants(products(name)))),sales(sale_items(product_variants(products(name))))",
+    )
     .order("created_at", { ascending: false })
     .limit(40);
   if (error) throw error;
-  return data;
+  return omitFixtureRows(data, includeFixtures);
 }
 
 export async function reviewPayment(paymentId: string, status: "verified" | "rejected") {

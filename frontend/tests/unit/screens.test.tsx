@@ -12,6 +12,7 @@ import {
   listCustomers,
   listPayments,
   listProfilesForAdmin,
+  includesFixtureProduct,
   listSales,
   loadCommercialSummary,
   recordCounterSale,
@@ -361,6 +362,17 @@ beforeEach(() => {
   Object.defineProperty(navigator, "clipboard", {
     configurable: true,
     value: { writeText: vi.fn(async () => undefined) },
+  });
+});
+
+describe("separación de fixtures", () => {
+  it("excluye solo el producto anidado cuyo nombre empieza por FIXTURE", () => {
+    expect(
+      includesFixtureProduct({
+        sale_items: [{ product_variants: { products: { name: "FIXTURE fase 06" } } }],
+      }),
+    ).toBe(true);
+    expect(includesFixtureProduct({ name: "Creatina", reference_note: "FIXTURE" })).toBe(false);
   });
 });
 

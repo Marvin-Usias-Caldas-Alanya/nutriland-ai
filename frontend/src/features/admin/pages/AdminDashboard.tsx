@@ -1,27 +1,41 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 
 import { commerceMessage } from "@/features/commerce/commerce-client.ts";
 import { formatPen } from "@/features/catalog/catalog-service.ts";
+import { useAuth } from "@/features/auth/use-auth.ts";
 
 import { loadCommercialSummary } from "../admin-service.ts";
+import { FixtureDataFilter } from "./FixtureDataFilter.tsx";
 
 const SalesChart = lazy(() =>
   import("./SalesChart.tsx").then((module) => ({ default: module.SalesChart })),
 );
 
 export function AdminDashboard() {
-  const summary = useQuery({ queryKey: ["commercial-summary"], queryFn: loadCommercialSummary });
+  const auth = useAuth();
+  const [includeFixtures, setIncludeFixtures] = useState(false);
+  const summary = useQuery({
+    queryKey: ["commercial-summary", includeFixtures],
+    queryFn: () => loadCommercialSummary(includeFixtures),
+  });
   const data = summary.data;
+  const excludedSales = data?.fixtureSalesExcluded ?? 0;
+  const excludedUnits = data?.fixtureUnitsExcluded ?? 0;
 
   return (
     <section className="grid gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold">Resumen comercial</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Cifras calculadas con los registros actuales. Las existencias desconocidas no se cuentan
-          como cero.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold">Resumen comercial</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Cifras calculadas con los registros actuales. Las existencias desconocidas no se cuentan
+            como cero. Los productos de prueba FIXTURE quedan fuera de estos indicadores.
+          </p>
+        </div>
+        {auth.roles.includes("administrator") ? (
+          <FixtureDataFilter checked={includeFixtures} onChange={setIncludeFixtures} />
+        ) : null}
       </div>
       {summary.isLoading ? <p role="status">Cargando indicadores…</p> : null}
       {summary.isError ? <p role="status">{commerceMessage(summary.error)}</p> : null}
@@ -39,6 +53,12 @@ export function AdminDashboard() {
             <Metric label="Pagos verificados" value={formatPen(data.verifiedSalesTotal)} />
             <Metric label="Pagos pendientes" value={String(data.pendingPayments)} />
           </dl>
+          {excludedSales > 0 || excludedUnits > 0 ? (
+            <p className="text-sm text-muted-foreground" role="status">
+              Quedaron fuera {excludedSales} ventas y {excludedUnits} unidades de prueba. Esos
+              registros se conservan.
+            </p>
+          ) : null}
           <Suspense fallback={<p role="status">Cargando gráfico…</p>}>
             <SalesChart
               placed={data.ordersPlaced}

@@ -10,6 +10,14 @@ La etiqueta y la fusión con `main` quedan pendientes de la autorización del pr
 
 - El visitante anónimo ya no puede ejecutar funciones de pedidos, pagos, inventario ni conversaciones. Conserva la consulta pública del catálogo.
 - El correo institucional autorizado quedó como administrador y como única dirección adicional admitida por Gemini.
+- El administrador fixture ya no tiene el rol `administrator`. La cuenta humana confirmada sigue siendo el único administrador activo.
+- El alta pública no puede usar el dominio `@nutriland.invalid`.
+- Cinco funciones privadas quedaron con `search_path` fijo. La protección de contraseñas filtradas sigue fuera del plan gratuito y no se contrató.
+
+### Corregido
+
+- El resumen, el gráfico, las ventas, los pagos, el inventario y la exportación excluyen los productos `FIXTURE` salvo que un administrador active «Incluir datos de prueba».
+- La búsqueda de «creatina de 300 g» recupera los productos publicados `CREATINE` de 300 g y no los sustituye por 1000 g. Una existencia `unknown` se informa como no confirmada.
 
 ### Cambiado
 

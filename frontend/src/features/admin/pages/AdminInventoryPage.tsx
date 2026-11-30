@@ -1,16 +1,24 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 
 import { commerceMessage } from "@/features/commerce/commerce-client.ts";
 import { Button } from "@/components/ui/button.tsx";
 import { TextField } from "@/components/ui/input.tsx";
+import { useAuth } from "@/features/auth/use-auth.ts";
 
 import { inventoryMovementSchema, listBalances, recordStockEntry } from "../admin-service.ts";
+import { FixtureDataFilter } from "./FixtureDataFilter.tsx";
 
 export function AdminInventoryPage() {
+  const auth = useAuth();
+  const [includeFixtures, setIncludeFixtures] = useState(false);
   const queryClient = useQueryClient();
-  const balances = useQuery({ queryKey: ["balances"], queryFn: listBalances });
+  const balances = useQuery({
+    queryKey: ["balances", includeFixtures],
+    queryFn: () => listBalances(includeFixtures),
+  });
   const form = useForm({
     resolver: zodResolver(inventoryMovementSchema),
     defaultValues: { variantId: "", quantity: 1, reason: "", reorderLevel: null },
@@ -25,12 +33,18 @@ export function AdminInventoryPage() {
 
   return (
     <section className="grid gap-6">
-      <div>
-        <h1 className="text-2xl font-semibold">Inventario</h1>
-        <p className="mt-2 text-sm text-muted-foreground">
-          Los productos importados siguen con existencia desconocida hasta que se registre una
-          entrada real.
-        </p>
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-semibold">Inventario</h1>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Los productos importados siguen con existencia desconocida hasta que se registre una
+            entrada real. Las existencias de productos FIXTURE no se muestran como inventario de la
+            tienda.
+          </p>
+        </div>
+        {auth.roles.includes("administrator") ? (
+          <FixtureDataFilter checked={includeFixtures} onChange={setIncludeFixtures} />
+        ) : null}
       </div>
       <form
         className="grid gap-3 rounded-lg border border-border bg-card p-4"
