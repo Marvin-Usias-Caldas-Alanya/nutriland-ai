@@ -1,0 +1,18 @@
+---
+description: Límites de la arquitectura modular de Nutriland AI
+alwaysApply: true
+---
+
+# Arquitectura
+
+- Monorepo npm: `frontend/` presenta, `backend/supabase/` protege datos y operaciones, `shared/` solo comparte contratos.
+- No agregues Express si Supabase cubre el requisito. Si hace falta otro servicio, registra un ADR.
+- Las reglas críticas no pueden depender solo de validación visual.
+- Cada módulo de negocio vive en `frontend/src/features/<modulo>/`.
+- No crees microservicios ni archivos vacíos duplicados.
+- Edge Functions: handler, servicio, repositorio y validador cuando la función crezca. No concentres el backend en un solo archivo.
+- La IA se integra en el backend, desacoplada del proveedor, y no se implementa sin credenciales reales.
+
+```txt
+UI -> servicio frontend -> Supabase Auth/RLS o Edge Function -> PostgreSQL
+```

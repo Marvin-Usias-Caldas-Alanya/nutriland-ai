@@ -1,0 +1,18 @@
+---
+description: Criterios de pruebas y cobertura
+globs: "**/*.{test,spec}.{ts,tsx}"
+alwaysApply: false
+---
+
+# Pruebas
+
+- Vitest y Testing Library para unidad y componentes. Playwright para flujos de extremo a extremo.
+- Prueba comportamiento observable. No afirmes cobertura, SonarQube ni calidad sin una ejecución real.
+- No desactives pruebas fallidas para lograr una compilación verde.
+- No agregues aserciones triviales para inflar el porcentaje.
+- Cada caso relevante conserva un identificador `CP-000` en `docs/06-pruebas/CASOS_PRUEBA.md`.
+- Los objetivos de cobertura y Quality Gate son metas, no resultados, hasta que el informe exista.
+
+```ts
+expect(screen.getByRole("status")).toHaveTextContent("Supabase no configurado");
+```

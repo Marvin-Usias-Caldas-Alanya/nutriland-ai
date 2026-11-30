@@ -1,0 +1,18 @@
+---
+description: Controles de seguridad obligatorios
+alwaysApply: true
+---
+
+# Seguridad
+
+- Principio de mínimo privilegio. OWASP como referencia de prácticas, no como certificado de cumplimiento.
+- Prohibido publicar `.env` real, service role, claves de IA o documentos privados de la investigación.
+- `.env.example` solo contiene nombres y valores vacíos.
+- Previene inyección SQL con consultas parametrizadas y XSS evitando HTML no confiable.
+- CORS, callbacks de Auth y límites de solicitud se configuran con orígenes reales, no con comodines permanentes.
+- Las pruebas de autorización deben demostrar que un rol no lee ni modifica recursos ajenos.
+
+```txt
+VITE_SUPABASE_ANON_KEY=publica
+SUPABASE_SERVICE_ROLE_KEY=solo servidor
+```

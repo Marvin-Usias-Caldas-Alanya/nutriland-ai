@@ -1,0 +1,21 @@
+---
+description: Estándares de React, TypeScript y la interfaz
+globs: frontend/**/*.{ts,tsx,css}
+alwaysApply: false
+---
+
+# Frontend
+
+- Componentes funcionales, pequeños y accesibles. Formularios con React Hook Form y Zod cuando persistan datos.
+- Estados de carga, vacío y error en cuanto exista una consulta real.
+- Tema claro/oscuro mediante la clase `dark` y tokens de `src/styles/index.css`.
+- Alias `@/` para `frontend/src`. Contrato compartido desde `@nutriland/shared`.
+- No uses datos ficticios como si fueran producción. Márcalos como demostración y mantenlos fuera del flujo real.
+- No dejes botones sin acción en un módulo declarado terminado.
+- Una ruta protegida no reemplaza RLS ni la autorización del servidor.
+
+```tsx
+<button type="button" aria-pressed={isDark} onClick={toggleTheme}>
+  Cambiar tema
+</button>
+```

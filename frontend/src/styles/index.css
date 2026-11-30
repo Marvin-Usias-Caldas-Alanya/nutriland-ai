@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+@source "../";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --background: oklch(0.985 0.008 145);
+  --foreground: oklch(0.24 0.03 155);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.24 0.03 155);
+  --muted: oklch(0.95 0.012 145);
+  --muted-foreground: oklch(0.45 0.03 155);
+  --border: oklch(0.89 0.015 145);
+  --primary: oklch(0.42 0.09 155);
+  --primary-foreground: oklch(0.98 0.01 145);
+  --ring: oklch(0.42 0.09 155);
+  --radius: 0.75rem;
+}
+
+.dark {
+  color-scheme: dark;
+  --background: oklch(0.18 0.02 155);
+  --foreground: oklch(0.96 0.01 145);
+  --card: oklch(0.23 0.02 155);
+  --card-foreground: oklch(0.96 0.01 145);
+  --muted: oklch(0.28 0.02 155);
+  --muted-foreground: oklch(0.78 0.02 145);
+  --border: oklch(0.34 0.02 155);
+  --primary: oklch(0.74 0.12 155);
+  --primary-foreground: oklch(0.18 0.03 155);
+  --ring: oklch(0.74 0.12 155);
+}
+
+@theme inline {
+  --font-sans: "Segoe UI", "Helvetica Neue", sans-serif;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --radius-lg: var(--radius);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

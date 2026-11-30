@@ -1,0 +1,20 @@
+---
+description: Cómo mantener la documentación técnica
+globs: "**/*.md"
+alwaysApply: false
+---
+
+# Documentación
+
+- Markdown en español, con secciones Confirmado, Propuesta y Pendiente cuando el estado no sea obvio.
+- Usa identificadores estables: `RF-`, `RNF-`, `HU-`, `CP-`, `IND-`, `ADR-` y `EV-`.
+- Actualiza el documento del área tocada en la misma fase. No reescribas documentación ajena sin necesidad.
+- No copies instrumentos, matrices oficiales ni datos personales que todavía no fueron entregados para el repositorio.
+- Los diagramas viven en `docs/03-arquitectura/DIAGRAMAS.md` como Mermaid.
+- Un comando documentado debe ejecutar la operación que promete.
+
+```md
+## Pendiente de validación
+
+La matriz RBAC definitiva aún no fue entregada.
+```

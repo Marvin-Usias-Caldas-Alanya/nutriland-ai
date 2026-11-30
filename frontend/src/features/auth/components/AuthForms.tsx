@@ -1,0 +1,180 @@
+import { zodResolver } from "@hookform/resolvers/zod";
+import {
+  customerSignupSchema,
+  loginSchema,
+  passwordRecoverySchema,
+  passwordUpdateSchema,
+} from "@nutriland/shared";
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+
+import { Button } from "@/components/ui/button.tsx";
+import { FormMessage, TextField } from "@/components/ui/input.tsx";
+
+import {
+  requestPasswordRecovery,
+  signInWithPassword,
+  signUpCustomer,
+  updatePassword,
+  type AuthActionResult,
+} from "../auth-service.ts";
+import { getPasswordAuthClient } from "../supabase-auth.ts";
+
+function resultMessage(result: AuthActionResult, success: string): string {
+  if (result.status === "unconfigured") return "Supabase no configurado";
+  if (result.status === "error") return result.message;
+  return success;
+}
+
+export function LoginForm() {
+  const [message, setMessage] = useState<string | null>(null);
+  const form = useForm({
+    resolver: zodResolver(loginSchema),
+    defaultValues: { email: "", password: "" },
+  });
+
+  return (
+    <form
+      className="grid gap-4"
+      onSubmit={form.handleSubmit(async (values) => {
+        const result = await signInWithPassword(getPasswordAuthClient(), values);
+        setMessage(
+          resultMessage(
+            result,
+            result.status === "ok" && result.hasSession
+              ? "Sesión iniciada."
+              : "No se recibió una sesión.",
+          ),
+        );
+      })}
+      noValidate
+    >
+      <TextField
+        label="Correo"
+        type="email"
+        autoComplete="email"
+        {...form.register("email")}
+        error={form.formState.errors.email?.message}
+      />
+      <TextField
+        label="Contraseña"
+        type="password"
+        autoComplete="current-password"
+        {...form.register("password")}
+        error={form.formState.errors.password?.message}
+      />
+      <Button type="submit">Ingresar</Button>
+      {message ? <FormMessage>{message}</FormMessage> : null}
+    </form>
+  );
+}
+
+export function RegisterForm() {
+  const [message, setMessage] = useState<string | null>(null);
+  const form = useForm({
+    resolver: zodResolver(customerSignupSchema),
+    defaultValues: { fullName: "", email: "", password: "" },
+  });
+
+  return (
+    <form
+      className="grid gap-4"
+      onSubmit={form.handleSubmit(async (values) => {
+        const result = await signUpCustomer(getPasswordAuthClient(), values);
+        setMessage(
+          resultMessage(
+            result,
+            result.status === "ok" && result.hasSession
+              ? "Cuenta de cliente creada y sesión iniciada."
+              : "Cuenta registrada. Si la confirmación de correo está activa, la sesión todavía no existe.",
+          ),
+        );
+      })}
+      noValidate
+    >
+      <TextField
+        label="Nombre"
+        autoComplete="name"
+        {...form.register("fullName")}
+        error={form.formState.errors.fullName?.message}
+      />
+      <TextField
+        label="Correo"
+        type="email"
+        autoComplete="email"
+        {...form.register("email")}
+        error={form.formState.errors.email?.message}
+      />
+      <TextField
+        label="Contraseña"
+        type="password"
+        autoComplete="new-password"
+        {...form.register("password")}
+        error={form.formState.errors.password?.message}
+      />
+      <Button type="submit">Crear cuenta de cliente</Button>
+      {message ? <FormMessage>{message}</FormMessage> : null}
+    </form>
+  );
+}
+
+export function RecoveryForm() {
+  const [message, setMessage] = useState<string | null>(null);
+  const form = useForm({
+    resolver: zodResolver(passwordRecoverySchema),
+    defaultValues: { email: "" },
+  });
+
+  return (
+    <form
+      className="grid gap-4"
+      onSubmit={form.handleSubmit(async (values) => {
+        const redirectTo = `${window.location.origin}/actualizar-contrasena`;
+        const result = await requestPasswordRecovery(getPasswordAuthClient(), values, redirectTo);
+        setMessage(
+          resultMessage(result, "Si el correo existe, Supabase enviará el enlace de recuperación."),
+        );
+      })}
+      noValidate
+    >
+      <TextField
+        label="Correo"
+        type="email"
+        autoComplete="email"
+        {...form.register("email")}
+        error={form.formState.errors.email?.message}
+      />
+      <Button type="submit">Enviar enlace</Button>
+      {message ? <FormMessage>{message}</FormMessage> : null}
+    </form>
+  );
+}
+
+export function UpdatePasswordForm() {
+  const [message, setMessage] = useState<string | null>(null);
+  const form = useForm({
+    resolver: zodResolver(passwordUpdateSchema),
+    defaultValues: { password: "" },
+  });
+
+  return (
+    <form
+      className="grid gap-4"
+      onSubmit={form.handleSubmit(async (values) => {
+        const result = await updatePassword(getPasswordAuthClient(), values);
+        setMessage(resultMessage(result, "Contraseña actualizada."));
+      })}
+      noValidate
+    >
+      <TextField
+        label="Nueva contraseña"
+        type="password"
+        autoComplete="new-password"
+        {...form.register("password")}
+        error={form.formState.errors.password?.message}
+      />
+      <Button type="submit">Actualizar contraseña</Button>
+      {message ? <FormMessage>{message}</FormMessage> : null}
+    </form>
+  );
+}

@@ -1,0 +1,33 @@
+# Dependencias y artefactos
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.tsbuildinfo
+
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+*.local
+
+# Pruebas y cobertura
+coverage/
+playwright-report/
+test-results/
+blob-report/
+
+# Herramientas
+.vercel/
+.supabase/
+supabase/.temp/
+supabase/.branches/
+*.log
+npm-debug.log*
+
+# Sistema y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json

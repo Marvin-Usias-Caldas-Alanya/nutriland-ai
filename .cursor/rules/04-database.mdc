@@ -1,0 +1,18 @@
+---
+description: Convenciones PostgreSQL, migraciones y RLS
+globs: backend/supabase/**/*.{sql,md}
+alwaysApply: false
+---
+
+# Base de datos
+
+- Migraciones versionadas en `backend/supabase/migrations/`. No edites una migración ya aplicada: crea otra.
+- UUID, claves foráneas, `UNIQUE`, `CHECK` e índices justificados. Nombres en `snake_case`.
+- Toda tabla expuesta lleva RLS activa. No crees tablas de relleno.
+- Datos semilla solo de desarrollo y claramente identificados.
+- Campos de auditoría cuando la tabla represente una operación de negocio.
+- No ejecutes migraciones de producción durante una fase que no lo autorice.
+
+```sql
+alter table public.example enable row level security;
+```

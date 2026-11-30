@@ -1,0 +1,32 @@
+# Registro de cambios
+
+El formato se inspira en Keep a Changelog. El proyecto todavía no tiene versiones publicadas.
+
+## [Sin publicar] — 0.2.0 — 2026-11-30
+
+### Añadido
+
+- Esquema PostgreSQL de 55 tablas, permisos semilla y RLS.
+- Autenticación con Supabase Auth sin sesión simulada.
+- Contratos de handoff, herramientas, eventos de investigación e importación.
+- Documentación de Nutriland Sport a partir de la web pública consultada el 2026-11-30.
+
+### Decisiones
+
+- El alta pública solo crea clientes. El primer administrador se reclama con una conexión privilegiada.
+- No se cargaron productos ni precios operativos.
+
+## [Sin publicar] — 0.1.0 — 2026-11-30
+
+### Añadido
+
+- Monorepo de Nutriland AI con frontend React, contrato compartido y estructura Supabase.
+- Pantalla inicial de la fase 01, tema claro/oscuro y lectura segura de la configuración pública.
+- ESLint, Prettier, Vitest, Testing Library, Playwright, SonarQube, GitHub Actions y configuración de Vercel.
+- Documentación técnica en español y reglas persistentes de Cursor.
+- Pruebas CP-001 a CP-007 ejecutadas en local. Ver `docs/06-pruebas/RESULTADOS_PRUEBAS.md`.
+
+### Decisiones
+
+- TypeScript 6.0.3, no 7.0.2, por la compatibilidad actual de `typescript-eslint`.
+- Sin servidor Express y sin modelo de datos definitivo.

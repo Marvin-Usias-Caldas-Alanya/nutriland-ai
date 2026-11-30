@@ -1,0 +1,24 @@
+---
+description: Reglas generales permanentes de Nutriland AI
+alwaysApply: true
+---
+
+# General
+
+- Lee `ESTADO_PROYECTO.md` antes de una fase nueva y solo los documentos que esa fase necesite.
+- Documentación en español. Identificadores de código en inglés.
+- No inventes referencias, indicadores, muestras ni resultados de investigación.
+- Distingue información confirmada, propuesta y pendiente de validación.
+- No implementes módulos de negocio fuera de la fase solicitada.
+- No hagas commit, push ni despliegue salvo pedido explícito.
+- TypeScript estricto. Evita `any` injustificado y `console.log` como auditoría.
+- No guardes secretos en el código ni en variables `VITE_`.
+- Al cerrar una fase, actualiza `ESTADO_PROYECTO.md`, `CHANGELOG.md` y `ROADMAP.md` con resultados reales.
+
+```ts
+// Incorrecto: role tomado del cliente como autorización.
+if (body.role === "administrator") grantAccess();
+
+// Correcto: la autorización se resuelve en servidor y RLS.
+await requireServerRole(context, "administrator");
+```

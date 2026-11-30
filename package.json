@@ -1,0 +1,37 @@
+{
+  "name": "nutriland-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Sistema web empresarial Nutriland AI para Nutriland Sport.",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "workspaces": [
+    "frontend",
+    "shared"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @nutriland/frontend --",
+    "build": "npm run build -w @nutriland/frontend",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "npm run typecheck -w @nutriland/shared && npm run typecheck -w @nutriland/frontend",
+    "test": "npm run test -w @nutriland/frontend",
+    "test:coverage": "npm run test:coverage -w @nutriland/frontend",
+    "test:e2e": "playwright test",
+    "check": "npm run format:check && npm run typecheck && npm run lint && npm run test && npm run build"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@playwright/test": "^1.65.1",
+    "eslint": "^10.16.0",
+    "eslint-config-prettier": "^10.1.9",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.8",
+    "prettier": "^3.10.1",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.74.0"
+  }
+}

@@ -1,0 +1,19 @@
+---
+description: Reglas para Edge Functions y acceso a Supabase
+globs: backend/**/*.ts
+alwaysApply: false
+---
+
+# Backend
+
+- Valida entradas y autorización dentro de la función. No confíes en el rol enviado por el cliente.
+- Usa la clave anónima para operaciones del usuario autenticado. Reserva `service_role` a tareas de servidor justificadas.
+- Devuelve errores consistentes sin secretos, tokens ni datos personales innecesarios.
+- Las llamadas a IA viven aquí, con manejo de fallo del proveedor y sin inventar precios, stock ni beneficios médicos.
+- No registres contraseñas, tokens ni cuerpos con datos sensibles.
+- Comparte utilidades en `backend/supabase/functions/_shared/` solo cuando haya más de un consumidor real.
+
+```ts
+const input = schema.parse(await request.json());
+const user = await requireUser(request);
+```
