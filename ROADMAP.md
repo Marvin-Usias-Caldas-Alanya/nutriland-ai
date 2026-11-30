@@ -34,6 +34,10 @@ Estado: hecha el 2026-11-30 con Gemini gratuito y handoff independiente del prov
 
 Estado: hecha en local el 2026-11-30. La prueba fixture, la confirmación de carrito, Realtime autenticado y una respuesta RAG quedaron comprobadas. No hay embeddings almacenados, no hay publicación automática en redes y no se desplegó la aplicación web.
 
+## Fase 07 — Calidad y estabilización
+
+Estado: en curso el 2026-11-30. SonarQube Cloud quedó configurado para el plan gratuito. El primer resultado del análisis todavía no está leído. La cobertura de líneas subió de 29.01 % a 31.61 % y no alcanza el 85 %.
+
 ## Fase 07 — Redes, reportes y evidencia de investigación
 
 Propuesta: campañas, aprobación humana, tablero, exportación y la instrumentación que defina el instrumento oficial.

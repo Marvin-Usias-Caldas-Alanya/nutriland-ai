@@ -4,11 +4,15 @@ Estado: procedimiento preparado, **no ejecutado**.
 
 ## Frontend en Vercel
 
-1. Importar el repositorio cuando exista el remoto.
-2. Respetar `vercel.json`: instalación en la raíz, build de `@nutriland/frontend` y salida `frontend/dist`.
-3. Definir solo las variables `VITE_` públicas.
-4. Comprobar que la recarga de `/` responde la aplicación. Vercel resuelve primero los archivos existentes y después aplica la reescritura SPA.
-5. Verificar la pantalla inicial en escritorio y en un ancho móvil.
+El procedimiento sigue sin ejecutarse. El plan Hobby gratuito de Vercel admite un proyecto personal; no se activa un plan de pago.
+
+1. Importar `https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai`.
+2. Root Directory: la raíz del repositorio. `vercel.json` ya define `npm install`, `npm run build -w @nutriland/frontend` y `frontend/dist`.
+3. Node.js 22 o superior, compatible con `engines` del `package.json`.
+4. Variables públicas: `VITE_SUPABASE_URL` y `VITE_SUPABASE_ANON_KEY`. No crear `GEMINI_API_KEY` en Vercel.
+5. En Supabase, agregar la URL de Vercel a Site URL y a los callbacks de Auth, y al CORS permitido. No usar un comodín permanente.
+6. La recarga de una ruta interna depende de la reescritura SPA de `vercel.json`.
+7. La función `assistant` sigue en Supabase. Una cuenta que no sea de prueba ni esté en `AI_ALLOWED_EMAILS` recibe `ai_limited_to_controlled_accounts` y no consume Gemini.
 
 ## Supabase
 

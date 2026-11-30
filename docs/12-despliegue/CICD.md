@@ -7,7 +7,9 @@
 - Calidad: `npm ci`, Prettier, TypeScript, ESLint, Vitest con cobertura, compilación y SonarQube condicionado a secretos.
 - Extremo a extremo: instala Chromium y ejecuta `npm run test:e2e`.
 
-El archivo usa `actions/checkout@v4`, `actions/setup-node@v4` con Node.js 26 y `SonarSource/sonarqube-scan-action@v8.5.1`.
+El archivo usa `actions/checkout@v4` con historial completo en el trabajo de calidad, `actions/setup-node@v4` con Node.js 26 y `SonarSource/sonarqube-scan-action@v8.5.1`.
+
+El escáner se ejecuta en un push a `main` o en un pull request hacia `main`. Un push a `develop` no llama al escáner: el plan gratuito no analiza esa rama. Los secretos no se imprimen.
 
 No hay despliegue automático a Vercel.
 

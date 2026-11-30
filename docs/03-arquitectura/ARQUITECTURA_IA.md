@@ -1,6 +1,6 @@
 # Arquitectura de inteligencia artificial
 
-Estado: fase 06, el 2026-11-30. El proveedor conectado es Gemini en el nivel gratuito. No hay fallback a un proveedor de pago. La recuperación comprobada es textual. No se generaron embeddings.
+Estado: fase 07, el 2026-11-30. El proveedor conectado es Gemini en el nivel gratuito. No hay fallback a un proveedor de pago. La recuperación de esta versión es textual. No se generaron embeddings. Solo las cuentas `@nutriland.invalid` o las listadas en `AI_ALLOWED_EMAILS` pueden llamar al modelo.
 
 ## Confirmado
 

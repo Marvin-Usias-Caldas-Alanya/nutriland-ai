@@ -2,6 +2,19 @@
 
 El formato se inspira en Keep a Changelog. El proyecto todavía no tiene versiones publicadas.
 
+## [Sin publicar] — 0.7.0 — 2026-11-30
+
+### Añadido
+
+- Proyecto y organización de SonarQube Cloud en `sonar-project.properties`.
+- El escáner queda limitado a `main` y a los pull requests hacia `main`, que es el alcance del plan gratuito.
+- El asistente rechaza cuentas que no son de prueba ni están en `AI_ALLOWED_EMAILS`.
+
+### Corregido
+
+- El copiloto reutiliza una herramienta repetida y, si agota las rondas, guarda una propuesta con el dato ya obtenido.
+- El borrador de marketing omite afirmaciones de salud no confirmadas y exige revisión humana.
+
 ## [Sin publicar] — 0.6.0 — 2026-11-30
 
 ### Añadido

@@ -1,12 +1,12 @@
 # Estado del proyecto
 
-- Fase activa: 06, cierre funcional, el 2026-11-30. SonarQube, el hosting público y el administrador humano siguen pendientes.
+- Fase activa: 07, calidad y estabilización, el 2026-11-30. El hosting público y el administrador humano siguen pendientes.
 - Fases 01 y 02: cerradas en local y conservadas en el commit `93f240b` de `main`.
 - Rama de trabajo: `develop`.
 - Supabase: proyecto `kcqnainnntrnmyoqvyna`, 25 migraciones aplicadas. La última es `20261130150700_knowledge_address_terms.sql`. No se ejecutó `db reset`.
 - Edge Function desplegada: `assistant`. La clave `GEMINI_API_KEY` ya existía y no se volvió a crear ni se mostró.
 - Despliegue de la aplicación web: no realizado.
-- SonarQube: no ejecutado. Faltan secretos.
+- SonarQube Cloud: los secretos `SONAR_TOKEN` y `SONAR_HOST_URL` ya están en GitHub. Su análisis todavía no se ha comprobado. El plan gratuito documentado solo analiza `main` y los pull requests hacia `main`.
 - GitHub Actions: `main` terminó en éxito. El primer `develop` falló en Playwright. La corrección `95759b8` terminó en éxito.
 
 ## Comprobado en la fase 03
@@ -34,6 +34,14 @@
 - Copiloto: una llamada real usó `search_products` dos veces y `get_current_price`. La sugerencia guardada fue el aviso de límite de herramientas, no un texto de precio. El cliente recibió 0 filas. No se envió al cliente.
 - La cuota horaria de 40 llamadas vive en `private.ai_call_log` y `reserve_ai_call`, ejecutable solo por `service_role`.
 
+## Comprobado en la fase 07
+
+- `commercial_snapshot` devolvió 237 productos, 0 ventas empresariales y 1 venta fixture excluida.
+- Marketing real: 3 llamadas, herramientas `search_products` y `get_current_price`. El texto guardado empieza por el aviso de revisión humana y conserva «S/ 149». No quedaron las frases de recuperación muscular ni función cognitiva.
+- Administración real: 2 llamadas. La respuesta dijo 237 productos y 0 ventas empresariales.
+- Copiloto real: 3 llamadas. La sugerencia privada citó CREATINE MICRONIZED de 1000 g a 309 PEN y existencia `unknown`. No usó el aviso de límite. El cliente recibió 0 filas. La búsqueda no devolvió la presentación de 300 g pedida.
+- No hubo HTTP 429. No se generaron embeddings.
+
 ## Comprobado en la fase 05
 
 - Proveedor: Gemini, modelo `gemini-3.5-flash-lite`. La página oficial de precios consultada el 2026-11-30 indica entrada y salida gratuitas para ese modelo. No se activó facturación ni otro proveedor.
@@ -50,15 +58,15 @@
 | ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `npm run typecheck`     | Código 0                                                                                                                                                                           |
 | `npm run lint`          | Código 0 después de declarar los globales de Node en los scripts                                                                                                                   |
-| `npm run test`          | 9 archivos, 47 pruebas, 0 fallos                                                                                                                                                   |
-| `npm run test:coverage` | Sentencias 27.44 % (353/1286), ramas 24.44 % (231/945), funciones 18.28 % (77/421), líneas 29.01 % (325/1120). `shared/src/ai` líneas 87.83 %. `shared/src/catalog` líneas 91.25 % |
-| `npm run test:e2e`      | 8 pruebas, 0 fallos, 9.7 s                                                                                                                                                         |
+| `npm run test`          | 10 archivos, 52 pruebas, 0 fallos                                                                                                                                                  |
+| `npm run test:coverage` | Sentencias 30.02 % (399/1329), ramas 25.84 % (253/979), funciones 21.01 % (91/433), líneas 31.61 % (367/1161). `shared/src/ai` líneas 89.38 %. `shared/src/catalog` líneas 91.25 % |
+| `npm run test:e2e`      | 8 pruebas, 0 fallos, 9.8 s                                                                                                                                                         |
 | `npm run build`         | Índice 241.90 kB, gzip 74.64 kB. Supabase 217.49 kB, gzip 56.22 kB. Gráfico diferido 416.62 kB, gzip 118.59 kB. CSS 14.18 kB, gzip 3.83 kB                                         |
 
-La primera `npm run format:check` de esta fase falló en 10 archivos. Tras Prettier, `format:check` terminó sin avisos. La meta global del 85 % no está cumplida: el porcentaje de líneas bajó frente al 30.12 % porque las pantallas nuevas siguen en el informe y no tienen pruebas. `shared/src/ai` tiene 87.83 % de líneas y `shared/src/catalog` 91.25 %. El LCOV de SonarQube sigue siendo el del frontend; las Edge Functions no están en ese reporte.
+`npm run check` de la fase 07 terminó con código 0. La meta global del 85 % no está cumplida. Las pantallas de catálogo, carrito, pedidos, inventario, marketing y bandeja siguen en 0 % de líneas. `shared/src/ai` tiene 89.38 % de líneas. El LCOV normalizado cubre frontend y `shared`; las Edge Functions y PostgreSQL no tienen cobertura medida. SonarQube Cloud no tiene un resultado leído.
 
 ## Bloqueos
 
 - El correo de ejemplo.com fue rechazado por Supabase y el envío público quedó limitado. Las cuentas de prueba se aprovisionaron por SQL, con correo ya confirmado. El flujo público de confirmación no se recorrió de punta a punta.
 - `claim_initial_administrator` ya se usó para la cuenta de prueba. El alta de una persona real queda en `private.grant_administrator` y requiere su correo, no su contraseña. No se retiró el único administrador activo.
-- No hay secretos de SonarQube.
+- El análisis de SonarQube Cloud todavía no tiene un resultado leído. No hay Quality Gate, duplicidad ni vulnerabilidades medidas.
