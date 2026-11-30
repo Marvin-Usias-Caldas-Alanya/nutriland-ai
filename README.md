@@ -16,7 +16,7 @@ La fase 06 cierra el flujo comercial de prueba, la confirmación del carrito y e
 - Registro real de existencias, administrador humano y embeddings de conocimiento.
 - Integración real con proveedores de IA y redes sociales.
 - Despliegue en Vercel.
-- Análisis SonarQube. Faltan `SONAR_TOKEN` y `SONAR_HOST_URL`.
+- Quality Gate de SonarQube Cloud. El análisis de `0c41dc5` no lo aprobó.
 
 ## Requisitos locales
 

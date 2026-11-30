@@ -78,14 +78,35 @@ export function commercialErrorMessage(code: string): string {
   return messages[code] ?? "No se pudo completar la operación.";
 }
 
+function collapseHyphens(value: string): string {
+  let result = "";
+  let hyphen = false;
+  for (const character of value) {
+    if (character === "-") {
+      if (!hyphen) result += "-";
+      hyphen = true;
+      continue;
+    }
+    hyphen = false;
+    result += character;
+  }
+  let start = 0;
+  let end = result.length;
+  while (result[start] === "-") start += 1;
+  while (end > start && result[end - 1] === "-") end -= 1;
+  return result.slice(start, end);
+}
+
 export function slugify(value: string): string {
-  const slug = value
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 80);
+  let ascii = "";
+  for (const character of value.normalize("NFD")) {
+    if (character >= "\u0300" && character <= "\u036f") continue;
+    const lower = character.toLowerCase();
+    const code = lower.codePointAt(0) ?? 0;
+    const alphanumeric = (code >= 97 && code <= 122) || (code >= 48 && code <= 57);
+    ascii += alphanumeric ? lower : "-";
+  }
+  const slug = collapseHyphens(ascii).slice(0, 80);
   return slug.length > 0 ? slug : "producto";
 }
 
@@ -103,12 +124,28 @@ export function decodeHtml(value: string): string {
   });
 }
 
+function stripTags(value: string): string {
+  let result = "";
+  let index = 0;
+  while (index < value.length) {
+    if (value[index] !== "<") {
+      result += value[index];
+      index += 1;
+      continue;
+    }
+    const close = value.indexOf(">", index + 1);
+    if (close === -1) {
+      result += value.slice(index);
+      break;
+    }
+    result += " ";
+    index = close + 1;
+  }
+  return result;
+}
+
 export function stripHtml(value: string): string {
-  return decodeHtml(value)
-    .replace(/<[^>]*>/g, " ")
-    .replace(/\s+/g, " ")
-    .trim()
-    .slice(0, 5000);
+  return stripTags(decodeHtml(value)).replace(/\s+/g, " ").trim().slice(0, 5000);
 }
 
 export function mapStoreProduct(raw: unknown): {

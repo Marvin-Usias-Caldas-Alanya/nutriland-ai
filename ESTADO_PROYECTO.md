@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-- Fase activa: 07.1, incremento de cobertura, el 2026-11-30. El hosting público y el administrador humano siguen pendientes.
+- Fase activa: 07.2, corrección del Quality Gate, el 2026-11-30. El hosting público y el administrador humano siguen pendientes.
 - Fases 01 y 02: cerradas en local y conservadas en el commit `93f240b` de `main`.
 - Rama de trabajo: `develop`.
 - Supabase: proyecto `kcqnainnntrnmyoqvyna`, 25 migraciones aplicadas. La última es `20261130150700_knowledge_address_terms.sql`. No se ejecutó `db reset`.
@@ -48,6 +48,15 @@
 - El contexto de la conversación se pasa al orquestador. La prueba de regresión no llama a Gemini.
 - Deno no está instalado en esta máquina. No se generó LCOV de las Edge Functions. La lógica reutilizable del orquestador se midió con Vitest en `shared/src/ai`.
 - La función alojada no se volvió a desplegar en esta corrida. El código corregido está en el repositorio.
+
+## Comprobado en la fase 07.2
+
+- El análisis de SonarQube del pull request #1 sobre `0c41dc5` quedó en Quality Gate ERROR. Fiabilidad nueva D (4 bugs). Seguridad A. Mantenibilidad A. Cobertura nueva 72.0 %. Duplicidad nueva 13.1 % (840 de 6433 líneas). Hotspots revisados 100 %. Ese análisis es posterior al PROMPT 007.1 y anterior a las correcciones de esta fase.
+- La línea base histórica del commit `12b19ec` sigue siendo la aportada: Quality Gate FAILED, 106 incidencias, fiabilidad D, cobertura nueva 18.2 % y duplicidad nueva 13.86 %.
+- La lógica de IA vive en `shared/src/ai`. Las Edge Functions reexportan ese código. El despliegue copia esos archivos dentro de la función porque, sin Docker, la CLI no sigue importaciones fuera de `supabase/functions`.
+- `assistant` se desplegó en `kcqnainnntrnmyoqvyna` después de la copia. No se hizo una llamada nueva a Gemini.
+- Deno no está instalado. No hay LCOV separado de Edge Functions. La lógica extraída se mide con Vitest.
+- `npm run check` terminó con código 0. Vitest: 12 archivos, 69 pruebas, 0 fallos. Líneas 92.21 % (1279/1387), sentencias 86.18 % (1366/1585), ramas 69.96 % (869/1242), funciones 90.31 % (429/475). Playwright: 8 pruebas, 0 fallos, 10.1 s. Índice de producción 241.93 kB, gzip 74.66 kB.
 
 ## Comprobado en la fase 05
 

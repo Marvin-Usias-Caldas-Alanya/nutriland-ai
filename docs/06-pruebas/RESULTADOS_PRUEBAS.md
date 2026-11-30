@@ -2,6 +2,18 @@
 
 Ejecución local del 2026-11-30. No sustituye un análisis de SonarQube ni una corrida en GitHub Actions.
 
+## Vitest — fase 07.2
+
+Comando: `npm run test:coverage`, el 2026-11-30.
+
+- 12 archivos y 69 pruebas pasaron. Se añadieron 6 respecto de las 63 del PROMPT 007.1.
+- 0 fallos.
+- Sentencias 86.18 % (1366/1585), ramas 69.96 % (869/1242), funciones 90.31 % (429/475), líneas 92.21 % (1279/1387).
+- La lógica extraída del asistente se probó sin Gemini y sin el proyecto remoto.
+- Deno no está instalado. No hay LCOV de Edge Functions.
+
+Playwright: `npm run test:e2e`, 8 pruebas, 0 fallos, 10.1 s. `npm run check` terminó con código 0. El índice de producción pesa 241.93 kB, gzip 74.66 kB.
+
 ## Vitest — fase 07.1
 
 Comando: `npm run test:coverage`, el 2026-11-30.

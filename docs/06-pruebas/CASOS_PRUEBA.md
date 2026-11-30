@@ -20,5 +20,7 @@
 | CP-016 | Un ingreso vacío no anuncia sesión                                                    | `tests/e2e/home.spec.ts`                                     | Ejecutado el 2026-11-30                       |
 | CP-017 | `/admin` sin sesión no abre el panel                                                  | `tests/e2e/home.spec.ts`                                     | Ejecutado el 2026-11-30                       |
 | CP-018 | Un cliente de prueba entra a `/cliente`                                               | `tests/e2e/home.spec.ts`                                     | Ejecutado en local. Se omite en CI sin cuenta |
+| CP-019 | Una presentación de 300 g no se sustituye por una de 1000 g                           | `frontend/tests/unit/agent.test.ts`                          | Ejecutado el 2026-11-30                       |
+| CP-020 | La redacción y el orden de herramientas son deterministas                             | `frontend/tests/unit/runtime.test.ts`                        | Ejecutado el 2026-11-30                       |
 
 RLS se comprobó con la API y con una sesión SQL revertida. No hay suite pgTAP.

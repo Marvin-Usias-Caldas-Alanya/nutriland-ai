@@ -203,15 +203,34 @@ export async function orchestrate(input: {
 
 function toolSignature(name: string, args: Record<string, unknown>): string {
   return `${name}:${Object.keys(args)
-    .sort()
+    .sort((left, right) => left.localeCompare(right, "en"))
     .map((key) => `${key}=${JSON.stringify(args[key])}`)
     .join("&")}`;
 }
 
+const PRESENTATION_UNITS = ["kg", "ml", "unidades", "unidad", "g", "l"] as const;
+
 function presentationToken(text: string): { amount: string; unit: string } | null {
-  const match = text.match(/(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|unidades?)/i);
-  if (!match?.[1] || !match[2]) return null;
-  return { amount: match[1].replace(",", "."), unit: match[2].toLowerCase() };
+  const source = text.toLowerCase();
+  for (let index = 0; index < source.length; index += 1) {
+    if (source[index] < "0" || source[index] > "9") continue;
+    let end = index;
+    while (end < source.length && source[end] >= "0" && source[end] <= "9") end += 1;
+    if (
+      (source[end] === "." || source[end] === ",") &&
+      source[end + 1] >= "0" &&
+      source[end + 1] <= "9"
+    ) {
+      end += 1;
+      while (end < source.length && source[end] >= "0" && source[end] <= "9") end += 1;
+    }
+    let cursor = end;
+    while (source[cursor] === " ") cursor += 1;
+    const unit = PRESENTATION_UNITS.find((candidate) => source.startsWith(candidate, cursor));
+    if (unit) return { amount: source.slice(index, end).replace(",", "."), unit };
+    index = Math.max(end - 1, index);
+  }
+  return null;
 }
 
 function matchesPresentation(
@@ -223,13 +242,20 @@ function matchesPresentation(
   return haystack.includes(token.amount) && haystack.includes(unit);
 }
 
+function plain(value: unknown): string {
+  if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
+    return String(value);
+  }
+  return "";
+}
+
 function describeItem(item: Record<string, unknown>): string {
   const name = typeof item.name === "string" ? item.name : "Producto publicado";
   const presentation = typeof item.presentation === "string" ? ` ${item.presentation}` : "";
-  const price = item.effective_price ?? item.price_pen ?? item.pricePen;
+  const price = plain(item.effective_price ?? item.price_pen ?? item.pricePen) || "no informado";
   const availability =
     typeof item.availability_status === "string" ? item.availability_status : "unknown";
-  return `${name}${presentation}. Precio publicado: ${price ?? "no informado"} PEN. Existencia: ${availability}.`;
+  return `${name}${presentation}. Precio publicado: ${price} PEN. Existencia: ${availability}.`;
 }
 
 function describeTool(output: unknown, request: string): string {
@@ -250,9 +276,9 @@ function describeTool(output: unknown, request: string): string {
     return describeItem(chosen[0] ?? items[0] ?? {});
   }
   const price = record.pricePen ?? record.effective_price ?? record.unit_price_pen;
-  if (price !== undefined) return `Precio publicado: ${String(price)} PEN.`;
+  if (price !== undefined) return `Precio publicado: ${plain(price) || "no informado"} PEN.`;
   if ("salesCount" in record) {
-    return `Productos publicados: ${String(record.publishedProducts)}. Ventas empresariales: ${String(record.salesCount)}. Pruebas excluidas: ${String(record.fixtureSalesExcluded ?? 0)}.`;
+    return `Productos publicados: ${plain(record.publishedProducts)}. Ventas empresariales: ${plain(record.salesCount)}. Pruebas excluidas: ${plain(record.fixtureSalesExcluded) || "0"}.`;
   }
   return "";
 }

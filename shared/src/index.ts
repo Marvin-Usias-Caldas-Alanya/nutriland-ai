@@ -45,6 +45,19 @@ export {
   toolAllowed,
 } from "./ai/policy.ts";
 export { orchestrate, ProviderLimitError, ProviderUnavailableError } from "./ai/orchestrator.ts";
+export {
+  assembleAssistantReply,
+  interpretModelParts,
+  modelAccessAllowed,
+  modelPrompt,
+  planToolCall,
+  quotaFailure,
+  rateLimitExceeded,
+  recentContext,
+  safeDetail,
+  scrubForModel,
+  validateAssistantRequest,
+} from "./ai/runtime.ts";
 export type { OrchestratorResult } from "./ai/orchestrator.ts";
 export {
   DATA_ORIGINS,

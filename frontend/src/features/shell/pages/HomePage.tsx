@@ -34,7 +34,11 @@ export function HomePage() {
             className="mt-6 flex max-w-xl flex-col gap-3 sm:flex-row"
             onSubmit={(event) => {
               event.preventDefault();
-              navigate(`/catalogo?q=${encodeURIComponent(term)}`);
+              void Promise.resolve(navigate(`/catalogo?q=${encodeURIComponent(term)}`)).catch(
+                () => {
+                  // El término permanece en el campo si la navegación es rechazada.
+                },
+              );
             }}
           >
             <label className="sr-only" htmlFor="home-search">

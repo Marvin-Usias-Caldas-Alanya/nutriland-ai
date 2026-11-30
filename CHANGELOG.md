@@ -2,6 +2,19 @@
 
 El formato se inspira en Keep a Changelog. El proyecto todavía no tiene versiones publicadas.
 
+## [Sin publicar] — 0.7.1 — 2026-11-30
+
+### Corregido
+
+- El ordenamiento de las claves de herramientas usa `localeCompare` con locale `en`.
+- La redacción de correos, teléfonos y documentos ya no depende de expresiones con retroceso superlineal.
+- La navegación autenticada y la búsqueda de portada esperan el resultado del enrutador.
+- Las acciones de GitHub dejan de usar `checkout` y `setup-node` de Node.js 20.
+
+### Cambiado
+
+- La lógica del asistente tiene una sola implementación en `shared/src/ai`. El despliegue de `assistant` la copia dentro de la función.
+
 ## [Sin publicar] — 0.7.0 — 2026-11-30
 
 ### Añadido

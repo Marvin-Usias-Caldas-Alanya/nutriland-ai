@@ -29,7 +29,9 @@ function useRedirectWhenAuthenticated() {
 
   useEffect(() => {
     if (auth.status === "authenticated") {
-      navigate(routeForRole(auth.role), { replace: true });
+      void Promise.resolve(navigate(routeForRole(auth.role), { replace: true })).catch(() => {
+        // La sesión sigue activa si el enrutador rechaza la transición.
+      });
     }
   }, [auth.role, auth.status, navigate]);
 }
