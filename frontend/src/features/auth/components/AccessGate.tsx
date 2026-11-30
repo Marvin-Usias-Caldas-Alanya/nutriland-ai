@@ -15,6 +15,7 @@ export function AccessGate({ status, role, area, children }: AccessGateProps) {
   const decision = decideAccess(status, role, area);
 
   if (decision === "allow") return children;
+  if (status === "error") return <p role="status">No se pudo comprobar la sesión.</p>;
   if (decision === "loading") return <p role="status">Comprobando sesión…</p>;
   if (decision === "unconfigured") return <p role="status">Supabase no configurado</p>;
   if (decision === "login") return <Navigate to="/iniciar-sesion" replace />;

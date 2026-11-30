@@ -13,6 +13,7 @@ El formato se inspira en Keep a Changelog. El proyecto todavía no tiene version
 ### Corregido
 
 - El catálogo publicado respondía 401 al visitante anónimo porque la política no podía ejecutar `private.has_permission`.
+- La comprobación de sesión queda limitada a 8 segundos para no dejar una ruta protegida en carga indefinida.
 
 ## [Sin publicar] — 0.2.0 — 2026-11-30
 

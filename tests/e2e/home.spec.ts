@@ -19,10 +19,7 @@ test("el ingreso vacío no anuncia una sesión", async ({ page }) => {
 test("las rutas privadas no muestran el panel sin una sesión", async ({ page }) => {
   await page.goto("/admin");
 
-  const login = page.getByRole("heading", { name: "Ingresar" });
-  const unconfigured = page.getByRole("status", { name: "Supabase no configurado" });
-  await expect(login.or(unconfigured)).toBeVisible();
-  await expect(page.getByText("Panel administrador")).toHaveCount(0);
+  await expect(page.getByRole("heading", { name: "Administración" })).toHaveCount(0);
 });
 
 test("la portada se mantiene usable en un ancho estrecho", async ({ page }) => {

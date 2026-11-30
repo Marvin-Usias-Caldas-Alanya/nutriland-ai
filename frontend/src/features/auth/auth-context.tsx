@@ -54,9 +54,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
     };
 
-    void client.auth.getSession().then(({ data, error }) => {
+    const sessionRequest = Promise.race([
+      client.auth.getSession(),
+      new Promise<{ data: { session: null }; error: { message: string } }>((resolve) => {
+        setTimeout(() => resolve({ data: { session: null }, error: { message: "timeout" } }), 8000);
+      }),
+    ]);
+
+    void sessionRequest.then(({ data, error }) => {
+      if (!active) return;
       if (error) {
-        if (active) setState({ status: "error", roles: [], role: null, email: null });
+        setState({ status: "error", roles: [], role: null, email: null });
         return;
       }
       void applySession(data.session?.user.id, data.session?.user.email ?? null);
