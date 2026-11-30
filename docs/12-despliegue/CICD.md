@@ -15,4 +15,4 @@ No hay despliegue automático a Vercel.
 
 ## Estado
 
-El remoto es `https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai.git`. El flujo se publica con `main` y `develop`. No se ejecutó en GitHub antes de este push. SonarQube sigue condicionado a secretos y no marca el trabajo como fallido cuando faltan. Las pruebas de extremo a extremo no reciben credenciales: la cuenta de prueba local se omite.
+El remoto es `https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai.git`. El flujo se publica con `main` y `develop`. La ejecución del pull request #1 sobre `4b40ed6` terminó en éxito: https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai/actions/runs/46407402997. Calidad y extremo a extremo pasaron, y el paso de SonarQube también. El Quality Gate se leyó aparte y quedó aprobado. Las pruebas de extremo a extremo no reciben credenciales en GitHub: la cuenta de prueba local se omite.

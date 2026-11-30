@@ -6,9 +6,10 @@ Ejecución local del 2026-11-30. No sustituye un análisis de SonarQube ni una c
 
 Comando: `npm run test:coverage`, el 2026-11-30.
 
-- 12 archivos y 69 pruebas pasaron. Se añadieron 6 respecto de las 63 del PROMPT 007.1.
+- 13 archivos y 75 pruebas pasaron. Se añadieron 12 respecto de las 63 del PROMPT 007.1.
 - 0 fallos.
-- Sentencias 86.18 % (1366/1585), ramas 69.96 % (869/1242), funciones 90.31 % (429/475), líneas 92.21 % (1279/1387).
+- Sentencias 86.65 % (1461/1686), ramas 71.26 % (950/1333), funciones 90.59 % (443/489), líneas 92.53 % (1363/1473).
+- La medición intermedia fue 12 archivos, 69 pruebas y líneas 92.21 % (1279/1387).
 - La lógica extraída del asistente se probó sin Gemini y sin el proyecto remoto.
 - Deno no está instalado. No hay LCOV de Edge Functions.
 

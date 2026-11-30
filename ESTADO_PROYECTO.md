@@ -56,7 +56,8 @@
 - La lógica de IA vive en `shared/src/ai`. Las Edge Functions reexportan ese código. El despliegue copia esos archivos dentro de la función porque, sin Docker, la CLI no sigue importaciones fuera de `supabase/functions`.
 - `assistant` se desplegó en `kcqnainnntrnmyoqvyna` después de la copia. No se hizo una llamada nueva a Gemini.
 - Deno no está instalado. No hay LCOV separado de Edge Functions. La lógica extraída se mide con Vitest.
-- `npm run check` terminó con código 0. Vitest: 12 archivos, 69 pruebas, 0 fallos. Líneas 92.21 % (1279/1387), sentencias 86.18 % (1366/1585), ramas 69.96 % (869/1242), funciones 90.31 % (429/475). Playwright: 8 pruebas, 0 fallos, 10.1 s. Índice de producción 241.93 kB, gzip 74.66 kB.
+- `npm run check` terminó con código 0. Vitest: 13 archivos, 75 pruebas, 0 fallos. Líneas 92.53 % (1363/1473), sentencias 86.65 % (1461/1686), ramas 71.26 % (950/1333), funciones 90.59 % (443/489). Playwright: 8 pruebas, 0 fallos, 11.0 s. Índice de producción 241.93 kB, gzip 74.66 kB.
+- El análisis de `4b40ed6` en el pull request #1 aprobó el Quality Gate. Fiabilidad, seguridad y mantenibilidad nuevas en A. Cobertura nueva 81.9 %. Duplicidad nueva 0.0 %. Bugs nuevos 0. Vulnerabilidades nuevas 0. Hotspots revisados 100 %. Quedan 94 code smells abiertos. La deuda técnica informada es 492 minutos.
 
 ## Comprobado en la fase 05
 

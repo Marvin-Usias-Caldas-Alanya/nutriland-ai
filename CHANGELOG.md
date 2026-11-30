@@ -16,6 +16,10 @@ El formato se inspira en Keep a Changelog. El proyecto todavía no tiene version
 - La lógica del asistente tiene una sola implementación en `shared/src/ai`. El despliegue de `assistant` la copia dentro de la función.
 - La solicitud HTTP del asistente se prueba sin Deno ni Gemini. La función alojada solo adapta el entorno.
 
+### Verificado
+
+- El Quality Gate del pull request #1 quedó aprobado en `4b40ed6`: fiabilidad A, cobertura nueva 81.9 % y duplicidad nueva 0.0 %.
+
 ## [Sin publicar] — 0.7.0 — 2026-11-30
 
 ### Añadido

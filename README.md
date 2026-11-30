@@ -16,7 +16,7 @@ La fase 06 cierra el flujo comercial de prueba, la confirmación del carrito y e
 - Registro real de existencias, administrador humano y embeddings de conocimiento.
 - Integración real con proveedores de IA y redes sociales.
 - Despliegue en Vercel.
-- Quality Gate de SonarQube Cloud. El análisis de `0c41dc5` no lo aprobó.
+- El hosting público. El Quality Gate del pull request #1 quedó aprobado en `4b40ed6`.
 
 ## Requisitos locales
 

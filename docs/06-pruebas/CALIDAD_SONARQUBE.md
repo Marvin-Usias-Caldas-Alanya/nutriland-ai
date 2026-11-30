@@ -51,8 +51,30 @@ Quality Gate FAILED. 106 incidencias nuevas. Fiabilidad D. Cobertura nueva 18.2 
 
 ## Cobertura local del PROMPT 007.2
 
-Líneas 92.21 % (1279/1387), sentencias 86.18 % (1366/1585), ramas 69.96 % (869/1242), funciones 90.31 % (429/475). 12 archivos y 69 pruebas. El Quality Gate del commit que publica estas correcciones todavía no está leído.
+Líneas 92.53 % (1363/1473), sentencias 86.65 % (1461/1686), ramas 71.26 % (950/1333), funciones 90.59 % (443/489). 13 archivos y 75 pruebas. La medición intermedia, antes de extraer la solicitud HTTP, era líneas 92.21 % (1279/1387).
+
+## Análisis del pull request #1 sobre `4b40ed6`
+
+Leído el 2026-11-30 en la API pública. Fecha del análisis: 2026-11-30T11:15:08Z.
+
+| Medida                          | Resultado |
+| ------------------------------- | --------- |
+| Quality Gate                    | OK        |
+| Fiabilidad nueva                | A         |
+| Seguridad nueva                 | A         |
+| Mantenibilidad nueva            | A         |
+| Bugs nuevos                     | 0         |
+| Vulnerabilidades nuevas         | 0         |
+| Code smells abiertos            | 94        |
+| Cobertura nueva                 | 81.9 %    |
+| Duplicidad nueva                | 0.0 %     |
+| Cobertura global del análisis   | 82.9 %    |
+| Duplicidad global del análisis  | 0.0 %     |
+| Hotspots de seguridad revisados | 100 %     |
+| Deuda técnica                   | 492 min   |
+
+Los cuatro bugs de fiabilidad quedaron cerrados como corregidos. Los 94 smells no bajan la mantenibilidad de A ni impiden el Quality Gate. La cobertura nueva de SonarQube sigue siendo distinta del porcentaje global de Vitest.
 
 ## Pendiente
 
-El resultado del análisis posterior a estas correcciones se registrará cuando GitHub Actions termine el escáner del pull request #1. Un trabajo verde de Actions no equivale a Quality Gate aprobado.
+La cobertura de ramas local es 71.26 % y no alcanza el objetivo interno de 85 %. No es una condición del Quality Gate. Deno no está instalado, así que no hay LCOV propio de la función alojada. Un trabajo verde de Actions no sustituye esta lectura del Quality Gate.
