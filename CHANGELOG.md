@@ -14,6 +14,7 @@ El formato se inspira en Keep a Changelog. El proyecto todavía no tiene version
 ### Cambiado
 
 - La lógica del asistente tiene una sola implementación en `shared/src/ai`. El despliegue de `assistant` la copia dentro de la función.
+- La solicitud HTTP del asistente se prueba sin Deno ni Gemini. La función alojada solo adapta el entorno.
 
 ## [Sin publicar] — 0.7.0 — 2026-11-30
 

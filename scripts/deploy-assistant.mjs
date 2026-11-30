@@ -7,7 +7,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const sharedDir = join(root, "backend/supabase/functions/_shared");
 const aiDir = join(root, "shared/src/ai");
 const lifecycle = join(sharedDir, "lifecycle.ts");
-const originals = ["orchestrator.ts", "policy.ts", "tools.ts", "runtime.ts"];
+const originals = ["orchestrator.ts", "policy.ts", "tools.ts", "runtime.ts", "http.ts"];
 const backups = new Map(
   originals.map((name) => [name, readFileSync(join(sharedDir, name), "utf8")]),
 );
