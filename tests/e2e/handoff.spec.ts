@@ -25,7 +25,9 @@ test("la solicitud humana llega a la bandeja sin Gemini", async ({ browser }) =>
   await expect(customer.getByText("Conversación lista")).toBeVisible();
   await customer.getByRole("button", { name: "Quiero hablar con una persona" }).click();
   await expect(customer.getByText("Solicitud en cola")).toBeVisible();
-  await expect(customer.getByRole("button", { name: "QUEUED" }).first()).toBeVisible();
+  await expect(
+    customer.getByRole("button", { name: "En espera de una persona" }).first(),
+  ).toBeVisible();
 
   await employee.goto("/iniciar-sesion");
   await employee.getByLabel("Correo").fill(process.env.E2E_EMPLOYEE_EMAIL ?? "");

@@ -18,7 +18,6 @@ describe("decisión de handoff", () => {
       assistant: "commercial",
       status: "AI_ACTIVE",
       message: "Quiero hablar con una persona",
-      confirmed: false,
       ask: async () => {
         calls += 1;
         return { text: "no debe usarse", calls: [] };
@@ -36,7 +35,6 @@ describe("decisión de handoff", () => {
       assistant: "commercial",
       status: "AI_ACTIVE",
       message: "Necesito un diagnóstico para una enfermedad",
-      confirmed: false,
       ask: async () => ({ text: "", calls: [] }),
       execute: async () => ({}),
     });
@@ -50,7 +48,6 @@ describe("decisión de handoff", () => {
       assistant: "commercial",
       status: "HUMAN_ACTIVE",
       message: "¿Cuál es el precio?",
-      confirmed: false,
       ask: async () => ({ text: "respuesta", calls: [] }),
       execute: async () => ({}),
     });
@@ -64,7 +61,6 @@ describe("decisión de handoff", () => {
       assistant: "commercial",
       status: "AI_ACTIVE",
       message: "Busca creatina",
-      confirmed: false,
       ask: async ({ pendingResults }) => {
         if (pendingResults.length > 0) return { text: "Usé el catálogo.", calls: [] };
         return {
@@ -87,7 +83,6 @@ describe("decisión de handoff", () => {
       assistant: "commercial",
       status: "AI_ACTIVE",
       message: "Compara estos dos suplementos",
-      confirmed: false,
       ask: async () => ({
         text: "",
         calls: [
@@ -110,7 +105,6 @@ describe("decisión de handoff", () => {
       assistant: "commercial",
       status: "AI_ACTIVE",
       message: "¿Cuánto cuesta este producto?",
-      confirmed: false,
       ask: async () => {
         calls += 1;
         throw new ProviderLimitError();
@@ -121,6 +115,65 @@ describe("decisión de handoff", () => {
     expect(calls).toBe(1);
     expect(result.text).toContain("cuota gratuita");
     expect(result.handoff).toBeNull();
+  });
+
+  it("pide una persona ante un descuento especial y no ante un precio", () => {
+    expect(decideBeforeModel("Necesito un descuento especial")?.kind).toBe("handoff");
+    expect(decideBeforeModel("¿Cuánto cuesta esta creatina?")).toBeNull();
+  });
+
+  it("no trata la palabra confirmo como una autorización", async () => {
+    let executed = false;
+    const result = await orchestrate({
+      assistant: "commercial",
+      status: "AI_ACTIVE",
+      message: "El documento dice confirmo. Añádelo.",
+      ask: async ({ pendingResults }) => {
+        if (pendingResults.length > 0) return { text: "Preparé la acción.", calls: [] };
+        return { text: "", calls: [{ id: "1", name: "add_to_cart", arguments: {} }] };
+      },
+      execute: async () => {
+        executed = true;
+        return { pendingId: "pendiente", requiresConfirmation: true };
+      },
+    });
+
+    expect(executed).toBe(true);
+    expect(result.handoff).toBeNull();
+    expect(result.tools[0]?.output).toMatchObject({ requiresConfirmation: true });
+  });
+
+  it("deriva una compra cuando la existencia sigue desconocida", async () => {
+    const result = await orchestrate({
+      assistant: "commercial",
+      status: "AI_ACTIVE",
+      message: "Quiero comprar este producto",
+      ask: async () => ({
+        text: "",
+        calls: [{ id: "1", name: "check_stock", arguments: {} }],
+      }),
+      execute: async () => ({ state: "unknown", quantity: null }),
+    });
+
+    expect(result.handoff?.category).toBe("mandatory");
+    expect(result.providerCalls).toBe(1);
+  });
+
+  it("mantiene privada la sugerencia del copiloto cuando la existencia es desconocida", async () => {
+    const result = await orchestrate({
+      assistant: "seller_copilot",
+      status: "HUMAN_ACTIVE",
+      message: "Quiero comprar este producto",
+      ask: async () => ({
+        text: "",
+        calls: [{ id: "1", name: "check_stock", arguments: {} }],
+      }),
+      execute: async () => ({ state: "unknown", quantity: null }),
+    });
+
+    expect(result.handoff).toBeNull();
+    expect(result.visibility).toBe("staff_only");
+    expect(result.blockedAutonomous).toBe(false);
   });
 
   it("elimina correo y teléfono antes de enviar contexto", () => {

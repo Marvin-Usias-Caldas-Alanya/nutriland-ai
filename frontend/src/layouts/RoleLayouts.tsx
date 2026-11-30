@@ -29,6 +29,7 @@ const adminLinks = [
   { to: "/admin/promociones", label: "Promociones" },
   { to: "/admin/conocimiento", label: "Conocimiento" },
   { to: "/admin/contenido", label: "Contenido" },
+  { to: "/admin/calendario", label: "Calendario" },
   { to: "/admin/consulta", label: "Consulta" },
   { to: "/admin/supervision", label: "Supervisión" },
   { to: "/admin/clientes", label: "Clientes" },

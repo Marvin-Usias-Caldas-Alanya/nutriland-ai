@@ -32,6 +32,12 @@ export type AssistantReply = {
   medical: boolean;
   model: string | null;
   products: ProductCard[];
+  pendingAction: {
+    pendingId: string;
+    name: string;
+    quantity: number;
+    pricePen: number;
+  } | null;
 };
 
 export function getConversationClient() {
@@ -88,6 +94,7 @@ export async function sendCustomerMessage(
       medical: false,
       model: null,
       products: [],
+      pendingAction: null,
     };
   }
   const { data, error } = await client.functions.invoke("assistant", {
@@ -102,9 +109,22 @@ export async function sendCustomerMessage(
       medical: false,
       model: null,
       products: [],
+      pendingAction: null,
     };
   }
   return data as AssistantReply;
+}
+
+export async function confirmPending(operationId: string): Promise<void> {
+  await callCommerce(requiredClient(), "confirm_pending_operation", {
+    p_operation_id: operationId,
+  });
+}
+
+export async function cancelPending(operationId: string): Promise<void> {
+  await callCommerce(requiredClient(), "cancel_pending_operation", {
+    p_operation_id: operationId,
+  });
 }
 
 export async function requestHuman(conversationId: string): Promise<void> {

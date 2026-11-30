@@ -5,11 +5,14 @@ import { Link } from "react-router";
 import { availabilityLabel, formatPen } from "./format.ts";
 import {
   getConversationClient,
+  cancelPending,
+  confirmPending,
   listMessages,
   listOwnConversations,
   openConversation,
   requestHuman,
   sendCustomerMessage,
+  type AssistantReply,
   type ProductCard,
 } from "@/features/conversations/conversation-service.ts";
 
@@ -18,6 +21,7 @@ export function AssistantPage() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [cards, setCards] = useState<ProductCard[]>([]);
+  const [pending, setPending] = useState<AssistantReply["pendingAction"]>(null);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
   const conversations = useQuery({
@@ -34,21 +38,28 @@ export function AssistantPage() {
   useEffect(() => {
     const client = getConversationClient();
     if (!client || !activeId) return undefined;
-    const channel = client
-      .channel(`messages:${activeId}`)
-      .on(
-        "postgres_changes",
-        {
-          event: "INSERT",
-          schema: "public",
-          table: "messages",
-          filter: `conversation_id=eq.${activeId}`,
-        },
-        () => void queryClient.invalidateQueries({ queryKey: ["messages", activeId] }),
-      )
-      .subscribe();
+    let channel: ReturnType<typeof client.channel> | undefined;
+    let cancelled = false;
+    void client.auth.getSession().then(({ data }) => {
+      if (cancelled) return;
+      if (data.session?.access_token) void client.realtime.setAuth(data.session.access_token);
+      channel = client
+        .channel(`messages:${activeId}`)
+        .on(
+          "postgres_changes",
+          {
+            event: "INSERT",
+            schema: "public",
+            table: "messages",
+            filter: `conversation_id=eq.${activeId}`,
+          },
+          () => void queryClient.invalidateQueries({ queryKey: ["messages", activeId] }),
+        )
+        .subscribe();
+    });
     return () => {
-      void client.removeChannel(channel);
+      cancelled = true;
+      if (channel) void client.removeChannel(channel);
     };
   }, [activeId, queryClient]);
 
@@ -68,6 +79,7 @@ export function AssistantPage() {
       const reply = await sendCustomerMessage(activeId, draft.trim());
       setDraft("");
       setCards(reply.products);
+      setPending(reply.pendingAction);
       if (reply.handoff) setNotice(reply.text);
       await queryClient.invalidateQueries({ queryKey: ["messages", activeId] });
       await queryClient.invalidateQueries({ queryKey: ["own-conversations"] });
@@ -95,7 +107,7 @@ export function AssistantPage() {
             onClick={() => setActiveId(conversation.id)}
             type="button"
           >
-            {conversation.status}
+            {statusLabel(conversation.status)}
           </button>
         ))}
       </aside>
@@ -136,14 +148,47 @@ export function AssistantPage() {
             ))}
           </div>
         ) : null}
+        {pending ? (
+          <article className="rounded-xl border border-border p-3">
+            <h2 className="font-medium">Confirmar adición al carrito</h2>
+            <p>
+              {pending.name} · {pending.quantity} · {formatPen(pending.pricePen)}
+            </p>
+            <div className="mt-2 flex gap-2">
+              <button
+                className="rounded-lg bg-primary px-3 py-2 text-sm text-primary-foreground"
+                onClick={() =>
+                  void confirmPending(pending.pendingId).then(() => {
+                    setPending(null);
+                    setNotice("Producto añadido al carrito.");
+                  })
+                }
+                type="button"
+              >
+                Confirmar
+              </button>
+              <button
+                className="rounded-lg border border-border px-3 py-2 text-sm"
+                onClick={() => void cancelPending(pending.pendingId).then(() => setPending(null))}
+                type="button"
+              >
+                Cancelar
+              </button>
+            </div>
+          </article>
+        ) : null}
         {notice || conversations.error ? (
           <p role="status">{notice || "No se pudieron cargar las conversaciones."}</p>
         ) : null}
-        <textarea
-          className="min-h-24 rounded-lg border border-border bg-background p-3"
-          onChange={(event) => setDraft(event.target.value)}
-          value={draft}
-        />
+        <label className="grid gap-1 text-sm" htmlFor="assistant-message">
+          Mensaje
+          <textarea
+            className="min-h-24 rounded-lg border border-border bg-background p-3"
+            id="assistant-message"
+            onChange={(event) => setDraft(event.target.value)}
+            value={draft}
+          />
+        </label>
         <div className="flex flex-wrap gap-2">
           <button
             className="rounded-lg bg-primary px-4 py-2 text-sm text-primary-foreground"
@@ -176,4 +221,15 @@ export function AssistantPage() {
       </div>
     </section>
   );
+}
+
+function statusLabel(status: string): string {
+  const labels: Record<string, string> = {
+    AI_ACTIVE: "Con el asistente",
+    QUEUED: "En espera de una persona",
+    HUMAN_ACTIVE: "Te atiende una persona",
+    RESOLVED: "Resuelta",
+    CLOSED: "Cerrada",
+  };
+  return labels[status] ?? status;
 }

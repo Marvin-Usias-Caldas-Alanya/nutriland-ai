@@ -114,6 +114,11 @@ const MarketingPage = lazy(() =>
     default: module.MarketingPage,
   })),
 );
+const CalendarPage = lazy(() =>
+  import("@/features/marketing-ai/pages/CalendarPage.tsx").then((module) => ({
+    default: module.CalendarPage,
+  })),
+);
 const AdminAssistantPage = lazy(() =>
   import("@/features/administrative-ai/pages/AdminAssistantPage.tsx").then((module) => ({
     default: module.AdminAssistantPage,
@@ -365,6 +370,16 @@ export function AppRouter() {
               <Guarded area="administrator">
                 <AdminLayout>
                   <MarketingPage />
+                </AdminLayout>
+              </Guarded>
+            }
+          />
+          <Route
+            path="/admin/calendario"
+            element={
+              <Guarded area="administrator">
+                <AdminLayout>
+                  <CalendarPage />
                 </AdminLayout>
               </Guarded>
             }

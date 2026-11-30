@@ -61,7 +61,6 @@ export async function orchestrate(input: {
   assistant: AiAssistantCode;
   status: ConversationStatus;
   message: string;
-  confirmed: boolean;
   ask: ProviderAsk;
   execute: (name: AiToolName, args: Record<string, unknown>) => Promise<unknown>;
 }): Promise<OrchestratorResult> {
@@ -91,6 +90,14 @@ export async function orchestrate(input: {
     };
   }
   if (early?.kind === "handoff") {
+    if (staffOnly) {
+      return done(
+        "La solicitud requiere atención humana. Redacta la respuesta; no se envía sola al cliente.",
+        0,
+        [],
+        true,
+      );
+    }
     return emptyHandoff(early.category, early.reason);
   }
 
@@ -117,18 +124,18 @@ export async function orchestrate(input: {
           });
           continue;
         }
-        if (call.name === "add_to_cart" && !input.confirmed) {
-          records.push({
-            name: call.name,
-            status: "rejected",
-            output: { error: "confirmation_required" },
-          });
-          continue;
-        }
         try {
           const output = await input.execute(call.name, call.arguments);
           records.push({ name: call.name, status: "succeeded", output });
           if (stockNeedsHuman(input.message, output)) {
+            if (staffOnly) {
+              return done(
+                "La existencia no está confirmada. Indícalo así y no cierres la venta.",
+                providerCalls,
+                records,
+                true,
+              );
+            }
             return {
               ...emptyHandoff(
                 "mandatory",
@@ -145,6 +152,14 @@ export async function orchestrate(input: {
 
       pending = records.slice(-response.calls.length);
       if (records.filter((record) => record.status === "failed").length >= 2) {
+        if (staffOnly) {
+          return done(
+            "Las herramientas no completaron la consulta. Mantén la atención humana.",
+            providerCalls,
+            records,
+            true,
+          );
+        }
         return {
           ...emptyHandoff("adaptive", "Las herramientas no pudieron completar la solicitud."),
           providerCalls,
@@ -162,6 +177,14 @@ export async function orchestrate(input: {
     throw error;
   }
 
+  if (staffOnly) {
+    return done(
+      "La consulta superó el límite de herramientas. Mantén la atención humana.",
+      providerCalls,
+      records,
+      true,
+    );
+  }
   return {
     ...emptyHandoff("adaptive", "La solicitud superó el límite de herramientas."),
     providerCalls,
