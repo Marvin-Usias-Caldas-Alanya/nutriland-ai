@@ -40,11 +40,14 @@ jobs:
       - name: Ejecutar pruebas con cobertura
         run: npm run test:coverage
 
+      - name: Normalizar rutas LCOV
+        run: node scripts/normalize-lcov.mjs
+
       - name: Compilar
         run: npm run build
 
-      - name: Análisis SonarQube
-        if: env.SONAR_TOKEN != '' && env.SONAR_HOST_URL != ''
+      - name: Análisis SonarQube Cloud
+        if: github.ref == 'refs/heads/main' || (github.event_name == 'pull_request' && github.base_ref == 'main')
         uses: SonarSource/sonarqube-scan-action@v8.5.1
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
