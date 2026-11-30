@@ -2,6 +2,18 @@
 
 El formato se inspira en Keep a Changelog. El proyecto todavía no tiene versiones publicadas.
 
+## [Sin publicar] — 0.3.0 — 2026-11-30
+
+### Añadido
+
+- Esquema aplicado en Supabase y tipos generados desde PostgreSQL.
+- Cuentas de prueba locales, no versionadas, para cliente, empleado y administrador.
+- División del paquete del navegador y redirección tras un inicio de sesión real.
+
+### Corregido
+
+- El catálogo publicado respondía 401 al visitante anónimo porque la política no podía ejecutar `private.has_permission`.
+
 ## [Sin publicar] — 0.2.0 — 2026-11-30
 
 ### Añadido

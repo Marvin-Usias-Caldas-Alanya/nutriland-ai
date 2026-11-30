@@ -2,6 +2,23 @@
 
 Ejecución local del 2026-11-30. No sustituye un análisis de SonarQube ni una corrida en GitHub Actions.
 
+## Vitest — fase 03
+
+Comando: `npm run test:coverage`, el 2026-11-30.
+
+- Vitest 5.1.2.
+- 7 archivos y 29 pruebas pasaron.
+- 0 fallos.
+
+| Medida     | Resultado         |
+| ---------- | ----------------- |
+| Sentencias | 59.33 % (197/332) |
+| Ramas      | 54.31 % (107/197) |
+| Funciones  | 50 % (49/98)      |
+| Líneas     | 60.55 % (175/289) |
+
+La meta del 85 % no está cumplida. Las pruebas unitarias aíslan Supabase con variables vacías. No demuestran por sí solas el proyecto remoto.
+
 ## Vitest — fase 02
 
 Comando: `npm run test:coverage`.
@@ -26,8 +43,8 @@ La meta del 85 % no está cumplida. El porcentaje bajó porque el código de aut
 
 Comando: `npm run test:e2e`, con Chromium instalado para Playwright.
 
-- 1 prueba pasó en Chromium: CP-007.
-- Duración de la corrida de la fase 02: 3.2 s.
+- Fase 03: 5 pruebas pasaron en Chromium, incluida la entrada real de un cliente de prueba. Duración 7.0 s.
+- Fase 02: 1 prueba pasó. Duración 3.2 s.
 
 ## Comprobaciones que no son pruebas funcionales
 
@@ -37,4 +54,5 @@ Comando: `npm run test:e2e`, con Chromium instalado para Playwright.
 
 - GitHub Actions.
 - SonarQube.
-- Pruebas de RLS, API, rendimiento y seguridad. No hay base, funciones ni tráfico que ejercer.
+- pgTAP.
+- El recorrido público completo de confirmación de correo. Supabase rechazó `example.com` y limitó el envío.

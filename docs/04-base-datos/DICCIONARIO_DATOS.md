@@ -1,6 +1,6 @@
 # Diccionario de datos
 
-La definición ejecutable está en las migraciones. Aquí se resume cada tabla. Las columnas `id uuid`, `created_at timestamptz` y, cuando existe, `updated_at timestamptz` se omiten si no aportan otra regla.
+La definición ejecutable está en las migraciones aplicadas el 2026-11-30. Aquí se resume cada tabla. Los tipos de `frontend/src/types/database.generated.ts` salieron de ese esquema y no se editaron a mano. Las columnas `id uuid`, `created_at timestamptz` y, cuando existe, `updated_at timestamptz` se omiten si no aportan otra regla.
 
 ## Identidad
 

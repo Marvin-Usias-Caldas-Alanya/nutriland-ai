@@ -1,5 +1,7 @@
 # Diagramas
 
+El diagrama describe el esquema aplicado. No sustituye el conteo SQL de 55 tablas.
+
 ## Contenedores
 
 ```mermaid

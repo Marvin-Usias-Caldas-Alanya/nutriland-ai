@@ -11,6 +11,6 @@ El archivo usa `actions/checkout@v4`, `actions/setup-node@v4` con Node.js 26 y `
 
 No hay despliegue automático a Vercel.
 
-## Pendiente
+## Estado
 
-El flujo no se ha ejecutado en GitHub porque no hay remoto ni se autorizó un push. Las ramas `develop`, `feature/*` y `fix/*` están definidas en `CONTRIBUTING.md`; `develop` todavía no existe porque el repositorio no tiene commits.
+El remoto es `https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai.git`. El flujo se publica con `main` y `develop`. No se ejecutó en GitHub antes de este push. SonarQube sigue condicionado a secretos y no marca el trabajo como fallido cuando faltan. Las pruebas de extremo a extremo no reciben credenciales: la cuenta de prueba local se omite.

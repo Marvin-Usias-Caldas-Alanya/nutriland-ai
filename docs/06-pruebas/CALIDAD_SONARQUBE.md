@@ -7,7 +7,7 @@
 - fuentes: `frontend/src`, `shared/src`, `backend/supabase/functions`;
 - pruebas: `frontend/tests`, `tests`, `backend/supabase/tests`;
 - informe LCOV: `frontend/coverage/lcov.info`;
-- exclusiones de `node_modules`, `dist`, cobertura, declaraciones, reportes de Playwright y resultados de prueba.
+- exclusiones de `node_modules`, `dist`, cobertura, declaraciones, reportes de Playwright, resultados de prueba y `database.generated.ts`.
 
 No se excluyen módulos de producto para alterar el indicador. `main.tsx` permanece dentro del análisis aunque su arranque no esté cubierto por una prueba de navegador.
 

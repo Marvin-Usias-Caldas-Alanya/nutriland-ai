@@ -14,19 +14,25 @@ Estado: hecha en local el 2026-11-30.
 
 Incluye el esquema, RLS, pantallas de autenticación y los contratos de IA, handoff e importación. No incluye la aplicación remota de migraciones ni el agente funcionando.
 
-## Fase 03 — Catálogo e inventario
+## Fase 03 — Supabase, seguridad y versionamiento
 
-Propuesta: productos, categorías, marcas y stock, con datos de desarrollo separados de producción.
+Estado: hecha en local el 2026-11-30, con SonarQube y el administrador humano pendientes.
 
-## Fase 04 — Carrito, pedidos y ventas
+Incluye la aplicación real de las migraciones, la autenticación comprobable, las pruebas de acceso y la publicación prevista en GitHub. No incluye el catálogo operativo.
+
+## Fase 04 — Catálogo e inventario
+
+Propuesta: productos, categorías, marcas y stock, con datos de desarrollo separados de producción. La importación del catálogo real queda para esta fase.
+
+## Fase 05 — Carrito, pedidos y ventas
 
 Propuesta: operación del cliente y del personal según la matriz de permisos definitiva.
 
-## Fase 05 — Conversaciones e inteligencia artificial
+## Fase 06 — Conversaciones e inteligencia artificial
 
 Propuesta: chatbot, handoff, bandeja y registro de tiempos. Depende de una clave real y de reglas que impidan inventar precios, stock o beneficios médicos.
 
-## Fase 06 — Redes, reportes y evidencia de investigación
+## Fase 07 — Redes, reportes y evidencia de investigación
 
 Propuesta: campañas, aprobación humana, tablero, exportación y la instrumentación que defina el instrumento oficial.
 

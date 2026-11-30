@@ -1,41 +1,37 @@
 # Estado del proyecto
 
-- Fase activa: 02, cerrada en local el 2026-11-30.
-- Fase 01: cerrada en local.
-- Repositorio Git: inicializado en `main`, sin commits, sin remoto y sin identidad `user.name` / `user.email`.
+- Fase activa: 03, cerrada en local el 2026-11-30 con un bloqueo externo de SonarQube y del administrador humano.
+- Fases 01 y 02: cerradas en local y conservadas en el commit `93f240b` de `main`.
+- Rama de trabajo: `develop`.
+- Supabase: proyecto `kcqnainnntrnmyoqvyna`, 11 migraciones aplicadas. No se ejecutó `db reset`.
 - Despliegue: no realizado.
-- Supabase remoto: no configurado. Las migraciones no se aplicaron.
-- SonarQube: no ejecutado.
+- SonarQube: no ejecutado. Faltan secretos.
 
-## Hecho en la fase 02
+## Comprobado en la fase 03
 
-- 55 tablas, 10 migraciones y RLS en todas las tablas de `public`.
-- Pantallas de ingreso, registro de cliente, recuperación, actualización de contraseña y perfil.
-- Rutas por rol. Sin sesión simulada: si falta Supabase, la interfaz lo dice.
-- Contratos de herramientas, handoff, eventos e importación.
-- Documentación empresarial con la consulta pública del 2026-11-30.
+- 55 tablas, 55 con RLS, 103 políticas, 14 funciones privadas, 29 disparadores, 104 índices.
+- Extensiones presentes: `pgcrypto` y `vector`, además de las propias de Supabase.
+- Semilla: 11 categorías, 1 marca, 3 canales, 4 asistentes, 3 roles y 0 productos.
+- Tres cuentas de prueba en `.env.test.local`, ignorado por Git. No son personas de la empresa.
+- Un cliente real de prueba inició sesión y llegó a `/cliente`.
+- El intento de asignarle administrador terminó en `role_assignment_forbidden`.
 
-## Resultados literales de la fase 02
+## Resultados literales
 
-| Comando                 | Resultado                                                                                                       |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `npm run typecheck`     | Código 0, tras corregir el tipo `SystemRole` en el contexto de auth                                             |
-| `npm run lint`          | Código 0, sin avisos                                                                                            |
-| `npm run test`          | 6 archivos, 24 pruebas, 0 fallos                                                                                |
-| `npm run test:coverage` | Sentencias 53.06 %, ramas 46.15 %, funciones 54.54 %, líneas 54.72 %                                            |
-| `npm run test:e2e`      | 1 prueba de Chromium pasó                                                                                       |
-| `npm run build`         | JavaScript 674.75 kB, gzip 197.82 kB. Advertencia de fragmento superior a 500 kB por incluir el SDK de Supabase |
-| `npm run check`         | Falló una vez por el tipo ausente. Tras la corrección, typecheck y build terminaron en código 0                 |
+| Comando                 | Resultado                                                                                                    |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `npm run typecheck`     | Código 0                                                                                                     |
+| `npm run lint`          | Código 0                                                                                                     |
+| `npm run test`          | 7 archivos, 29 pruebas, 0 fallos                                                                             |
+| `npm run test:coverage` | Sentencias 59.33 %, ramas 54.31 %, funciones 50 %, líneas 60.55 %                                            |
+| `npm run test:e2e`      | 5 pruebas de Chromium, 0 fallos, 7.0 s                                                                       |
+| `npm run build`         | Fragmento mayor 289.12 kB. SDK de Supabase 217.49 kB, gzip 56.22 kB. CSS 10.37 kB. Sin advertencia de 500 kB |
+| `npm run check`         | Código 0. Incluyó formato, tipos, ESLint, 29 pruebas y la compilación                                        |
 
-La cobertura bajó respecto de la fase 01 porque entró código de autenticación que no se ejecuta sin un proyecto Supabase. La meta del 85 % no está cumplida.
+La meta de cobertura del 85 % no está cumplida.
 
 ## Bloqueos
 
-- No hay proyecto Supabase, así que Auth, RLS y el enlace de recuperación no tuvieron una prueba real.
-- No hay identidad de Git, así que no se creó el commit ni la rama `develop`.
-- No hay secretos de SonarQube ni remoto.
-- La extensión `vector` y el índice HNSW no se probaron fuera de Supabase.
-
-## Pendiente inmediato
-
-Configurar `git config user.name` y `git config user.email` si se quiere el primer commit local. Crear el proyecto Supabase y aplicar las migraciones antes de probar cuentas reales.
+- El correo de ejemplo.com fue rechazado por Supabase y el envío público quedó limitado. Las cuentas de prueba se aprovisionaron por SQL, con correo ya confirmado. El flujo público de confirmación no se recorrió de punta a punta.
+- `claim_initial_administrator` ya se usó para la cuenta de prueba. Una persona real necesita otro alta privilegiada o la revocación de ese rol de prueba.
+- No hay secretos de SonarQube.

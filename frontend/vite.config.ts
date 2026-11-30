@@ -14,6 +14,18 @@ export default defineConfig({
       "@": srcDir,
     },
   },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks(id: string) {
+          if (id.includes("node_modules/@supabase") || id.includes("node_modules\\@supabase")) {
+            return "supabase";
+          }
+          return undefined;
+        },
+      },
+    },
+  },
   test: {
     environment: "jsdom",
     setupFiles: "./tests/setup.ts",

@@ -3,13 +3,20 @@ import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
 
+import { AuthProvider } from "@/features/auth/auth-context.tsx";
 import { AccessGate } from "@/features/auth/components/AccessGate.tsx";
 import { LoginForm } from "@/features/auth/components/AuthForms.tsx";
 
 describe("LoginForm", () => {
   it("valida el formulario y no simula una sesión sin Supabase", async () => {
     const user = userEvent.setup();
-    render(<LoginForm />);
+    render(
+      <MemoryRouter>
+        <AuthProvider>
+          <LoginForm />
+        </AuthProvider>
+      </MemoryRouter>,
+    );
 
     await user.click(screen.getByRole("button", { name: "Ingresar" }));
     expect(screen.queryByText("Sesión iniciada.")).not.toBeInTheDocument();

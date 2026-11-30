@@ -15,7 +15,13 @@
 
 `.env.example` replica los nombres con valores vacíos. Git ignora `.env` y `.env.*`, excepto el ejemplo.
 
-## Supabase, todavía sin proyecto
+## Supabase de desarrollo
+
+El proyecto `kcqnainnntrnmyoqvyna` está vinculado desde `backend`. La clave publicable vive en `VITE_SUPABASE_ANON_KEY` y no se versiona. La confirmación de correo sigue activa. El proveedor predeterminado de Supabase tiene límite de envío; producción necesitará SMTP propio. Las cuentas de prueba locales están en `.env.test.local`.
+
+`private.claim_initial_administrator` ya asignó el administrador de prueba. Para la persona responsable hay que registrarla y conceder el rol con una conexión `postgres`, o revocar antes el rol de prueba si se quiere usar esa función de un solo uso.
+
+## Supabase, pasos originales
 
 1. Crear un proyecto y copiar la URL y la clave anónima a `.env`. No copiar la service role al frontend.
 2. Aplicar las migraciones de `backend/supabase/migrations/` en orden, con la CLI vinculada a ese proyecto.
