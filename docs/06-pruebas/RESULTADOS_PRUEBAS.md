@@ -2,6 +2,17 @@
 
 Ejecución local del 2026-11-30. No sustituye un análisis de SonarQube ni una corrida en GitHub Actions.
 
+## Vitest — fase 04
+
+Comando: `npm run test:coverage`, el 2026-11-30.
+
+- 8 archivos y 35 pruebas pasaron.
+- 0 fallos.
+- Sentencias 33.45 % (282/843), ramas 29.78 % (193/648), funciones 23.94 % (68/284), líneas 35.35 % (257/727).
+- `shared/src/catalog` conservó 91.25 % de líneas. Las pantallas nuevas no se excluyeron.
+
+Playwright: 7 pruebas, 0 fallos, 3.8 s. Recorrió la portada, el catálogo real, el detalle con existencia no registrada y el resumen del administrador de prueba.
+
 ## Vitest — fase 03
 
 Comando: `npm run test:coverage`, el 2026-11-30.

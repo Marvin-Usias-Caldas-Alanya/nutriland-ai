@@ -2,18 +2,18 @@
 
 Sistema web empresarial para Nutriland Sport. Forma parte de una investigación universitaria de Ingeniería de Sistemas e Informática sobre un sistema híbrido de inteligencia artificial y transferencia a atención humana para redes sociales y ventas.
 
-La fase 03 dejó el esquema aplicado en el proyecto Supabase de desarrollo y la autenticación conectada. Los módulos comerciales siguen pendientes.
+La fase 04 dejó un catálogo importado desde la tienda pública, con carrito, pedidos y ventas controladas. La existencia de esos productos sigue sin registrar y el agente de inteligencia artificial no está implementado.
 
 ## Confirmado
 
 - Frontend en `frontend/`: React 19, Vite 8, TypeScript 6.0.3, Tailwind CSS 4 y una base de shadcn/ui.
 - Contrato compartido en `shared/`.
-- Supabase en `backend/supabase/`, con 11 migraciones aplicadas al proyecto de desarrollo.
+- Supabase en `backend/supabase/`, con 15 migraciones aplicadas al proyecto de desarrollo.
 - Calidad local: ESLint, Prettier, Vitest, Testing Library, Playwright y configuración de SonarQube.
 
 ## Pendiente
 
-- Catálogo, inventario, pedidos y el agente de inteligencia artificial.
+- Registro real de existencias, administrador humano y el agente de inteligencia artificial.
 - Integración real con proveedores de IA y redes sociales.
 - Despliegue en Vercel.
 - Análisis SonarQube. Faltan `SONAR_TOKEN` y `SONAR_HOST_URL`.

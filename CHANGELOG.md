@@ -2,6 +2,14 @@
 
 El formato se inspira en Keep a Changelog. El proyecto todavía no tiene versiones publicadas.
 
+## [Sin publicar] — 0.4.0 — 2026-11-30
+
+### Añadido
+
+- Importación idempotente desde la Store API pública de Nutriland Sport.
+- Catálogo, carrito, pedidos, ventas, inventario, promociones locales y paneles por rol.
+- Funciones de servidor para precio, stock, pedido y pago. Un pedido no se confirma si la existencia es desconocida.
+
 ## [Sin publicar] — 0.3.0 — 2026-11-30
 
 ### Añadido

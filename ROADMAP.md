@@ -20,13 +20,15 @@ Estado: hecha en local el 2026-11-30, con SonarQube y el administrador humano pe
 
 Incluye la aplicación real de las migraciones, la autenticación comprobable, las pruebas de acceso y la publicación prevista en GitHub. No incluye el catálogo operativo.
 
-## Fase 04 — Catálogo e inventario
+## Fase 04 — Operación comercial
 
-Propuesta: productos, categorías, marcas y stock, con datos de desarrollo separados de producción. La importación del catálogo real queda para esta fase.
+Estado: hecha en local el 2026-11-30.
 
-## Fase 05 — Carrito, pedidos y ventas
+Incluye la importación verificable del catálogo público, el catálogo navegable, el carrito, los pedidos, las ventas controladas y el inventario por movimientos. No incluye existencias reales de tienda ni un pago verificado.
 
-Propuesta: operación del cliente y del personal según la matriz de permisos definitiva.
+## Fase 05 — Inteligencia artificial agéntica
+
+Propuesta: orquestador, herramientas comerciales ya expuestas y handoff. No empieza hasta que exista una clave autorizada. No se simulan respuestas.
 
 ## Fase 06 — Conversaciones e inteligencia artificial
 
