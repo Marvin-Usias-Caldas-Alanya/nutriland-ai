@@ -20,11 +20,10 @@ export function CustomerHome() {
         <Link className="rounded-lg border border-border px-4 py-2 text-sm" to="/cliente/pedidos">
           Ver pedidos
         </Link>
+        <Link className="rounded-lg border border-border px-4 py-2 text-sm" to="/cliente/asistente">
+          Hablar con el asistente
+        </Link>
       </div>
-      <p className="text-sm text-muted-foreground">
-        El asistente inteligente se habilitará en la fase de inteligencia artificial. Esta pantalla
-        no simula respuestas.
-      </p>
     </section>
   );
 }

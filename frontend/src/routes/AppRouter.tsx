@@ -94,6 +94,36 @@ const AdminCustomersPage = lazy(() =>
     default: module.AdminCustomersPage,
   })),
 );
+const AssistantPage = lazy(() =>
+  import("@/features/ai-assistant/pages/AssistantPage.tsx").then((module) => ({
+    default: module.AssistantPage,
+  })),
+);
+const InboxPage = lazy(() =>
+  import("@/features/employee-inbox/pages/InboxPage.tsx").then((module) => ({
+    default: module.InboxPage,
+  })),
+);
+const KnowledgePage = lazy(() =>
+  import("@/features/knowledge-base/pages/KnowledgePage.tsx").then((module) => ({
+    default: module.KnowledgePage,
+  })),
+);
+const MarketingPage = lazy(() =>
+  import("@/features/marketing-ai/pages/MarketingPage.tsx").then((module) => ({
+    default: module.MarketingPage,
+  })),
+);
+const AdminAssistantPage = lazy(() =>
+  import("@/features/administrative-ai/pages/AdminAssistantPage.tsx").then((module) => ({
+    default: module.AdminAssistantPage,
+  })),
+);
+const MonitoringPage = lazy(() =>
+  import("@/features/ai-monitoring/pages/MonitoringPage.tsx").then((module) => ({
+    default: module.MonitoringPage,
+  })),
+);
 const DiagnosticsPage = lazy(() =>
   import("@/features/shell/pages/DiagnosticsPage.tsx").then((module) => ({
     default: module.DiagnosticsPage,
@@ -200,6 +230,16 @@ export function AppRouter() {
             }
           />
           <Route
+            path="/cliente/asistente"
+            element={
+              <Guarded area="customer">
+                <CustomerLayout>
+                  <AssistantPage />
+                </CustomerLayout>
+              </Guarded>
+            }
+          />
+          <Route
             path="/equipo"
             element={
               <Guarded area="employee">
@@ -225,6 +265,16 @@ export function AppRouter() {
               <Guarded area="employee">
                 <EmployeeLayout>
                   <AdminInventoryPage />
+                </EmployeeLayout>
+              </Guarded>
+            }
+          />
+          <Route
+            path="/equipo/bandeja"
+            element={
+              <Guarded area="employee">
+                <EmployeeLayout>
+                  <InboxPage />
                 </EmployeeLayout>
               </Guarded>
             }
@@ -295,6 +345,46 @@ export function AppRouter() {
               <Guarded area="administrator">
                 <AdminLayout>
                   <AdminCustomersPage />
+                </AdminLayout>
+              </Guarded>
+            }
+          />
+          <Route
+            path="/admin/conocimiento"
+            element={
+              <Guarded area="administrator">
+                <AdminLayout>
+                  <KnowledgePage />
+                </AdminLayout>
+              </Guarded>
+            }
+          />
+          <Route
+            path="/admin/contenido"
+            element={
+              <Guarded area="administrator">
+                <AdminLayout>
+                  <MarketingPage />
+                </AdminLayout>
+              </Guarded>
+            }
+          />
+          <Route
+            path="/admin/consulta"
+            element={
+              <Guarded area="administrator">
+                <AdminLayout>
+                  <AdminAssistantPage />
+                </AdminLayout>
+              </Guarded>
+            }
+          />
+          <Route
+            path="/admin/supervision"
+            element={
+              <Guarded area="administrator">
+                <AdminLayout>
+                  <MonitoringPage />
                 </AdminLayout>
               </Guarded>
             }

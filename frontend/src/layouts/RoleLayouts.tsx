@@ -6,11 +6,13 @@ const customerLinks = [
   { to: "/cliente", label: "Inicio" },
   { to: "/catalogo", label: "Catálogo" },
   { to: "/carrito", label: "Carrito" },
+  { to: "/cliente/asistente", label: "Asistente" },
   { to: "/cliente/pedidos", label: "Pedidos" },
   { to: "/cuenta", label: "Perfil" },
 ] as const;
 
 const employeeLinks = [
+  { to: "/equipo/bandeja", label: "Bandeja" },
   { to: "/equipo", label: "Operación" },
   { to: "/equipo/pedidos", label: "Pedidos" },
   { to: "/equipo/inventario", label: "Inventario" },
@@ -25,6 +27,10 @@ const adminLinks = [
   { to: "/admin/pedidos", label: "Pedidos" },
   { to: "/admin/ventas", label: "Ventas" },
   { to: "/admin/promociones", label: "Promociones" },
+  { to: "/admin/conocimiento", label: "Conocimiento" },
+  { to: "/admin/contenido", label: "Contenido" },
+  { to: "/admin/consulta", label: "Consulta" },
+  { to: "/admin/supervision", label: "Supervisión" },
   { to: "/admin/clientes", label: "Clientes" },
   { to: "/admin/diagnostico", label: "Diagnóstico" },
   { to: "/cuenta", label: "Perfil" },
