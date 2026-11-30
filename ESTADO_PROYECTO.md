@@ -6,7 +6,7 @@
 - Supabase: proyecto `kcqnainnntrnmyoqvyna`, 11 migraciones aplicadas. No se ejecutó `db reset`.
 - Despliegue: no realizado.
 - SonarQube: no ejecutado. Faltan secretos.
-- GitHub Actions: `main` terminó en éxito. El primer `develop` falló en Playwright y quedó corregido en el commit siguiente.
+- GitHub Actions: `main` terminó en éxito. El primer `develop` falló en Playwright. La corrección `95759b8` terminó en éxito.
 
 ## Comprobado en la fase 03
 
