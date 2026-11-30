@@ -2,25 +2,79 @@
 
 ## Confirmado
 
-`sonar-project.properties` apunta a:
+Proyecto SonarQube Cloud: `nutriland-ai`.
 
-- fuentes: `frontend/src`, `shared/src`, `backend/supabase/functions`;
-- pruebas: `frontend/tests`, `tests`, `backend/supabase/tests`;
-- informe LCOV: `frontend/coverage/lcov.info`;
-- exclusiones de `node_modules`, `dist`, cobertura, declaraciones, reportes de Playwright y resultados de prueba.
+- `sonar.projectKey=Marvin-Usias-Caldas-Alanya_nutriland-ai`
+- `sonar.organization=marvin-usias-caldas-alanya`
+- Servidor previsto: `https://sonarcloud.io`
+- Fuentes: `frontend/src`, `shared/src`, `backend/supabase/functions`
+- Pruebas: `frontend/tests` y `tests`
+- LCOV: `frontend/coverage/lcov.info`, con rutas normalizadas a `frontend/src` y `shared/src`
+- Exclusiones: dependencias, `dist`, cobertura, declaraciones, reportes, cachés de Playwright y `database.generated.ts`
 
-No se excluyen módulos de producto para alterar el indicador. `main.tsx` permanece dentro del análisis aunque su arranque no esté cubierto por una prueba de navegador.
+Los scripts de verificación en `scripts/` quedan fuera del análisis. Son corridas operativas, no código de producto. No hay una suite Deno con LCOV. Las Edge Functions se analizan como fuente y su cobertura no está medida.
 
-El flujo `.github/workflows/ci.yml` llama a `SonarSource/sonarqube-scan-action@v8.5.1` solo si `SONAR_TOKEN` y `SONAR_HOST_URL` tienen valor. Sin esos secretos el paso se omite; no se simula un análisis aprobado.
+`SONAR_TOKEN` y `SONAR_HOST_URL` están creados en GitHub. No se copian al repositorio.
 
-## Objetivos propuestos
+La documentación oficial de planes, consultada el 2026-11-30, limita el plan gratuito al análisis de `main` y a los pull requests cuyo destino es `main`. El análisis de `develop` como rama pertenece a un plan de pago. El workflow solo ejecuta el escáner en `main` o en un pull request hacia `main`. Si el análisis automático de SonarQube Cloud sigue activo, debe desactivarse en el proyecto porque no importa cobertura y puede chocar con el análisis de CI.
 
-Cobertura de lógica crítica igual o superior al 85 %, duplicidad de código nuevo igual o inferior al 3 %, cero vulnerabilidades críticas conocidas, cero errores bloqueantes conocidos y Quality Gate aprobado.
+## Línea base local anterior
+
+Líneas 29.01 % (325/1120), sentencias 27.44 %, ramas 24.44 %, funciones 18.28 %.
+
+## Cobertura local posterior al PROMPT 007.1
+
+Líneas 92.33 % (1084/1174), sentencias 85.70 % (1151/1343), ramas 69.32 % (696/1004), funciones 89.95 % (394/438). La medición anterior era 31.61 % de líneas (367/1161). `shared/src/ai` líneas 90.48 %. `shared/src/catalog` líneas 91.25 %. Ningún archivo del LCOV quedó en 0 % de líneas. Las ramas no alcanzan el 85 %.
+
+## Análisis del pull request #1 sobre `0c41dc5`
+
+Leído el 2026-11-30 en la API pública de SonarCloud. Es posterior al PROMPT 007.1 y anterior a las correcciones del PROMPT 007.2.
+
+| Medida                          | Resultado |
+| ------------------------------- | --------- |
+| Quality Gate                    | ERROR     |
+| Fiabilidad nueva                | D         |
+| Seguridad nueva                 | A         |
+| Mantenibilidad nueva            | A         |
+| Bugs nuevos                     | 4         |
+| Vulnerabilidades nuevas         | 0         |
+| Code smells nuevos              | 110       |
+| Cobertura nueva                 | 72.0 %    |
+| Duplicidad nueva                | 13.1 %    |
+| Hotspots de seguridad revisados | 100 %     |
+
+La cobertura nueva de SonarQube no es el porcentaje global de Vitest. En ese análisis había 1303 líneas nuevas por cubrir y 321 sin cubrir, más 813 condiciones y 271 sin cubrir.
+
+## Línea base histórica del commit `12b19ec`
+
+Quality Gate FAILED. 106 incidencias nuevas. Fiabilidad D. Cobertura nueva 18.2 %. Duplicidad nueva 13.86 %. Hotspots 0. Incidencias aceptadas 0.
+
+## Cobertura local del PROMPT 007.2
+
+Líneas 92.53 % (1363/1473), sentencias 86.65 % (1461/1686), ramas 71.26 % (950/1333), funciones 90.59 % (443/489). 13 archivos y 75 pruebas. La medición intermedia, antes de extraer la solicitud HTTP, era líneas 92.21 % (1279/1387).
+
+## Análisis del pull request #1 sobre `4b40ed6`
+
+Leído el 2026-11-30 en la API pública. Fecha del análisis: 2026-11-30T11:15:08Z.
+
+| Medida                          | Resultado |
+| ------------------------------- | --------- |
+| Quality Gate                    | OK        |
+| Fiabilidad nueva                | A         |
+| Seguridad nueva                 | A         |
+| Mantenibilidad nueva            | A         |
+| Bugs nuevos                     | 0         |
+| Vulnerabilidades nuevas         | 0         |
+| Code smells abiertos            | 94        |
+| Cobertura nueva                 | 81.9 %    |
+| Duplicidad nueva                | 0.0 %     |
+| Cobertura global del análisis   | 82.9 %    |
+| Duplicidad global del análisis  | 0.0 %     |
+| Hotspots de seguridad revisados | 100 %     |
+| Deuda técnica                   | 492 min   |
+
+Los cuatro bugs de fiabilidad quedaron cerrados como corregidos. Los 94 smells no bajan la mantenibilidad de A ni impiden el Quality Gate. La cobertura nueva de SonarQube sigue siendo distinta del porcentaje global de Vitest.
 
 ## Pendiente
 
-Ejecutar el análisis. Hasta entonces SonarQube no está aprobado y no hay duplicidad, bugs ni vulnerabilidades medidas por esa herramienta.
-
-## Lectura de la cobertura local
-
-El porcentaje de Vitest no es el Quality Gate. El informe LCOV mide los archivos que la configuración logra incluir. El paquete `shared` se prueba desde el frontend; su presencia en LCOV depende de `coverage.allowExternal`.
+La cobertura de ramas local es 71.26 % y no alcanza el objetivo interno de 85 %. No es una condición del Quality Gate. Deno no está instalado, así que no hay LCOV propio de la función alojada. Un trabajo verde de Actions no sustituye esta lectura del Quality Gate.

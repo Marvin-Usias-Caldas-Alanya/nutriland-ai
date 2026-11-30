@@ -15,6 +15,6 @@ Reglas que el SQL obliga:
 - Auditoría y eventos de investigación no tienen política de `insert` para `authenticated`.
 - Los documentos publicados de conocimiento se leen; sus borradores no.
 
-## Pendiente
+## Comprobado el 2026-11-30
 
-Estas políticas no se ejecutaron en PostgreSQL durante la fase 02. No hay resultado de pgTAP. El archivo de prueba previsto queda descrito en `docs/06-pruebas/PLAN_PRUEBAS.md` y no se simula como aprobado.
+La base remota tiene 103 políticas y RLS en las 55 tablas. Con la clave publicable, un anónimo leyó 11 categorías y el nombre legal. No leyó perfiles, conversaciones ni inventario. Un cliente autenticado no insertó productos, auditoría ni eventos. Al simular su sesión, el disparador rechazó el rol administrador con `role_assignment_forbidden` y la transacción no dejó cambios. No hay una suite pgTAP.

@@ -1,8 +1,12 @@
 # Modelo de datos
 
-## Confirmado en la fase 02
+## Confirmado en la fase 03
 
-Hay 55 tablas en `public`, definidas en 10 migraciones de `backend/supabase/migrations/`. Todas tienen clave UUID, RLS activa y las relaciones declaradas en SQL. No se ejecutaron contra un proyecto remoto.
+El 2026-11-30 la CLI aplicó 11 migraciones al proyecto `kcqnainnntrnmyoqvyna`. Una consulta real contó 55 tablas en `public`, 55 con RLS, 103 políticas, 14 funciones en `private`, 29 disparadores públicos, 104 índices y las extensiones `pgcrypto` y `vector`, entre otras del proveedor. El 2026-11-30 se importaron 237 productos publicados desde la Store API. No tienen existencias contadas.
+
+## Diseño de la fase 02
+
+Hay 55 tablas en `public`. La migración `20261130121000` no agrega tablas: concede a `anon` la ejecución de `private.has_permission`, necesaria para leer el catálogo publicado.
 
 La moneda almacenada es PEN y la zona de presentación es `America/Lima`, en `company_settings`. Los instantes usan `timestamptz`.
 

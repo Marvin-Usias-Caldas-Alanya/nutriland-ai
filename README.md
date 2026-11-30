@@ -2,21 +2,21 @@
 
 Sistema web empresarial para Nutriland Sport. Forma parte de una investigación universitaria de Ingeniería de Sistemas e Informática sobre un sistema híbrido de inteligencia artificial y transferencia a atención humana para redes sociales y ventas.
 
-La fase 01 deja el monorepositorio inicializado. No incluye todavía los módulos de negocio ni una base de datos definitiva.
+La versión preparada es 1.0.0. La existencia importada sigue sin registrar. No hay búsqueda vectorial ni publicación automática en redes. La fusión con `main` y el hosting público siguen pendientes.
 
 ## Confirmado
 
 - Frontend en `frontend/`: React 19, Vite 8, TypeScript 6.0.3, Tailwind CSS 4 y una base de shadcn/ui.
 - Contrato compartido en `shared/`.
-- Estructura de Supabase en `backend/supabase/`, sin tablas ni funciones desplegadas.
+- Supabase en `backend/supabase/`, con 26 migraciones aplicadas al proyecto `kcqnainnntrnmyoqvyna`.
 - Calidad local: ESLint, Prettier, Vitest, Testing Library, Playwright y configuración de SonarQube.
 
 ## Pendiente
 
-- Proyecto Supabase en la nube, migraciones y RLS.
-- Integración real con proveedores de IA y redes sociales.
-- Despliegue en Vercel.
-- Repositorio remoto y primer commit. Git está inicializado solo en local.
+- El propietario confirma el correo institucional, define su contraseña y comprueba `/admin`.
+- Autorizar la fusión del pull request #1 y pulsar Deploy en Vercel.
+- Registro real de existencias y embeddings de conocimiento.
+- El Quality Gate del pull request #1 quedó aprobado en `7c5dcf1`. Esa aprobación no cubre commits posteriores hasta un análisis nuevo.
 
 ## Requisitos locales
 

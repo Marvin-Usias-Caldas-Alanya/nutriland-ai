@@ -1,6 +1,6 @@
 # Matriz de permisos
 
-Estado: implementada como datos semilla de `permissions` y `role_permissions`, sujeta a validación con el negocio. No es la matriz oficial de la tesis.
+Estado: semilla aplicada en PostgreSQL el 2026-11-30 y sujeta a validación con el negocio. No es la matriz oficial de la tesis.
 
 | Permiso                             | Administrador | Empleado  | Cliente        |
 | ----------------------------------- | ------------- | --------- | -------------- |

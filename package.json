@@ -19,7 +19,7 @@
     "format:check": "prettier --check .",
     "typecheck": "npm run typecheck -w @nutriland/shared && npm run typecheck -w @nutriland/frontend",
     "test": "npm run test -w @nutriland/frontend",
-    "test:coverage": "npm run test:coverage -w @nutriland/frontend",
+    "test:coverage": "npm run test:coverage -w @nutriland/frontend && node scripts/normalize-lcov.mjs",
     "test:e2e": "playwright test",
     "check": "npm run format:check && npm run typecheck && npm run lint && npm run test && npm run build"
   },

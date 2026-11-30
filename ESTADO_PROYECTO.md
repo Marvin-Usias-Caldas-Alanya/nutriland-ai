@@ -1,41 +1,116 @@
 # Estado del proyecto
 
-- Fase activa: 02, cerrada en local el 2026-11-30.
-- Fase 01: cerrada en local.
-- Repositorio Git: inicializado en `main`, sin commits, sin remoto y sin identidad `user.name` / `user.email`.
-- Despliegue: no realizado.
-- Supabase remoto: no configurado. Las migraciones no se aplicaron.
-- SonarQube: no ejecutado.
+- Fase activa: 08, entrega de la versión 1.0.0, el 2026-11-30. El pull request #1 está abierto y sin fusionar. Vercel todavía no tiene una URL pública verificada.
+- Fases 01 y 02: cerradas en local y conservadas en el commit `93f240b` de `main`.
+- Rama de trabajo: `develop`.
+- Supabase: proyecto `kcqnainnntrnmyoqvyna`, 27 migraciones aplicadas. La última es `20261130180000_business_indicators_search_path.sql`. No se ejecutó `db reset`.
+- Edge Function desplegada: `assistant`. La clave `GEMINI_API_KEY` ya existía y no se volvió a crear ni se mostró.
+- Despliegue de la aplicación web: no realizado.
+- SonarQube Cloud: los secretos `SONAR_TOKEN` y `SONAR_HOST_URL` ya están en GitHub. Su análisis todavía no se ha comprobado. El plan gratuito documentado solo analiza `main` y los pull requests hacia `main`.
+- GitHub Actions: `main` terminó en éxito. El primer `develop` falló en Playwright. La corrección `95759b8` terminó en éxito.
 
-## Hecho en la fase 02
+## Comprobado en la fase 03
 
-- 55 tablas, 10 migraciones y RLS en todas las tablas de `public`.
-- Pantallas de ingreso, registro de cliente, recuperación, actualización de contraseña y perfil.
-- Rutas por rol. Sin sesión simulada: si falta Supabase, la interfaz lo dice.
-- Contratos de herramientas, handoff, eventos e importación.
-- Documentación empresarial con la consulta pública del 2026-11-30.
+- 55 tablas, 55 con RLS, 103 políticas, 14 funciones privadas, 29 disparadores, 104 índices.
+- Extensiones presentes: `pgcrypto` y `vector`, además de las propias de Supabase.
+- Semilla inicial: 11 categorías, 1 marca, 3 canales, 4 asistentes y 3 roles.
+- Catálogo público importado el 2026-11-30: la Store API anunció 239 productos en 5 páginas. Se persistieron 237. Dos quedaron excluidos (`wc:2920` sin precio regular y `wc:2338` sin URL de origen). Segunda corrida: 0 inserciones y 237 actualizaciones.
+- Conteos reales tras la importación: 237 productos, 237 variantes, 841 imágenes, 34 marcas, 11 categorías, 236 precios promocionales, precios regulares de S/ 14.00 a S/ 1,179.00. Existencias registradas: 0. Las 237 variantes siguen en `unknown`.
+- Tres cuentas de prueba en `.env.test.local`, ignorado por Git. No son personas de la empresa.
+- Un cliente real de prueba inició sesión y llegó a `/cliente`.
+- El intento de asignarle administrador terminó en `role_assignment_forbidden`.
 
-## Resultados literales de la fase 02
+## Comprobado en la fase 06
 
-| Comando                 | Resultado                                                                                                       |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------- |
-| `npm run typecheck`     | Código 0, tras corregir el tipo `SystemRole` en el contexto de auth                                             |
-| `npm run lint`          | Código 0, sin avisos                                                                                            |
-| `npm run test`          | 6 archivos, 24 pruebas, 0 fallos                                                                                |
-| `npm run test:coverage` | Sentencias 53.06 %, ramas 46.15 %, funciones 54.54 %, líneas 54.72 %                                            |
-| `npm run test:e2e`      | 1 prueba de Chromium pasó                                                                                       |
-| `npm run build`         | JavaScript 674.75 kB, gzip 197.82 kB. Advertencia de fragmento superior a 500 kB por incluir el SDK de Supabase |
-| `npm run check`         | Falló una vez por el tipo ausente. Tras la corrección, typecheck y build terminaron en código 0                 |
+- Pedido fixture `e05dafdf-e48d-4935-b6bf-9f8ed3fc0b5e` y venta `814b7331-42b4-4d38-b848-bd8a3f40d761` sobre el producto borrador `FIXTURE fase 06`. No es una venta de Nutriland Sport. El catálogo público no devolvió ese slug.
+- Saldo conocido 5, pedido a 4, la venta no volvió a descontar, un segundo cumplimiento fue rechazado, el pago pasó de pendiente a verificado por el administrador de prueba, el cliente no pudo verificar el pago ni cambiar precio o stock, una salida de 1000 fue rechazada, una cancelación independiente repuso una unidad y un segundo pedido sin carrito fue rechazado. El evento del pedido quedó con `data_origin` `test`.
+- Confirmación de carrito: preparar no agrega la línea, confirmar sí, y la misma operación no se puede confirmar dos veces.
+- Dos reclamaciones simultáneas de la misma conversación: una tuvo éxito y la otra devolvió `invalid_conversation_transition`. Una segunda solicitud de handoff fue rechazada. El cliente no leyó `copilot_suggestions`.
+- Realtime: sin fijar el token de la sesión, la suscripción llegó a `SUBSCRIBED` y recibió 0 eventos. Con `realtime.setAuth`, recibió 1 inserción de la conversación observada y 0 de otra conversación.
+- Llamadas con `providerCalls` devuelto: 17 (3, 3, 2, 1, 3, 2 y 3). Tres respuestas del copiloto terminaron en HTTP 409 sin devolver el contador. Cuatro respuestas anteriores devolvieron 0 porque la reserva de cuota falló antes del modelo. No hubo HTTP 429.
+- La consulta administrativa real, antes de corregir el agregado, respondió «237 productos publicados y 1 venta». Después, `commercial_snapshot` devolvió `publishedProducts` 237, `brands` 34, `categories` 11, `unknownVariants` 237, `knownUnits` 0, `salesCount` 0, `fixtureSalesExcluded` 1, `verifiedPayments` 0 y `queuedHandoffs` 0. El cliente no pudo ejecutarlo.
+- RAG textual: `search_knowledge_text` recuperó «Datos institucionales verificados» y una respuesta real citó «Jr. Ayacucho 322, Huancayo» tras `search_knowledge_base` con 2 llamadas. No se generaron embeddings ni una búsqueda vectorial. La documentación de precios consultada el 2026-11-30 indica que `gemini-embedding-001` y `gemini-embedding-2` tienen entrada gratuita y admiten 1536 dimensiones.
+- Marketing: una generación real repitió afirmaciones de recuperación muscular y función cognitiva que ya están en la descripción importada de CREATINE MICRONIZED de 300 g. No se aprobó ni se publicó en una red.
+- Copiloto: una llamada real usó `search_products` dos veces y `get_current_price`. La sugerencia guardada fue el aviso de límite de herramientas, no un texto de precio. El cliente recibió 0 filas. No se envió al cliente.
+- La cuota horaria de 40 llamadas vive en `private.ai_call_log` y `reserve_ai_call`, ejecutable solo por `service_role`.
 
-La cobertura bajó respecto de la fase 01 porque entró código de autenticación que no se ejecuta sin un proyecto Supabase. La meta del 85 % no está cumplida.
+## Comprobado en la fase 07
+
+- `commercial_snapshot` devolvió 237 productos, 0 ventas empresariales y 1 venta fixture excluida.
+- Marketing real: 3 llamadas, herramientas `search_products` y `get_current_price`. El texto guardado empieza por el aviso de revisión humana y conserva «S/ 149». No quedaron las frases de recuperación muscular ni función cognitiva.
+- Administración real: 2 llamadas. La respuesta dijo 237 productos y 0 ventas empresariales.
+- Copiloto real: 3 llamadas. La sugerencia privada citó CREATINE MICRONIZED de 1000 g a 309 PEN y existencia `unknown`. No usó el aviso de límite. El cliente recibió 0 filas. La búsqueda no devolvió la presentación de 300 g pedida.
+- No hubo HTTP 429. No se generaron embeddings.
+
+## Comprobado en la fase 07.1
+
+- La propuesta del copiloto compara la presentación pedida con todos los resultados. Si hay una de 300 g, no usa la de 1000 g. Si no hay coincidencia, el texto dice que no encontró la presentación solicitada y nombra la alternativa.
+- El contexto de la conversación se pasa al orquestador. La prueba de regresión no llama a Gemini.
+- Deno no está instalado en esta máquina. No se generó LCOV de las Edge Functions. La lógica reutilizable del orquestador se midió con Vitest en `shared/src/ai`.
+- La función alojada no se volvió a desplegar en esta corrida. El código corregido está en el repositorio.
+
+## Comprobado en la fase 07.2
+
+- El análisis de SonarQube del pull request #1 sobre `0c41dc5` quedó en Quality Gate ERROR. Fiabilidad nueva D (4 bugs). Seguridad A. Mantenibilidad A. Cobertura nueva 72.0 %. Duplicidad nueva 13.1 % (840 de 6433 líneas). Hotspots revisados 100 %. Ese análisis es posterior al PROMPT 007.1 y anterior a las correcciones de esta fase.
+- La línea base histórica del commit `12b19ec` sigue siendo la aportada: Quality Gate FAILED, 106 incidencias, fiabilidad D, cobertura nueva 18.2 % y duplicidad nueva 13.86 %.
+- La lógica de IA vive en `shared/src/ai`. Las Edge Functions reexportan ese código. El despliegue copia esos archivos dentro de la función porque, sin Docker, la CLI no sigue importaciones fuera de `supabase/functions`.
+- `assistant` se desplegó en `kcqnainnntrnmyoqvyna` después de la copia. No se hizo una llamada nueva a Gemini.
+- Deno no está instalado. No hay LCOV separado de Edge Functions. La lógica extraída se mide con Vitest.
+- `npm run check` terminó con código 0. Vitest: 13 archivos, 75 pruebas, 0 fallos. Líneas 92.53 % (1363/1473), sentencias 86.65 % (1461/1686), ramas 71.26 % (950/1333), funciones 90.59 % (443/489). Playwright: 8 pruebas, 0 fallos, 11.0 s. Índice de producción 241.93 kB, gzip 74.66 kB.
+- El análisis de `4b40ed6` en el pull request #1 aprobó el Quality Gate. Fiabilidad, seguridad y mantenibilidad nuevas en A. Cobertura nueva 81.9 %. Duplicidad nueva 0.0 %. Bugs nuevos 0. Vulnerabilidades nuevas 0. Hotspots revisados 100 %. Quedan 94 code smells abiertos. La deuda técnica informada es 492 minutos.
+
+## Comprobado en la fase 08
+
+- La cuenta `74020389@continental.edu.pe` existe, todavía sin confirmar, con los roles activos `administrator` y `customer`. Supabase aceptó el envío del código de acceso con HTTP 200. El ingreso a `/admin` no se pudo comprobar porque la contraseña la define el propietario.
+- Siguen activos un administrador de prueba, un empleado de prueba y un cliente de prueba. No se retiró el administrador de prueba.
+- `AI_ALLOWED_EMAILS` contiene solo el correo institucional. Las cuentas `@nutriland.invalid` siguen pudiendo llamar al modelo. Un visitante cualquiera no.
+- La función `assistant` activa es la versión 14, actualizada el 2026-11-30T11:13:45Z. Una llamada de copiloto devolvió HTTP 200, `providerCalls` 2, y el texto «No encontré ningún producto de creatina de 300 g». No mencionó 1000 g. El catálogo publicado tiene 9 nombres con creatina y 300, y 6 con creatina y 1000.
+- Hay 237 productos publicados y 1 borrador fixture. 56 tablas públicas, las 56 con RLS. 26 migraciones.
+- `anon` solo puede ejecutar las siete funciones públicas del catálogo. `authenticated` conserva `place_order` y `search_products`.
+- Las siete incidencias críticas de SonarQube son complejidad cognitiva. No son bugs ni vulnerabilidades. No se refactorizó el código para el despliegue.
+- El pull request #1 está `mergeable` y `clean`. `main` sigue en `93f240b`. No se fusionó ni se etiquetó `v1.0.0`.
+
+## Comprobado en el ajuste previo al despliegue
+
+- La cuenta `74020389@continental.edu.pe` está confirmada, activa y conserva el rol `administrator`. No se cambió su contraseña. Queda 1 administrador activo.
+- El rol `administrator` del administrador fixture quedó revocado. La cuenta sigue existiendo, con el rol `customer`. Siguen 1 empleado fixture y 3 clientes fixture, contando el rol `customer` de esas cuentas. No se borraron ventas ni existencias de prueba.
+- `commercial_summary()` sin el filtro devuelve 237 publicados, 237 registrados, 0 unidades, 0 ventas y 0 pagos verificados. Excluye 1 venta y 4 unidades fixture. Con `p_include_fixtures` true, un administrador vuelve a ver 238 registrados, 4 unidades, S/ 10.00 en ventas y S/ 10.00 verificados.
+- `search_products('creatina de 300 g')` devolvió total 9, 8 presentaciones de 300 g, 0 de 1000 g y 9 existencias `unknown`.
+- Las cinco funciones privadas que tenían `search_path` mutable quedaron con `search_path` definido: `assert_origin`, `effective_unit_price`, `require_commercial_write`, `require_conversation_server` y `require_order_transition_function`.
+- Un alta o cambio de correo hacia `@nutriland.invalid` hecho por el servicio público de Auth queda rechazado con `fixture_domain_closed`. Las cuentas fixture ya creadas siguen pudiendo llamar a Gemini. `AI_ALLOWED_EMAILS` no se modificó.
+- La protección de contraseñas filtradas de Supabase Auth exige el plan Pro o superior, según la documentación oficial de contraseñas y la tabla de precios consultadas el 2026-11-30. No se contrató.
+- La función `assistant` no se volvió a desplegar. La búsqueda que ya ejecuta quedó corregida en PostgreSQL.
+- `npm run check` terminó con código 0. Vitest: 13 archivos, 77 pruebas, 0 fallos. Líneas 92.70 % (1423/1535), sentencias 86.88 % (1530/1761), ramas 71.98 % (1020/1417), funciones 90.78 % (463/510). Playwright: 8 pruebas, 0 fallos, 11.8 s. Índice de producción 241.98 kB, gzip 74.69 kB.
+- Vercel no se desplegó. `main` no se fusionó.
+- El Quality Gate del pull request #1 sobre `36a2de0` quedó OK el 2026-11-30T19:05:17Z. Fiabilidad, seguridad y mantenibilidad nuevas en A. Cobertura nueva 82.4 %. Duplicidad nueva 0.0 %. Bugs nuevos 0. Vulnerabilidades nuevas 0. Hotspots revisados 100 %. Quedan 98 code smells abiertos. GitHub Actions del mismo commit terminó en éxito.
+
+## Comprobado en la fase 05
+
+- Proveedor: Gemini, modelo `gemini-3.5-flash-lite`. La página oficial de precios consultada el 2026-11-30 indica entrada y salida gratuitas para ese modelo. No se activó facturación ni otro proveedor.
+- La llamada usa `generateContent` con function calling. Una prueba real devolvió creatinas del catálogo, con precios publicados y existencia `unknown`. El modelo dijo que esa existencia no está confirmada.
+- Respuestas del proveedor con `providerCalls` informado: 13 en total, repartidas en cinco respuestas (1, 3, 3, 3 y 3). Tres solicitudes anteriores llegaron al proveedor y terminaron en HTTP 409 antes de devolver ese contador. No hubo HTTP 429.
+- Quedaron persistidos 5 eventos `ai_response_generated`, 8 `inquiry_received`, 1 `handoff_requested`, 1 `seller_assigned` y 1 `first_human_response`.
+- Recuperación de conocimiento: búsqueda textual de PostgreSQL. No se generaron embeddings. Sigue la columna `vector(1536)`. Hay un documento institucional publicado.
+- Playwright recorrió la solicitud humana, la bandeja, la respuesta del empleado y la devolución a la IA sin llamar a Gemini. La actualización comprobada es el refresco periódico; la suscripción Realtime está conectada en la pantalla, pero esta prueba no aisló el evento de websocket.
+- La prueba integral de pedido, venta y pago quedó pendiente al cerrar la fase 05 y se ejecutó en la fase 06.
+
+## Resultados literales
+
+| Comando                 | Resultado                                                                                                                                              |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run typecheck`     | Código 0                                                                                                                                               |
+| `npm run lint`          | Código 0 después de declarar los globales de Node en los scripts                                                                                       |
+| `npm run test`          | 11 archivos, 63 pruebas, 0 fallos. Se añadieron 11 respecto de las 52 de la fase 07                                                                    |
+| `npm run test:coverage` | Sentencias 85.70 % (1151/1343), ramas 69.32 % (696/1004), funciones 89.95 % (394/438), líneas 92.33 % (1084/1174). Partía de líneas 31.61 % (367/1161) |
+| `npm run test:e2e`      | 8 pruebas, 0 fallos, 11.0 s                                                                                                                            |
+| `npm run build`         | Índice 241.90 kB, gzip 74.64 kB. Supabase 217.49 kB, gzip 56.22 kB. Gráfico diferido 416.62 kB, gzip 118.59 kB. CSS 14.18 kB, gzip 3.83 kB             |
+
+`npm run check` de la fase 07.1 terminó con código 0. La meta de líneas del 85 % quedó en 92.33 %. Ningún archivo medido quedó en 0 % de líneas. La línea 10 de `main.tsx`, el lanzamiento de un error si falta `#root`, sigue sin ejecutarse. El LCOV cubre frontend y `shared`. Las Edge Functions y PostgreSQL no tienen cobertura medida. SonarQube Cloud no tiene un resultado leído.
+
+Líneas por módulo: admin 98.66 % (147/149), asistente comercial 92.31 % (60/65), autenticación 90.51 % (124/137), carrito 87.88 % (29/33), catálogo 81.25 % (65/80), conversaciones 92.86 % (39/42), bandeja 90.32 % (28/31), conocimiento 73.53 % (25/34), marketing 91.46 % (75/82), pedidos 100 % (32/32), consulta administrativa 80.95 % (17/21), supervisión 96.55 % (28/29), `shared/src/ai` 90.48 % (114/126), `shared/src/catalog` 91.25 % (73/80).
 
 ## Bloqueos
 
-- No hay proyecto Supabase, así que Auth, RLS y el enlace de recuperación no tuvieron una prueba real.
-- No hay identidad de Git, así que no se creó el commit ni la rama `develop`.
-- No hay secretos de SonarQube ni remoto.
-- La extensión `vector` y el índice HNSW no se probaron fuera de Supabase.
-
-## Pendiente inmediato
-
-Configurar `git config user.name` y `git config user.email` si se quiere el primer commit local. Crear el proyecto Supabase y aplicar las migraciones antes de probar cuentas reales.
+- El correo de ejemplo.com fue rechazado por Supabase y el envío público quedó limitado. Las cuentas de prueba se aprovisionaron por SQL, con correo ya confirmado. El flujo público de confirmación no se recorrió de punta a punta.
+- `claim_initial_administrator` ya se usó para la cuenta de prueba. El alta de una persona real queda en `private.grant_administrator` y requiere su correo, no su contraseña. No se retiró el único administrador activo.
+- El análisis de SonarQube Cloud todavía no tiene un resultado leído. No hay Quality Gate, duplicidad ni vulnerabilidades medidas.

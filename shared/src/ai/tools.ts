@@ -10,6 +10,8 @@ export const AI_TOOL_NAMES = [
   "get_order_status",
   "search_knowledge_base",
   "request_human_handoff",
+  "request_stock_confirmation",
+  "commercial_snapshot",
   "summarize_conversation",
   "generate_social_content",
 ] as const;
@@ -28,6 +30,7 @@ export type AiAssistantCode = (typeof AI_ASSISTANT_CODES)[number];
 const WRITE_TOOLS = new Set<AiToolName>([
   "add_to_cart",
   "request_human_handoff",
+  "request_stock_confirmation",
   "generate_social_content",
 ]);
 

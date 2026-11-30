@@ -1,26 +1,25 @@
 # Arquitectura de inteligencia artificial
 
-Estado: diseño de la fase 02. No hay proveedor conectado ni llamadas de pago.
+Estado: fase 07, el 2026-11-30. El proveedor conectado es Gemini en el nivel gratuito. No hay fallback a un proveedor de pago. La recuperación de esta versión es textual. No se generaron embeddings. Solo las cuentas `@nutriland.invalid` o las listadas en `AI_ALLOWED_EMAILS` pueden llamar al modelo.
 
 ## Confirmado
 
-El motor futuro es independiente del catálogo y de la autenticación. Vivirá en Edge Functions y se divide en:
+La Edge Function `assistant` valida el JWT del usuario, aplica las reglas de `shared/src/ai` y llama a `generateContent`. El modelo configurado por defecto es `gemini-3.5-flash-lite`. La [página de precios](https://ai.google.dev/gemini-api/docs/pricing) consultada el 2026-11-30 indica entrada y salida gratuitas para ese modelo. También figuran como gratuitos `gemini-3.8-flash` y `gemini-embedding-001`. No se cambió la dimensión `vector(1536)` ni se generaron embeddings, porque no se comprobó en esta fase que la salida gratuita del modelo de embeddings sea de 1536 dimensiones. La recuperación implementada es textual, con `search_vector` y `plainto_tsquery('spanish', ...)`.
 
-- adaptador de proveedor;
-- orquestación;
-- instrucciones por asistente;
-- registro y validación de herramientas;
-- recuperación de conocimiento;
-- memoria;
-- políticas de handoff;
-- telemetría.
+```mermaid
+flowchart LR
+  cliente[Cliente autenticado] --> funcion[Edge Function assistant]
+  funcion --> reglas[Reglas y herramientas]
+  reglas --> gemini[Gemini generateContent]
+  reglas --> postgres[PostgreSQL y RLS]
+  gemini --> reglas
+  reglas --> cliente
+  cliente --> handoff[Handoff sin Gemini]
+  handoff --> postgres
+```
 
-Los cuatro asistentes semilla son `commercial`, `marketing`, `seller_copilot` y `administrative`. Cada uno tiene herramientas permitidas en `ai_assistant_tools`. Una herramienta no autorizada para ese asistente no debe ejecutarse aunque el modelo la nombre.
-
-Las herramientas que cambian estado son `add_to_cart`, `request_human_handoff` y `generate_social_content`. Precio, stock, promociones y pedidos salen de tablas, no del texto del modelo.
-
-`knowledge_chunks` reserva `extensions.vector(1536)`. El contenido recuperado se trata como dato. Precios y existencias no dependen solo de embeddings.
+Las herramientas se ejecutan solo si el asistente las tiene en `ai_assistant_tools` y el orquestador las autoriza. `add_to_cart` exige que el mensaje del cliente contenga «confirmo». Si el copiloto pide una presentación, por ejemplo 300 g, la propuesta usa solo el resultado que la contiene. Si ninguno coincide, dice que no encontró esa presentación y enumera alternativas. No sustituye en silencio una de 1000 g. El nivel gratuito puede usar el contenido para mejorar los productos de Google; la pantalla lo advierte y el texto se minimiza antes de salir.
 
 ## Pendiente
 
-Implementar el orquestador, los límites de tokens, los timeouts y la evaluación de pertinencia del handoff. Esas piezas corresponden a una fase posterior.
+Generar embeddings solo si se comprueba la dimensión. Medir el copiloto y el asistente administrativo con una llamada real. No se hizo en esta fase para no repetir consumo.

@@ -4,9 +4,11 @@ import {
   loginSchema,
   passwordRecoverySchema,
   passwordUpdateSchema,
+  routeForRole,
 } from "@nutriland/shared";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router";
 
 import { Button } from "@/components/ui/button.tsx";
 import { FormMessage, TextField } from "@/components/ui/input.tsx";
@@ -19,6 +21,20 @@ import {
   type AuthActionResult,
 } from "../auth-service.ts";
 import { getPasswordAuthClient } from "../supabase-auth.ts";
+import { useAuth } from "../use-auth.ts";
+
+function useRedirectWhenAuthenticated() {
+  const auth = useAuth();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (auth.status === "authenticated") {
+      void Promise.resolve(navigate(routeForRole(auth.role), { replace: true })).catch(() => {
+        // La sesión sigue activa si el enrutador rechaza la transición.
+      });
+    }
+  }, [auth.role, auth.status, navigate]);
+}
 
 function resultMessage(result: AuthActionResult, success: string): string {
   if (result.status === "unconfigured") return "Supabase no configurado";
@@ -27,6 +43,7 @@ function resultMessage(result: AuthActionResult, success: string): string {
 }
 
 export function LoginForm() {
+  useRedirectWhenAuthenticated();
   const [message, setMessage] = useState<string | null>(null);
   const form = useForm({
     resolver: zodResolver(loginSchema),

@@ -14,7 +14,7 @@ Nutriland AI es un sistema real en construcción, no un prototipo visual desecha
 
 - El frontend presenta y consulta. No decide autorización ni reglas críticas.
 - Supabase es el backend previsto. No agregues Express sin un ADR.
-- La inteligencia artificial se ejecuta en backend y todavía no se implementa: no hay claves privadas.
+- La inteligencia artificial se ejecuta en la Edge Function `assistant` con Gemini gratuito. No muestres ni copies `GEMINI_API_KEY`.
 - No escribas secretos en código, documentación ni variables `VITE_`.
 - No uses datos ficticios como sustituto permanente de PostgreSQL.
 - No declares SonarQube, cobertura objetivo ni despliegue como aprobados sin una ejecución real.

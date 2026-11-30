@@ -1,3 +1,5 @@
 # Utilidades compartidas de Edge Functions
 
-Reservado. Aquí irán validación, respuestas HTTP y autenticación cuando dos funciones reales las compartan. No hay utilidades vacías en la fase 01.
+Estos archivos reexportan `shared/src/ai`. La lógica se mantiene en un solo lugar.
+
+`scripts/deploy-assistant.mjs` copia esa lógica dentro de esta carpeta antes de subir `assistant` y restaura las reexportaciones al terminar. Sin Docker, la CLI de Supabase no sigue una importación que sale de `supabase/functions`.

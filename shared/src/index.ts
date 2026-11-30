@@ -38,6 +38,35 @@ export type { ConversationStatus, HandoffCategory } from "./conversations/lifecy
 export { AI_ASSISTANT_CODES, AI_TOOL_NAMES, toolChangesState } from "./ai/tools.ts";
 export type { AiAssistantCode, AiToolName } from "./ai/tools.ts";
 export {
+  ASSISTANT_TOOLS,
+  decideBeforeModel,
+  minimizeForModel,
+  reviewMarketingDraft,
+  toolAllowed,
+} from "./ai/policy.ts";
+export {
+  catalogQueryMatches,
+  orchestrate,
+  ProviderLimitError,
+  ProviderUnavailableError,
+} from "./ai/orchestrator.ts";
+export { handleAssistantRequest } from "./ai/http.ts";
+export type { AssistantDatabase, AssistantQuery } from "./ai/http.ts";
+export {
+  assembleAssistantReply,
+  interpretModelParts,
+  modelAccessAllowed,
+  modelPrompt,
+  planToolCall,
+  quotaFailure,
+  rateLimitExceeded,
+  recentContext,
+  safeDetail,
+  scrubForModel,
+  validateAssistantRequest,
+} from "./ai/runtime.ts";
+export type { OrchestratorResult } from "./ai/orchestrator.ts";
+export {
   DATA_ORIGINS,
   MEASUREMENT_EVENT_TYPES,
   measurementEventSchema,
@@ -49,3 +78,14 @@ export {
   minorUnitsToPen,
 } from "./catalog/import.ts";
 export type { CatalogImportRequest } from "./catalog/import.ts";
+export {
+  availabilityLabel,
+  commercialErrorMessage,
+  decodeHtml,
+  effectiveUnitPrice,
+  lineAmount,
+  mapStoreProduct,
+  slugify,
+  stripHtml,
+} from "./catalog/commerce.ts";
+export type { ImportedCatalogItem } from "./catalog/commerce.ts";

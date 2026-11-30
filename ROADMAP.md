@@ -14,21 +14,37 @@ Estado: hecha en local el 2026-11-30.
 
 Incluye el esquema, RLS, pantallas de autenticación y los contratos de IA, handoff e importación. No incluye la aplicación remota de migraciones ni el agente funcionando.
 
-## Fase 03 — Catálogo e inventario
+## Fase 03 — Supabase, seguridad y versionamiento
 
-Propuesta: productos, categorías, marcas y stock, con datos de desarrollo separados de producción.
+Estado: hecha en local el 2026-11-30, con SonarQube y el administrador humano pendientes.
 
-## Fase 04 — Carrito, pedidos y ventas
+Incluye la aplicación real de las migraciones, la autenticación comprobable, las pruebas de acceso y la publicación prevista en GitHub. No incluye el catálogo operativo.
 
-Propuesta: operación del cliente y del personal según la matriz de permisos definitiva.
+## Fase 04 — Operación comercial
 
-## Fase 05 — Conversaciones e inteligencia artificial
+Estado: hecha en local el 2026-11-30.
 
-Propuesta: chatbot, handoff, bandeja y registro de tiempos. Depende de una clave real y de reglas que impidan inventar precios, stock o beneficios médicos.
+Incluye la importación verificable del catálogo público, el catálogo navegable, el carrito, los pedidos, las ventas controladas y el inventario por movimientos. No incluye existencias reales de tienda ni un pago verificado.
 
-## Fase 06 — Redes, reportes y evidencia de investigación
+## Fase 05 — Inteligencia artificial agéntica
 
-Propuesta: campañas, aprobación humana, tablero, exportación y la instrumentación que defina el instrumento oficial.
+Estado: hecha el 2026-11-30 con Gemini gratuito y handoff independiente del proveedor.
+
+## Fase 06 — Cierre funcional
+
+Estado: hecha en local el 2026-11-30. La prueba fixture, la confirmación de carrito, Realtime autenticado y una respuesta RAG quedaron comprobadas. No hay embeddings almacenados, no hay publicación automática en redes y no se desplegó la aplicación web.
+
+## Fase 07 — Calidad y estabilización
+
+Estado: el 2026-11-30 el pull request #1 aprobó el Quality Gate en el commit `4b40ed6`. Fiabilidad, seguridad y mantenibilidad nuevas quedaron en A. Cobertura nueva 81.9 %. Duplicidad nueva 0.0 %. El análisis anterior, `0c41dc5`, había fallado con fiabilidad D, cobertura nueva 72.0 % y duplicidad nueva 13.1 %.
+
+## Fase 08 — Publicación
+
+Estado: preparada el 2026-11-30. El administrador humano está confirmado y entró a `/admin`. El administrador fixture ya no tiene ese rol. El pull request #1 no se fusionó. Vercel no tiene URL verificada.
+
+## Fase posterior — Evidencia de la intervención
+
+Propuesta: la recolección se hace con el instrumento oficial. No forma parte de esta entrega técnica.
 
 ## Transversal
 

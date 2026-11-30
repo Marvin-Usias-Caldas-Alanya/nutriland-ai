@@ -1,5 +1,7 @@
 # Diagramas
 
+El diagrama describe el esquema aplicado. No sustituye el conteo SQL de 55 tablas.
+
 ## Contenedores
 
 ```mermaid
@@ -16,7 +18,7 @@ flowchart LR
   db --> ia
 ```
 
-La flecha hacia el proveedor sigue siendo una previsión. No hay integración en esta fase.
+El frontend consulta Auth y PostgreSQL con la clave pública. La Edge Function `assistant` es la única que llama a Gemini y usa la clave de servidor.
 
 ## Identidad
 
@@ -54,3 +56,41 @@ erDiagram
   conversations ||--o{ conversation_assignments : asigna
   conversations ||--o{ copilot_suggestions : sugiere
 ```
+
+## Despliegue
+
+```mermaid
+flowchart LR
+  develop[develop]
+  pr[Pull request 1]
+  main[main]
+  actions[GitHub Actions]
+  sonar[SonarQube Cloud]
+  vercel[Vercel Hobby]
+  supabase[Supabase]
+  gemini[Gemini]
+
+  develop --> pr --> main
+  pr --> actions --> sonar
+  main --> vercel
+  vercel --> supabase
+  supabase --> gemini
+```
+
+`main` y Vercel todavía no contienen esta versión. Gemini solo lo llama la función `assistant`.
+
+## Handoff
+
+```mermaid
+stateDiagram-v2
+  [*] --> AI_ACTIVE
+  AI_ACTIVE --> HANDOFF_REQUESTED
+  HANDOFF_REQUESTED --> QUEUED
+  QUEUED --> ASSIGNED
+  ASSIGNED --> HUMAN_ACTIVE
+  HUMAN_ACTIVE --> RESOLVED
+  RESOLVED --> AI_RESUMED
+  AI_ACTIVE --> CLOSED
+```
+
+Durante `HUMAN_ACTIVE` el asistente comercial no responde solo. El copiloto puede dejar una sugerencia privada.

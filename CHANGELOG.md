@@ -2,6 +2,110 @@
 
 El formato se inspira en Keep a Changelog. El proyecto todavía no tiene versiones publicadas.
 
+## [Sin publicar] — 1.0.0 — 2026-11-30
+
+La etiqueta y la fusión con `main` quedan pendientes de la autorización del propietario.
+
+### Seguridad
+
+- El visitante anónimo ya no puede ejecutar funciones de pedidos, pagos, inventario ni conversaciones. Conserva la consulta pública del catálogo.
+- El correo institucional autorizado quedó como administrador y como única dirección adicional admitida por Gemini.
+- El administrador fixture ya no tiene el rol `administrator`. La cuenta humana confirmada sigue siendo el único administrador activo.
+- El alta pública no puede usar el dominio `@nutriland.invalid`.
+- Cinco funciones privadas quedaron con `search_path` fijo. La protección de contraseñas filtradas sigue fuera del plan gratuito y no se contrató.
+
+### Corregido
+
+- El resumen, el gráfico, las ventas, los pagos, el inventario y la exportación excluyen los productos `FIXTURE` salvo que un administrador active «Incluir datos de prueba».
+- La búsqueda de «creatina de 300 g» recupera los productos publicados `CREATINE` de 300 g y no los sustituye por 1000 g. Una existencia `unknown` se informa como no confirmada.
+
+### Cambiado
+
+- Vercel instala con `npm ci`.
+
+### Verificado
+
+- El Quality Gate del pull request #1 quedó aprobado en `36a2de0`: fiabilidad A, cobertura nueva 82.4 % y duplicidad nueva 0.0 %.
+
+## [Sin publicar] — 0.7.1 — 2026-11-30
+
+### Corregido
+
+- El ordenamiento de las claves de herramientas usa `localeCompare` con locale `en`.
+- La redacción de correos, teléfonos y documentos ya no depende de expresiones con retroceso superlineal.
+- La navegación autenticada y la búsqueda de portada esperan el resultado del enrutador.
+- Las acciones de GitHub dejan de usar `checkout` y `setup-node` de Node.js 20.
+
+### Cambiado
+
+- La lógica del asistente tiene una sola implementación en `shared/src/ai`. El despliegue de `assistant` la copia dentro de la función.
+- La solicitud HTTP del asistente se prueba sin Deno ni Gemini. La función alojada solo adapta el entorno.
+
+### Verificado
+
+- El Quality Gate del pull request #1 quedó aprobado en `4b40ed6`: fiabilidad A, cobertura nueva 81.9 % y duplicidad nueva 0.0 %.
+
+## [Sin publicar] — 0.7.0 — 2026-11-30
+
+### Añadido
+
+- Proyecto y organización de SonarQube Cloud en `sonar-project.properties`.
+- El escáner queda limitado a `main` y a los pull requests hacia `main`, que es el alcance del plan gratuito.
+- El asistente rechaza cuentas que no son de prueba ni están en `AI_ALLOWED_EMAILS`.
+
+### Corregido
+
+- El copiloto reutiliza una herramienta repetida y, si agota las rondas, guarda una propuesta con el dato ya obtenido.
+- La propuesta del copiloto respeta la presentación pedida. Si no hay coincidencia, informa que no la encontró y muestra alternativas.
+
+### Cambiado
+
+- La cobertura de líneas pasó de 31.61 % (367/1161) a 92.33 % (1084/1174), con 63 pruebas unitarias.
+- El borrador de marketing omite afirmaciones de salud no confirmadas y exige revisión humana.
+
+## [Sin publicar] — 0.6.0 — 2026-11-30
+
+### Añadido
+
+- Confirmación de carrito por operación pendiente, con caducidad y un solo uso.
+- Cuota horaria de llamadas en PostgreSQL, supervisión filtrable y calendario de contenido.
+- Separación de eventos de cuentas `@nutriland.invalid` como `test`.
+
+### Corregido
+
+- `place_order` ya no choca con la columna `product_id`.
+- El agregado administrativo excluye el producto de prueba FIXTURE.
+- La búsqueda de conocimiento coincide por términos y la suscripción Realtime usa el token de la sesión.
+
+## [Sin publicar] — 0.5.0 — 2026-11-30
+
+### Añadido
+
+- Asistente comercial con Gemini `gemini-3.5-flash-lite` en la Edge Function `assistant`, herramientas del catálogo y memoria de conversación.
+- Handoff solicitado, bandeja del empleado y bloqueo de una respuesta autónoma mientras atiende una persona.
+- Búsqueda textual de conocimiento. No hay embeddings generados.
+
+## [Sin publicar] — 0.4.0 — 2026-11-30
+
+### Añadido
+
+- Importación idempotente desde la Store API pública de Nutriland Sport.
+- Catálogo, carrito, pedidos, ventas, inventario, promociones locales y paneles por rol.
+- Funciones de servidor para precio, stock, pedido y pago. Un pedido no se confirma si la existencia es desconocida.
+
+## [Sin publicar] — 0.3.0 — 2026-11-30
+
+### Añadido
+
+- Esquema aplicado en Supabase y tipos generados desde PostgreSQL.
+- Cuentas de prueba locales, no versionadas, para cliente, empleado y administrador.
+- División del paquete del navegador y redirección tras un inicio de sesión real.
+
+### Corregido
+
+- El catálogo publicado respondía 401 al visitante anónimo porque la política no podía ejecutar `private.has_permission`.
+- La comprobación de sesión queda limitada a 8 segundos para no dejar una ruta protegida en carga indefinida.
+
 ## [Sin publicar] — 0.2.0 — 2026-11-30
 
 ### Añadido
