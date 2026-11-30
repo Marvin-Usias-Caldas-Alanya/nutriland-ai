@@ -217,6 +217,8 @@ const harness = vi.hoisted(() => {
           recordedSalesTotal: 0,
           verifiedSalesTotal: 0,
           pendingPayments: 0,
+          fixtureSalesExcluded: 1,
+          fixtureUnitsExcluded: 4,
         },
         calculate_cart_total: mode.emptyCart
           ? { lines: [], subtotalPen: 0, discountPen: 0, totalPen: 0, blockers: [] }
@@ -492,6 +494,9 @@ describe("pantallas", () => {
       window.history.pushState({}, "", path);
       const view = render(<App />);
       expect(await screen.findByRole("heading", { name: heading })).toBeInTheDocument();
+      if (path === "/admin") {
+        expect(await screen.findByText(/1 venta y 4 unidades/)).toBeInTheDocument();
+      }
       view.unmount();
     }
   }, 60000);

@@ -11,8 +11,8 @@ El archivo usa `actions/checkout@v7.0.1` con historial completo en el trabajo de
 
 El escáner se ejecuta en un push a `main` o en un pull request hacia `main`. Un push a `develop` no llama al escáner: el plan gratuito no analiza esa rama. Los secretos no se imprimen.
 
-No hay despliegue automático a Vercel.
+GitHub Actions no despliega la aplicación. Vercel publicó `main` en https://nutriland-ai.vercel.app/.
 
 ## Estado
 
-El remoto es `https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai.git`. El flujo se publica con `main` y `develop`. La ejecución del pull request #1 sobre `4b40ed6` terminó en éxito: https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai/actions/runs/46407402997. Calidad y extremo a extremo pasaron, y el paso de SonarQube también. El Quality Gate se leyó aparte y quedó aprobado. Las pruebas de extremo a extremo no reciben credenciales en GitHub: la cuenta de prueba local se omite.
+El remoto es `https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai.git`. El flujo se publica con `main` y `develop`. La ejecución del pull request #1 sobre `4b40ed6` terminó en éxito: https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai/actions/runs/46407402997. El push de `02baacd` a `main` terminó en éxito: https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai/actions/runs/46492892054. El Quality Gate se leyó aparte. Las pruebas de extremo a extremo no reciben credenciales en GitHub: la cuenta de prueba local se omite.

@@ -30,6 +30,6 @@ npm run test:e2e
 - Datos y funciones futuras: `backend/supabase`.
 - No importes `getSupabaseClient` en el shell si el módulo todavía no consulta datos. El paquete de producción debe seguir sin el SDK hasta esa necesidad.
 
-## Pendiente
+## Publicado
 
-Docker, CLI de Supabase, secretos de GitHub y proyecto de Vercel.
+https://nutriland-ai.vercel.app/ sirve el commit `02baacd`. La función `assistant` sigue en Supabase. Deno no está instalado en la máquina de desarrollo, así que el adaptador de la función no tiene LCOV.

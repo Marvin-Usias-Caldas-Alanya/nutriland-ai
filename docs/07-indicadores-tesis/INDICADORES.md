@@ -6,7 +6,7 @@ No hay indicadores `IND-` asignados.
 
 ## Candidatos técnicos
 
-Pueden calcularse después con `measurement_events` de origen `observation`. No tienen fórmula oficial ni resultado.
+Pueden calcularse después con `measurement_events` de origen `observation`. No tienen fórmula oficial ni resultado. Los eventos `test` del 2026-11-30 no se usan como observación.
 
 | ID      | Candidato                                | Eventos de apoyo                                                 |
 | ------- | ---------------------------------------- | ---------------------------------------------------------------- |

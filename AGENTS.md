@@ -1,6 +1,6 @@
 # Instrucciones para agentes
 
-Nutriland AI es un sistema real en construcción, no un prototipo visual desechable. La fase actual está registrada en `ESTADO_PROYECTO.md`.
+Nutriland AI está publicado en https://nutriland-ai.vercel.app/. El alcance funcional de la versión 1.0.0 permanece congelado. La fase actual está registrada en `ESTADO_PROYECTO.md`.
 
 ## Antes de trabajar
 

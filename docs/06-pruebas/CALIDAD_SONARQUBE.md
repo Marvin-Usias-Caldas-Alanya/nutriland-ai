@@ -75,6 +75,29 @@ Leído el 2026-11-30 en la API pública. Fecha del análisis: 2026-11-30T11:15:0
 
 Los cuatro bugs de fiabilidad quedaron cerrados como corregidos. Los 94 smells no bajan la mantenibilidad de A ni impiden el Quality Gate. La cobertura nueva de SonarQube sigue siendo distinta del porcentaje global de Vitest.
 
+## Análisis de `main` sobre `02baacd`
+
+Leído en la API pública. Fecha del análisis: 2026-11-30T19:14:37Z. Versión de proyecto informada: 0.1.0. El periodo de código nuevo empieza en `93f240b`.
+
+| Medida                          | Resultado |
+| ------------------------------- | --------- |
+| Quality Gate                    | OK        |
+| Fiabilidad nueva                | A         |
+| Seguridad nueva                 | A         |
+| Mantenibilidad nueva            | A         |
+| Bugs nuevos                     | 0         |
+| Vulnerabilidades nuevas         | 0         |
+| Code smells nuevos              | 19        |
+| Cobertura nueva                 | 83.4 %    |
+| Duplicidad nueva                | 0.0 %     |
+| Hotspots de seguridad revisados | 100 %     |
+
+Estas cifras pertenecen a `02baacd`. No describen el pull request anterior, cuya cobertura nueva fue 82.4 %, ni una corrección posterior que todavía no tiene análisis.
+
+## Cobertura local de la corrección de textos
+
+Líneas 92.70 % (1424/1536), sentencias 86.88 % (1531/1762), ramas 71.95 % (1021/1419), funciones 90.80 % (464/511). 13 archivos y 77 pruebas. Playwright: 8 pruebas, 12.3 s. Esta medición es local y anterior al análisis de SonarQube de ese cambio.
+
 ## Pendiente
 
-La cobertura de ramas local es 71.26 % y no alcanza el objetivo interno de 85 %. No es una condición del Quality Gate. Deno no está instalado, así que no hay LCOV propio de la función alojada. Un trabajo verde de Actions no sustituye esta lectura del Quality Gate.
+La cobertura de ramas local es 71.95 % y no alcanza el objetivo interno de 85 %. No es una condición del Quality Gate. Deno no está instalado, así que no hay LCOV propio de la función alojada. Un trabajo verde de Actions no sustituye esta lectura del Quality Gate. SonarQube no sustituye una auditoría integral de seguridad.
