@@ -3,17 +3,9 @@ import { Link } from "react-router";
 
 import { PublicLayout } from "./PublicLayout.tsx";
 
-export function AuthLayout({
-  environment,
-  title,
-  children,
-}: {
-  environment: string;
-  title: string;
-  children: ReactNode;
-}) {
+export function AuthLayout({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <PublicLayout environment={environment}>
+    <PublicLayout>
       <section className="mx-auto grid max-w-md gap-4 rounded-lg border border-border bg-card p-6">
         <h1 className="text-2xl font-semibold">{title}</h1>
         {children}

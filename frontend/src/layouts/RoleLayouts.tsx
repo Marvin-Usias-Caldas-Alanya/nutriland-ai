@@ -4,17 +4,29 @@ import { AppShell } from "./AppShell.tsx";
 
 const customerLinks = [
   { to: "/cliente", label: "Inicio" },
-  { to: "/cliente/catalogo", label: "Catálogo" },
+  { to: "/catalogo", label: "Catálogo" },
+  { to: "/carrito", label: "Carrito" },
+  { to: "/cliente/pedidos", label: "Pedidos" },
   { to: "/cuenta", label: "Perfil" },
 ] as const;
 
 const employeeLinks = [
-  { to: "/equipo", label: "Bandeja" },
+  { to: "/equipo", label: "Operación" },
+  { to: "/equipo/pedidos", label: "Pedidos" },
+  { to: "/equipo/inventario", label: "Inventario" },
+  { to: "/catalogo", label: "Catálogo" },
   { to: "/cuenta", label: "Perfil" },
 ] as const;
 
 const adminLinks = [
-  { to: "/admin", label: "Inicio" },
+  { to: "/admin", label: "Resumen" },
+  { to: "/admin/productos", label: "Productos" },
+  { to: "/admin/inventario", label: "Inventario" },
+  { to: "/admin/pedidos", label: "Pedidos" },
+  { to: "/admin/ventas", label: "Ventas" },
+  { to: "/admin/promociones", label: "Promociones" },
+  { to: "/admin/clientes", label: "Clientes" },
+  { to: "/admin/diagnostico", label: "Diagnóstico" },
   { to: "/cuenta", label: "Perfil" },
 ] as const;
 

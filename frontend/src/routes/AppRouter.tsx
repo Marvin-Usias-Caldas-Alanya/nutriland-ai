@@ -1,7 +1,6 @@
 import { lazy, Suspense, type ReactNode } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router";
 
-import { getPublicEnv, isSupabaseConfigured } from "@/config/env.ts";
 import { AccessGate } from "@/features/auth/components/AccessGate.tsx";
 import { useAuth } from "@/features/auth/use-auth.ts";
 import { HomePage } from "@/features/shell/pages/HomePage.tsx";
@@ -32,9 +31,72 @@ const ProfilePage = lazy(() =>
     default: module.ProfilePage,
   })),
 );
-const PendingModulePage = lazy(() =>
-  import("@/features/shell/pages/PendingModulePage.tsx").then((module) => ({
-    default: module.PendingModulePage,
+const CatalogPage = lazy(() =>
+  import("@/features/catalog/pages/CatalogPage.tsx").then((module) => ({
+    default: module.CatalogPage,
+  })),
+);
+const ProductPage = lazy(() =>
+  import("@/features/catalog/pages/ProductPage.tsx").then((module) => ({
+    default: module.ProductPage,
+  })),
+);
+const CartPage = lazy(() =>
+  import("@/features/cart/pages/CartPage.tsx").then((module) => ({ default: module.CartPage })),
+);
+const CustomerHome = lazy(() =>
+  import("@/features/customers/pages/CustomerHome.tsx").then((module) => ({
+    default: module.CustomerHome,
+  })),
+);
+const CustomerOrdersPage = lazy(() =>
+  import("@/features/orders/pages/CustomerOrdersPage.tsx").then((module) => ({
+    default: module.CustomerOrdersPage,
+  })),
+);
+const EmployeeDesk = lazy(() =>
+  import("@/features/staff/pages/EmployeeDesk.tsx").then((module) => ({
+    default: module.EmployeeDesk,
+  })),
+);
+const AdminDashboard = lazy(() =>
+  import("@/features/admin/pages/AdminDashboard.tsx").then((module) => ({
+    default: module.AdminDashboard,
+  })),
+);
+const AdminProductsPage = lazy(() =>
+  import("@/features/admin/pages/AdminProductsPage.tsx").then((module) => ({
+    default: module.AdminProductsPage,
+  })),
+);
+const AdminInventoryPage = lazy(() =>
+  import("@/features/admin/pages/AdminInventoryPage.tsx").then((module) => ({
+    default: module.AdminInventoryPage,
+  })),
+);
+const AdminOrdersPage = lazy(() =>
+  import("@/features/admin/pages/AdminOrdersPage.tsx").then((module) => ({
+    default: module.AdminOrdersPage,
+  })),
+);
+const AdminSalesPage = lazy(() =>
+  import("@/features/admin/pages/AdminSalesPage.tsx").then((module) => ({
+    default: module.AdminSalesPage,
+  })),
+);
+const AdminPromotionsPage = lazy(() =>
+  import("@/features/admin/pages/AdminPromotionsPage.tsx").then((module) => ({
+    default: module.AdminPromotionsPage,
+  })),
+);
+const AdminCustomersPage = lazy(() =>
+  import("@/features/admin/pages/AdminCustomersPage.tsx").then((module) => ({
+    default: module.AdminCustomersPage,
+  })),
+);
+const DiagnosticsPage = lazy(() =>
+  import("@/features/shell/pages/DiagnosticsPage.tsx").then((module) => ({
+    default: module.DiagnosticsPage,
   })),
 );
 const CustomerLayout = lazy(() =>
@@ -67,22 +129,17 @@ function LoadingRoute() {
 }
 
 export function AppRouter() {
-  const env = getPublicEnv();
-  const environment = env.VITE_APP_ENV;
-  const configured = isSupabaseConfigured(env);
-
   return (
     <BrowserRouter>
       <Suspense fallback={<LoadingRoute />}>
         <Routes>
-          <Route
-            path="/"
-            element={<HomePage supabaseConfigured={configured} environment={environment} />}
-          />
+          <Route path="/" element={<HomePage />} />
+          <Route path="/catalogo" element={<CatalogPage />} />
+          <Route path="/catalogo/:slug" element={<ProductPage />} />
           <Route
             path="/iniciar-sesion"
             element={
-              <AuthLayout environment={environment} title="Ingresar">
+              <AuthLayout title="Ingresar">
                 <LoginForm />
               </AuthLayout>
             }
@@ -90,7 +147,7 @@ export function AppRouter() {
           <Route
             path="/registro"
             element={
-              <AuthLayout environment={environment} title="Crear cuenta">
+              <AuthLayout title="Crear cuenta">
                 <RegisterForm />
               </AuthLayout>
             }
@@ -98,7 +155,7 @@ export function AppRouter() {
           <Route
             path="/recuperar-contrasena"
             element={
-              <AuthLayout environment={environment} title="Recuperar contraseña">
+              <AuthLayout title="Recuperar contraseña">
                 <RecoveryForm />
               </AuthLayout>
             }
@@ -106,7 +163,7 @@ export function AppRouter() {
           <Route
             path="/actualizar-contrasena"
             element={
-              <AuthLayout environment={environment} title="Nueva contraseña">
+              <AuthLayout title="Nueva contraseña">
                 <UpdatePasswordForm />
               </AuthLayout>
             }
@@ -116,17 +173,28 @@ export function AppRouter() {
             element={
               <Guarded area="customer">
                 <CustomerLayout>
-                  <PendingModulePage title="Espacio del cliente" />
+                  <CustomerHome />
+                </CustomerLayout>
+              </Guarded>
+            }
+          />
+          <Route path="/cliente/catalogo" element={<Navigate to="/catalogo" replace />} />
+          <Route
+            path="/carrito"
+            element={
+              <Guarded area="customer">
+                <CustomerLayout>
+                  <CartPage />
                 </CustomerLayout>
               </Guarded>
             }
           />
           <Route
-            path="/cliente/catalogo"
+            path="/cliente/pedidos"
             element={
               <Guarded area="customer">
                 <CustomerLayout>
-                  <PendingModulePage title="Catálogo" />
+                  <CustomerOrdersPage />
                 </CustomerLayout>
               </Guarded>
             }
@@ -136,7 +204,27 @@ export function AppRouter() {
             element={
               <Guarded area="employee">
                 <EmployeeLayout>
-                  <PendingModulePage title="Bandeja de atención" />
+                  <EmployeeDesk />
+                </EmployeeLayout>
+              </Guarded>
+            }
+          />
+          <Route
+            path="/equipo/pedidos"
+            element={
+              <Guarded area="employee">
+                <EmployeeLayout>
+                  <AdminOrdersPage />
+                </EmployeeLayout>
+              </Guarded>
+            }
+          />
+          <Route
+            path="/equipo/inventario"
+            element={
+              <Guarded area="employee">
+                <EmployeeLayout>
+                  <AdminInventoryPage />
                 </EmployeeLayout>
               </Guarded>
             }
@@ -146,7 +234,77 @@ export function AppRouter() {
             element={
               <Guarded area="administrator">
                 <AdminLayout>
-                  <PendingModulePage title="Administración" />
+                  <AdminDashboard />
+                </AdminLayout>
+              </Guarded>
+            }
+          />
+          <Route
+            path="/admin/productos"
+            element={
+              <Guarded area="administrator">
+                <AdminLayout>
+                  <AdminProductsPage />
+                </AdminLayout>
+              </Guarded>
+            }
+          />
+          <Route
+            path="/admin/inventario"
+            element={
+              <Guarded area="administrator">
+                <AdminLayout>
+                  <AdminInventoryPage />
+                </AdminLayout>
+              </Guarded>
+            }
+          />
+          <Route
+            path="/admin/pedidos"
+            element={
+              <Guarded area="administrator">
+                <AdminLayout>
+                  <AdminOrdersPage />
+                </AdminLayout>
+              </Guarded>
+            }
+          />
+          <Route
+            path="/admin/ventas"
+            element={
+              <Guarded area="administrator">
+                <AdminLayout>
+                  <AdminSalesPage />
+                </AdminLayout>
+              </Guarded>
+            }
+          />
+          <Route
+            path="/admin/promociones"
+            element={
+              <Guarded area="administrator">
+                <AdminLayout>
+                  <AdminPromotionsPage />
+                </AdminLayout>
+              </Guarded>
+            }
+          />
+          <Route
+            path="/admin/clientes"
+            element={
+              <Guarded area="administrator">
+                <AdminLayout>
+                  <AdminCustomersPage />
+                </AdminLayout>
+              </Guarded>
+            }
+          />
+          <Route
+            path="/admin/diagnostico"
+            element={
+              <Guarded area="administrator">
+                <AdminLayout>
+                  <DiagnosticsPage />
                 </AdminLayout>
               </Guarded>
             }
