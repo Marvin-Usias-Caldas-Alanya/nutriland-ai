@@ -1,9 +1,9 @@
 # Estado del proyecto
 
-- Fase activa: 05, asistente con Gemini gratuito y handoff humano, el 2026-11-30. SonarQube y el administrador humano siguen pendientes.
+- Fase activa: 06, cierre funcional, el 2026-11-30. SonarQube, el hosting público y el administrador humano siguen pendientes.
 - Fases 01 y 02: cerradas en local y conservadas en el commit `93f240b` de `main`.
 - Rama de trabajo: `develop`.
-- Supabase: proyecto `kcqnainnntrnmyoqvyna`, 17 migraciones aplicadas. No se ejecutó `db reset`.
+- Supabase: proyecto `kcqnainnntrnmyoqvyna`, 25 migraciones aplicadas. La última es `20261130150700_knowledge_address_terms.sql`. No se ejecutó `db reset`.
 - Edge Function desplegada: `assistant`. La clave `GEMINI_API_KEY` ya existía y no se volvió a crear ni se mostró.
 - Despliegue de la aplicación web: no realizado.
 - SonarQube: no ejecutado. Faltan secretos.
@@ -20,6 +20,20 @@
 - Un cliente real de prueba inició sesión y llegó a `/cliente`.
 - El intento de asignarle administrador terminó en `role_assignment_forbidden`.
 
+## Comprobado en la fase 06
+
+- Pedido fixture `e05dafdf-e48d-4935-b6bf-9f8ed3fc0b5e` y venta `814b7331-42b4-4d38-b848-bd8a3f40d761` sobre el producto borrador `FIXTURE fase 06`. No es una venta de Nutriland Sport. El catálogo público no devolvió ese slug.
+- Saldo conocido 5, pedido a 4, la venta no volvió a descontar, un segundo cumplimiento fue rechazado, el pago pasó de pendiente a verificado por el administrador de prueba, el cliente no pudo verificar el pago ni cambiar precio o stock, una salida de 1000 fue rechazada, una cancelación independiente repuso una unidad y un segundo pedido sin carrito fue rechazado. El evento del pedido quedó con `data_origin` `test`.
+- Confirmación de carrito: preparar no agrega la línea, confirmar sí, y la misma operación no se puede confirmar dos veces.
+- Dos reclamaciones simultáneas de la misma conversación: una tuvo éxito y la otra devolvió `invalid_conversation_transition`. Una segunda solicitud de handoff fue rechazada. El cliente no leyó `copilot_suggestions`.
+- Realtime: sin fijar el token de la sesión, la suscripción llegó a `SUBSCRIBED` y recibió 0 eventos. Con `realtime.setAuth`, recibió 1 inserción de la conversación observada y 0 de otra conversación.
+- Llamadas con `providerCalls` devuelto: 14 (3, 3, 2, 1, 2 y 3). Dos respuestas del copiloto terminaron en HTTP 409 sin devolver el contador. No hubo HTTP 429.
+- La consulta administrativa real, antes de corregir el agregado, respondió «237 productos publicados y 1 venta». Después, `commercial_snapshot` devolvió `publishedProducts` 237, `brands` 34, `categories` 11, `unknownVariants` 237, `knownUnits` 0, `salesCount` 0, `fixtureSalesExcluded` 1, `verifiedPayments` 0 y `queuedHandoffs` 0. El cliente no pudo ejecutarlo.
+- RAG textual: `search_knowledge_text` recuperó «Datos institucionales verificados» y una respuesta real citó «Jr. Ayacucho 322, Huancayo» tras `search_knowledge_base` con 2 llamadas. No se generaron embeddings ni una búsqueda vectorial. La documentación de precios consultada el 2026-11-30 indica que `gemini-embedding-001` y `gemini-embedding-2` tienen entrada gratuita y admiten 1536 dimensiones.
+- Marketing: una generación real repitió afirmaciones de recuperación muscular y función cognitiva que ya están en la descripción importada de CREATINE MICRONIZED de 300 g. No se aprobó ni se publicó en una red.
+- Copiloto: una llamada real usó `search_products` dos veces y `get_current_price`. La sugerencia guardada fue el aviso de límite de herramientas, no un texto de precio. El cliente recibió 0 filas. No se envió al cliente.
+- La cuota horaria de 40 llamadas vive en `private.ai_call_log` y `reserve_ai_call`, ejecutable solo por `service_role`.
+
 ## Comprobado en la fase 05
 
 - Proveedor: Gemini, modelo `gemini-3.5-flash-lite`. La página oficial de precios consultada el 2026-11-30 indica entrada y salida gratuitas para ese modelo. No se activó facturación ni otro proveedor.
@@ -28,20 +42,20 @@
 - Quedaron persistidos 5 eventos `ai_response_generated`, 8 `inquiry_received`, 1 `handoff_requested`, 1 `seller_assigned` y 1 `first_human_response`.
 - Recuperación de conocimiento: búsqueda textual de PostgreSQL. No se generaron embeddings. Sigue la columna `vector(1536)`. Hay un documento institucional publicado.
 - Playwright recorrió la solicitud humana, la bandeja, la respuesta del empleado y la devolución a la IA sin llamar a Gemini. La actualización comprobada es el refresco periódico; la suscripción Realtime está conectada en la pantalla, pero esta prueba no aisló el evento de websocket.
-- La prueba integral de pedido, venta y pago con un producto fixture no se ejecutó en esta fase.
+- La prueba integral de pedido, venta y pago quedó pendiente al cerrar la fase 05 y se ejecutó en la fase 06.
 
 ## Resultados literales
 
-| Comando                 | Resultado                                                                                                                                                             |
-| ----------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run typecheck`     | Código 0                                                                                                                                                              |
-| `npm run lint`          | Código 0                                                                                                                                                              |
-| `npm run test`          | 9 archivos, 43 pruebas, 0 fallos                                                                                                                                      |
-| `npm run test:coverage` | Sentencias 28.63 % (347/1212), ramas 25.19 % (225/893), funciones 19.39 % (77/397), líneas 30.12 % (319/1059). `shared/src/ai` líneas 86.95 %                         |
-| `npm run test:e2e`      | 7 pruebas anteriores aprobadas y, después de corregir la espera, la prueba de handoff aprobada en 7.0 s. La corrida conjunta inicial tuvo 1 fallo.                    |
-| `npm run build`         | Índice 241.58 kB, gzip 74.59 kB. Supabase 217.49 kB, gzip 56.22 kB. Gráfico diferido 416.62 kB, gzip 118.59 kB. CSS 14.18 kB, gzip 3.83 kB. Sin advertencia de 500 kB |
+| Comando                 | Resultado                                                                                                                                                                          |
+| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run typecheck`     | Código 0                                                                                                                                                                           |
+| `npm run lint`          | Código 0 después de declarar los globales de Node en los scripts                                                                                                                   |
+| `npm run test`          | 9 archivos, 47 pruebas, 0 fallos                                                                                                                                                   |
+| `npm run test:coverage` | Sentencias 27.44 % (353/1286), ramas 24.44 % (231/945), funciones 18.28 % (77/421), líneas 29.01 % (325/1120). `shared/src/ai` líneas 87.83 %. `shared/src/catalog` líneas 91.25 % |
+| `npm run test:e2e`      | 8 pruebas, 0 fallos, 9.7 s                                                                                                                                                         |
+| `npm run build`         | Índice 241.90 kB, gzip 74.64 kB. Supabase 217.49 kB, gzip 56.22 kB. Gráfico diferido 416.62 kB, gzip 118.59 kB. CSS 14.18 kB, gzip 3.83 kB                                         |
 
-`npm run check` terminó con código 0. La meta global del 85 % no está cumplida. Las pantallas nuevas quedan dentro del informe. `shared/src/ai` tiene 86.95 % de líneas y `shared/src/catalog` 91.25 %.
+La primera `npm run format:check` de esta fase falló en 10 archivos. Tras Prettier, `format:check` terminó sin avisos. La meta global del 85 % no está cumplida: el porcentaje de líneas bajó frente al 30.12 % porque las pantallas nuevas siguen en el informe y no tienen pruebas. `shared/src/ai` tiene 87.83 % de líneas y `shared/src/catalog` 91.25 %. El LCOV de SonarQube sigue siendo el del frontend; las Edge Functions no están en ese reporte.
 
 ## Bloqueos
 

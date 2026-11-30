@@ -28,11 +28,11 @@ Incluye la importación verificable del catálogo público, el catálogo navegab
 
 ## Fase 05 — Inteligencia artificial agéntica
 
-Estado: núcleo comprobado el 2026-11-30 con Gemini gratuito y handoff independiente del proveedor. Siguen pendientes la prueba comercial fixture, los embeddings y la generación de contenido verificada con el modelo.
+Estado: hecha el 2026-11-30 con Gemini gratuito y handoff independiente del proveedor.
 
-## Fase 06 — Cierre de evidencia
+## Fase 06 — Cierre funcional
 
-Propuesta: completar la prueba de pedido fixture, la supervisión con datos separados de prueba y observación, y la evidencia de la tesis. No reabre el proveedor de pago.
+Estado: hecha en local el 2026-11-30. La prueba fixture, la confirmación de carrito, Realtime autenticado y una respuesta RAG quedaron comprobadas. No hay embeddings almacenados, no hay publicación automática en redes y no se desplegó la aplicación web.
 
 ## Fase 07 — Redes, reportes y evidencia de investigación
 

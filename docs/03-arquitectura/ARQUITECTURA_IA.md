@@ -1,6 +1,6 @@
 # Arquitectura de inteligencia artificial
 
-Estado: fase 05, el 2026-11-30. El proveedor conectado es Gemini en el nivel gratuito. No hay fallback a un proveedor de pago.
+Estado: fase 06, el 2026-11-30. El proveedor conectado es Gemini en el nivel gratuito. No hay fallback a un proveedor de pago. La recuperación comprobada es textual. No se generaron embeddings.
 
 ## Confirmado
 

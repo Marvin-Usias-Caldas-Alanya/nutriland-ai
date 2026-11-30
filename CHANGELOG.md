@@ -2,6 +2,20 @@
 
 El formato se inspira en Keep a Changelog. El proyecto todavía no tiene versiones publicadas.
 
+## [Sin publicar] — 0.6.0 — 2026-11-30
+
+### Añadido
+
+- Confirmación de carrito por operación pendiente, con caducidad y un solo uso.
+- Cuota horaria de llamadas en PostgreSQL, supervisión filtrable y calendario de contenido.
+- Separación de eventos de cuentas `@nutriland.invalid` como `test`.
+
+### Corregido
+
+- `place_order` ya no choca con la columna `product_id`.
+- El agregado administrativo excluye el producto de prueba FIXTURE.
+- La búsqueda de conocimiento coincide por términos y la suscripción Realtime usa el token de la sesión.
+
 ## [Sin publicar] — 0.5.0 — 2026-11-30
 
 ### Añadido

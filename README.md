@@ -2,7 +2,7 @@
 
 Sistema web empresarial para Nutriland Sport. Forma parte de una investigación universitaria de Ingeniería de Sistemas e Informática sobre un sistema híbrido de inteligencia artificial y transferencia a atención humana para redes sociales y ventas.
 
-La fase 05 conecta el asistente comercial a Gemini en el nivel gratuito y permite pasar la conversación a una persona aunque el modelo no responda. La existencia importada sigue sin registrar.
+La fase 06 cierra el flujo comercial de prueba, la confirmación del carrito y el asistente con Gemini gratuito. La existencia importada sigue sin registrar. No hay búsqueda vectorial ni publicación automática en redes.
 
 ## Confirmado
 
