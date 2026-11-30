@@ -18,7 +18,7 @@ flowchart LR
   handoff --> postgres
 ```
 
-Las herramientas se ejecutan solo si el asistente las tiene en `ai_assistant_tools` y el orquestador las autoriza. `add_to_cart` exige que el mensaje del cliente contenga «confirmo». El nivel gratuito puede usar el contenido para mejorar los productos de Google; la pantalla lo advierte y el texto se minimiza antes de salir.
+Las herramientas se ejecutan solo si el asistente las tiene en `ai_assistant_tools` y el orquestador las autoriza. `add_to_cart` exige que el mensaje del cliente contenga «confirmo». Si el copiloto pide una presentación, por ejemplo 300 g, la propuesta usa solo el resultado que la contiene. Si ninguno coincide, dice que no encontró esa presentación y enumera alternativas. No sustituye en silencio una de 1000 g. El nivel gratuito puede usar el contenido para mejorar los productos de Google; la pantalla lo advierte y el texto se minimiza antes de salir.
 
 ## Pendiente
 

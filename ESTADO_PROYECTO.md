@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-- Fase activa: 07, calidad y estabilización, el 2026-11-30. El hosting público y el administrador humano siguen pendientes.
+- Fase activa: 07.1, incremento de cobertura, el 2026-11-30. El hosting público y el administrador humano siguen pendientes.
 - Fases 01 y 02: cerradas en local y conservadas en el commit `93f240b` de `main`.
 - Rama de trabajo: `develop`.
 - Supabase: proyecto `kcqnainnntrnmyoqvyna`, 25 migraciones aplicadas. La última es `20261130150700_knowledge_address_terms.sql`. No se ejecutó `db reset`.
@@ -42,6 +42,13 @@
 - Copiloto real: 3 llamadas. La sugerencia privada citó CREATINE MICRONIZED de 1000 g a 309 PEN y existencia `unknown`. No usó el aviso de límite. El cliente recibió 0 filas. La búsqueda no devolvió la presentación de 300 g pedida.
 - No hubo HTTP 429. No se generaron embeddings.
 
+## Comprobado en la fase 07.1
+
+- La propuesta del copiloto compara la presentación pedida con todos los resultados. Si hay una de 300 g, no usa la de 1000 g. Si no hay coincidencia, el texto dice que no encontró la presentación solicitada y nombra la alternativa.
+- El contexto de la conversación se pasa al orquestador. La prueba de regresión no llama a Gemini.
+- Deno no está instalado en esta máquina. No se generó LCOV de las Edge Functions. La lógica reutilizable del orquestador se midió con Vitest en `shared/src/ai`.
+- La función alojada no se volvió a desplegar en esta corrida. El código corregido está en el repositorio.
+
 ## Comprobado en la fase 05
 
 - Proveedor: Gemini, modelo `gemini-3.5-flash-lite`. La página oficial de precios consultada el 2026-11-30 indica entrada y salida gratuitas para ese modelo. No se activó facturación ni otro proveedor.
@@ -54,16 +61,18 @@
 
 ## Resultados literales
 
-| Comando                 | Resultado                                                                                                                                                                          |
-| ----------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `npm run typecheck`     | Código 0                                                                                                                                                                           |
-| `npm run lint`          | Código 0 después de declarar los globales de Node en los scripts                                                                                                                   |
-| `npm run test`          | 10 archivos, 52 pruebas, 0 fallos                                                                                                                                                  |
-| `npm run test:coverage` | Sentencias 30.02 % (399/1329), ramas 25.84 % (253/979), funciones 21.01 % (91/433), líneas 31.61 % (367/1161). `shared/src/ai` líneas 89.38 %. `shared/src/catalog` líneas 91.25 % |
-| `npm run test:e2e`      | 8 pruebas, 0 fallos, 9.8 s                                                                                                                                                         |
-| `npm run build`         | Índice 241.90 kB, gzip 74.64 kB. Supabase 217.49 kB, gzip 56.22 kB. Gráfico diferido 416.62 kB, gzip 118.59 kB. CSS 14.18 kB, gzip 3.83 kB                                         |
+| Comando                 | Resultado                                                                                                                                              |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `npm run typecheck`     | Código 0                                                                                                                                               |
+| `npm run lint`          | Código 0 después de declarar los globales de Node en los scripts                                                                                       |
+| `npm run test`          | 11 archivos, 63 pruebas, 0 fallos. Se añadieron 11 respecto de las 52 de la fase 07                                                                    |
+| `npm run test:coverage` | Sentencias 85.70 % (1151/1343), ramas 69.32 % (696/1004), funciones 89.95 % (394/438), líneas 92.33 % (1084/1174). Partía de líneas 31.61 % (367/1161) |
+| `npm run test:e2e`      | 8 pruebas, 0 fallos, 11.0 s                                                                                                                            |
+| `npm run build`         | Índice 241.90 kB, gzip 74.64 kB. Supabase 217.49 kB, gzip 56.22 kB. Gráfico diferido 416.62 kB, gzip 118.59 kB. CSS 14.18 kB, gzip 3.83 kB             |
 
-`npm run check` de la fase 07 terminó con código 0. La meta global del 85 % no está cumplida. Las pantallas de catálogo, carrito, pedidos, inventario, marketing y bandeja siguen en 0 % de líneas. `shared/src/ai` tiene 89.38 % de líneas. El LCOV normalizado cubre frontend y `shared`; las Edge Functions y PostgreSQL no tienen cobertura medida. SonarQube Cloud no tiene un resultado leído.
+`npm run check` de la fase 07.1 terminó con código 0. La meta de líneas del 85 % quedó en 92.33 %. Ningún archivo medido quedó en 0 % de líneas. La línea 10 de `main.tsx`, el lanzamiento de un error si falta `#root`, sigue sin ejecutarse. El LCOV cubre frontend y `shared`. Las Edge Functions y PostgreSQL no tienen cobertura medida. SonarQube Cloud no tiene un resultado leído.
+
+Líneas por módulo: admin 98.66 % (147/149), asistente comercial 92.31 % (60/65), autenticación 90.51 % (124/137), carrito 87.88 % (29/33), catálogo 81.25 % (65/80), conversaciones 92.86 % (39/42), bandeja 90.32 % (28/31), conocimiento 73.53 % (25/34), marketing 91.46 % (75/82), pedidos 100 % (32/32), consulta administrativa 80.95 % (17/21), supervisión 96.55 % (28/29), `shared/src/ai` 90.48 % (114/126), `shared/src/catalog` 91.25 % (73/80).
 
 ## Bloqueos
 

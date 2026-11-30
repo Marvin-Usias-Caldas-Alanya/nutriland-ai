@@ -36,7 +36,7 @@ Estado: hecha en local el 2026-11-30. La prueba fixture, la confirmación de car
 
 ## Fase 07 — Calidad y estabilización
 
-Estado: en curso el 2026-11-30. SonarQube Cloud quedó configurado para el plan gratuito. El primer resultado del análisis todavía no está leído. La cobertura de líneas subió de 29.01 % a 31.61 % y no alcanza el 85 %.
+Estado: en curso el 2026-11-30. SonarQube Cloud quedó configurado para el plan gratuito. El primer resultado del análisis todavía no está leído. La cobertura de líneas pasó de 31.61 % a 92.33 % (1084/1174). Las ramas quedan en 69.32 %.
 
 ## Fase 07 — Redes, reportes y evidencia de investigación
 

@@ -13,6 +13,11 @@ El formato se inspira en Keep a Changelog. El proyecto todavía no tiene version
 ### Corregido
 
 - El copiloto reutiliza una herramienta repetida y, si agota las rondas, guarda una propuesta con el dato ya obtenido.
+- La propuesta del copiloto respeta la presentación pedida. Si no hay coincidencia, informa que no la encontró y muestra alternativas.
+
+### Cambiado
+
+- La cobertura de líneas pasó de 31.61 % (367/1161) a 92.33 % (1084/1174), con 63 pruebas unitarias.
 - El borrador de marketing omite afirmaciones de salud no confirmadas y exige revisión humana.
 
 ## [Sin publicar] — 0.6.0 — 2026-11-30

@@ -24,7 +24,7 @@ Líneas 29.01 % (325/1120), sentencias 27.44 %, ramas 24.44 %, funciones 18.28 %
 
 ## Cobertura posterior de esta fase
 
-Líneas 31.61 % (367/1161), sentencias 30.02 % (399/1329), ramas 25.84 % (253/979), funciones 21.01 % (91/433). `shared/src/ai` líneas 89.38 %. `shared/src/catalog` líneas 91.25 %. La meta del 85 % global no está cumplida.
+Líneas 92.33 % (1084/1174), sentencias 85.70 % (1151/1343), ramas 69.32 % (696/1004), funciones 89.95 % (394/438). La medición anterior era 31.61 % de líneas (367/1161). `shared/src/ai` líneas 90.48 %. `shared/src/catalog` líneas 91.25 %. Ningún archivo del LCOV quedó en 0 % de líneas. Las ramas no alcanzan el 85 %.
 
 ## Pendiente
 

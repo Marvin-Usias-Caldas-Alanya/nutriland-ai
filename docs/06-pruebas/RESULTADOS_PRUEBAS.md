@@ -2,6 +2,19 @@
 
 Ejecución local del 2026-11-30. No sustituye un análisis de SonarQube ni una corrida en GitHub Actions.
 
+## Vitest — fase 07.1
+
+Comando: `npm run test:coverage`, el 2026-11-30.
+
+- 11 archivos y 63 pruebas pasaron. Se añadieron 11 respecto de las 52 de la fase 07.
+- 0 fallos.
+- Sentencias 85.70 % (1151/1343), ramas 69.32 % (696/1004), funciones 89.95 % (394/438), líneas 92.33 % (1084/1174).
+- La medición anterior era 31.61 % de líneas (367/1161). Ningún archivo del LCOV quedó en 0 % de líneas.
+- Las pantallas se ejercitaron con un cliente Supabase falso. No se llamó a Gemini ni al proyecto remoto.
+- Deno no está instalado. No hay LCOV de Edge Functions.
+
+Playwright: `npm run test:e2e`, 8 pruebas, 0 fallos, 11.0 s. `npm run check` y `npm run build` terminaron con código 0. El paquete principal sigue en 241.90 kB, gzip 74.64 kB.
+
 ## Vitest — fase 04
 
 Comando: `npm run test:coverage`, el 2026-11-30.
