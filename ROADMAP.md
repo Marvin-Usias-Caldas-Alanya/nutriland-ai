@@ -28,11 +28,11 @@ Incluye la importación verificable del catálogo público, el catálogo navegab
 
 ## Fase 05 — Inteligencia artificial agéntica
 
-Propuesta: orquestador, herramientas comerciales ya expuestas y handoff. No empieza hasta que exista una clave autorizada. No se simulan respuestas.
+Estado: núcleo comprobado el 2026-11-30 con Gemini gratuito y handoff independiente del proveedor. Siguen pendientes la prueba comercial fixture, los embeddings y la generación de contenido verificada con el modelo.
 
-## Fase 06 — Conversaciones e inteligencia artificial
+## Fase 06 — Cierre de evidencia
 
-Propuesta: chatbot, handoff, bandeja y registro de tiempos. Depende de una clave real y de reglas que impidan inventar precios, stock o beneficios médicos.
+Propuesta: completar la prueba de pedido fixture, la supervisión con datos separados de prueba y observación, y la evidencia de la tesis. No reabre el proveedor de pago.
 
 ## Fase 07 — Redes, reportes y evidencia de investigación
 

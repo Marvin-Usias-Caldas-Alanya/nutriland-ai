@@ -2,6 +2,14 @@
 
 El formato se inspira en Keep a Changelog. El proyecto todavía no tiene versiones publicadas.
 
+## [Sin publicar] — 0.5.0 — 2026-11-30
+
+### Añadido
+
+- Asistente comercial con Gemini `gemini-3.5-flash-lite` en la Edge Function `assistant`, herramientas del catálogo y memoria de conversación.
+- Handoff solicitado, bandeja del empleado y bloqueo de una respuesta autónoma mientras atiende una persona.
+- Búsqueda textual de conocimiento. No hay embeddings generados.
+
 ## [Sin publicar] — 0.4.0 — 2026-11-30
 
 ### Añadido
