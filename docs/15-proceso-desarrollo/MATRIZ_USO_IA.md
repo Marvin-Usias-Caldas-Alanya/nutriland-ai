@@ -1,0 +1,159 @@
+# Matriz de utilización de inteligencia artificial
+
+No afirma que una herramienta haya desarrollado sola la aplicación. No hay porcentajes de contribución. Los datos coinciden con [MATRIZ_USO_IA.csv](MATRIZ_USO_IA.csv).
+
+## Planificación de fases
+
+- **Herramienta:** ChatGPT
+- **Finalidad:** Ordenar el trabajo antes de editar
+- **Entrada:** Contexto de la tesis y restricciones
+- **Procesamiento:** El investigador elaboró prompts. El repositorio no guarda la conversación original
+- **Salida:** Prompts y criterios de cierre
+- **Intervención humana:** El investigador acepta o recorta el alcance
+- **Verificación:** Se contrasta con el código y los commits
+- **Riesgo:** Seguir una propuesta no verificada
+- **Limitación:** No queda el prompt original en Git
+- **Evidencia:** ESTADO_PROYECTO.md
+
+## Orientación arquitectónica
+
+- **Herramienta:** ChatGPT
+- **Finalidad:** Proponer el flujo de la aplicación
+- **Entrada:** Problema y restricciones de presupuesto
+- **Procesamiento:** Conversación externa al repositorio
+- **Salida:** ADR y documentos de arquitectura
+- **Intervención humana:** El investigador eligió Supabase y el plan gratuito
+- **Verificación:** ADR-001 y ADR-002
+- **Riesgo:** Confundir propuesta con decisión
+- **Limitación:** No hay transcripción archivada
+- **Evidencia:** docs/10-decisiones/
+
+## Apoyo documental y de investigación
+
+- **Herramienta:** ChatGPT
+- **Finalidad:** Organizar la lectura para la tesis
+- **Entrada:** Documentos del repositorio
+- **Procesamiento:** Síntesis remitida a los archivos
+- **Salida:** Índice y paquete técnico
+- **Intervención humana:** El investigador valida qué puede entrar a la tesis
+- **Verificación:** Enlaces a archivos reales
+- **Riesgo:** Inventar resultados
+- **Limitación:** Los 40 artículos no están disponibles
+- **Evidencia:** docs/09-investigacion/
+
+## Edición de código y documentos
+
+- **Herramienta:** Cursor
+- **Finalidad:** Aplicar cambios en archivos
+- **Entrada:** Prompts y estado del repositorio
+- **Procesamiento:** Lectura, edición y comandos locales
+- **Salida:** Commits en develop
+- **Intervención humana:** El investigador revisa y autoriza fusión y despliegue
+- **Verificación:** git log y pruebas
+- **Riesgo:** Un cambio no revisado
+- **Limitación:** Git no separa líneas humanas y asistidas
+- **Evidencia:** Commits de v1.0.0
+
+## Depuración y pruebas
+
+- **Herramienta:** Cursor
+- **Finalidad:** Corregir fallos observados
+- **Entrada:** Salida de Vitest, Playwright y SQL
+- **Procesamiento:** Ejecución de npm run check y consultas
+- **Salida:** Pruebas en verde y correcciones
+- **Intervención humana:** El investigador exige el resultado literal
+- **Verificación:** EV-021 y EV-026
+- **Riesgo:** Ocultar un fallo
+- **Limitación:** CI omite tres E2E
+- **Evidencia:** frontend/tests/, tests/e2e/
+
+## Gestión de Git
+
+- **Herramienta:** Cursor
+- **Finalidad:** Commits, etiqueta y documentación
+- **Entrada:** Estado verificado del remoto
+- **Procesamiento:** git status, fetch, tag y push de develop
+- **Salida:** v1.0.0 y commits documentales
+- **Intervención humana:** El investigador fusionó los pull requests
+- **Verificación:** La etiqueta apunta a 0bf604d
+- **Riesgo:** Mover la etiqueta
+- **Limitación:** No hubo force push
+- **Evidencia:** EV-027
+
+## Asistente comercial
+
+- **Herramienta:** Gemini
+- **Finalidad:** Responder consultas de catálogo
+- **Entrada:** Mensaje del cliente y herramientas
+- **Procesamiento:** generateContent con function calling
+- **Salida:** Texto y tool calls
+- **Intervención humana:** La persona puede pedir handoff
+- **Verificación:** EV-015
+- **Riesgo:** Alucinación de precio o existencia
+- **Limitación:** El plan gratuito no es ilimitado
+- **Evidencia:** shared/src/ai/
+
+## Tool Calling
+
+- **Herramienta:** Gemini
+- **Finalidad:** Consultar datos antes de afirmar
+- **Entrada:** Catálogo y conocimiento
+- **Procesamiento:** Hasta tres rondas de herramientas
+- **Salida:** Productos, precios y conocimiento
+- **Intervención humana:** Las operaciones que cambian estado exigen confirmación
+- **Verificación:** EV-008
+- **Riesgo:** Elegir una presentación distinta
+- **Limitación:** La existencia desconocida no siempre se explica
+- **Evidencia:** shared/src/ai/tools.ts
+
+## Copiloto
+
+- **Herramienta:** Gemini
+- **Finalidad:** Sugerir una respuesta privada
+- **Entrada:** Conversación y herramientas de empleado
+- **Procesamiento:** seller_copilot guarda sugerencia
+- **Salida:** copilot_suggestions
+- **Intervención humana:** El empleado decide si la usa
+- **Verificación:** EV-008
+- **Riesgo:** Publicarla por error
+- **Limitación:** No sustituye la atención humana
+- **Evidencia:** Bandeja /equipo/bandeja
+
+## Marketing
+
+- **Herramienta:** Gemini
+- **Finalidad:** Proponer un texto comercial
+- **Entrada:** Producto y políticas
+- **Procesamiento:** marketing y revisión del borrador
+- **Salida:** Borrador pendiente de aprobación
+- **Intervención humana:** Una persona aprueba y publica fuera del sistema
+- **Verificación:** EV-018
+- **Riesgo:** Afirmación de salud no confirmada
+- **Limitación:** No hay publicación automática
+- **Evidencia:** Contenido y calendario
+
+## Consulta administrativa
+
+- **Herramienta:** Gemini
+- **Finalidad:** Leer indicadores ya calculados
+- **Entrada:** commercial_snapshot
+- **Procesamiento:** El agregado excluye fixtures por defecto
+- **Salida:** Respuesta con cifras del sistema
+- **Intervención humana:** El administrador interpreta las cifras
+- **Verificación:** EV-014
+- **Riesgo:** Confundir fixtures con ventas
+- **Limitación:** S/ 0.00 no prueba ausencia de ventas reales
+- **Evidencia:** Consulta /admin/consulta
+
+## Decisiones de producto
+
+- **Herramienta:** Investigador
+- **Finalidad:** Aceptar alcance, costos y publicación
+- **Entrada:** Propuestas de las herramientas
+- **Procesamiento:** Revisión humana
+- **Salida:** v1.0.0 publicada
+- **Intervención humana:** Es la decisión final
+- **Verificación:** Confirmaciones del propietario
+- **Riesgo:** Delegar una decisión no registrada
+- **Limitación:** No hay porcentajes de contribución
+- **Evidencia:** EV-013, EV-024, EV-027
