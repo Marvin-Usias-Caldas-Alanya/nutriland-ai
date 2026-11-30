@@ -191,6 +191,7 @@ Deno.serve(async (request) => {
     assistant: assistant as AiAssistantCode,
     status: conversation.status as ConversationStatus,
     message,
+    context: prior,
     ask: async ({ tools, message: current, pendingResults }) => {
       const quota = await serviceClient.rpc("reserve_ai_call");
       if (quota.error) {

@@ -202,6 +202,62 @@ describe("decisión de handoff", () => {
     expect(result.text).not.toContain("límite de herramientas");
   });
 
+  it("no sustituye una presentación de 300 g por la de 1000 g", async () => {
+    const result = await orchestrate({
+      assistant: "seller_copilot",
+      status: "HUMAN_ACTIVE",
+      message: "Propón una respuesta privada",
+      context: "Quiero CREATINE MICRONIZED de 300 g",
+      ask: async () => ({
+        text: "",
+        calls: [{ id: "1", name: "search_products", arguments: { query: "creatina" } }],
+      }),
+      execute: async () => ({
+        items: [
+          {
+            name: "CREATINE MICRONIZED – 1000 G.",
+            effective_price: 309,
+            availability_status: "unknown",
+          },
+          {
+            name: "CREATINE MICRONIZED – 300 G.",
+            presentation: "300 g",
+            effective_price: 149,
+            availability_status: "unknown",
+          },
+        ],
+      }),
+    });
+
+    expect(result.text).toContain("300");
+    expect(result.text).toContain("149");
+    expect(result.text).not.toContain("309");
+  });
+
+  it("informa cuando la presentación pedida no está en el resultado", async () => {
+    const result = await orchestrate({
+      assistant: "seller_copilot",
+      status: "HUMAN_ACTIVE",
+      message: "Precio de creatina de 300 g",
+      ask: async () => ({
+        text: "",
+        calls: [{ id: "1", name: "search_products", arguments: { query: "creatina" } }],
+      }),
+      execute: async () => ({
+        items: [
+          {
+            name: "CREATINE MICRONIZED – 1000 G.",
+            effective_price: 309,
+            availability_status: "unknown",
+          },
+        ],
+      }),
+    });
+
+    expect(result.text).toContain("No encontré la presentación solicitada");
+    expect(result.text).toContain("1000");
+  });
+
   it("omite una afirmación de salud y conserva el precio en el borrador", () => {
     const reviewed = reviewMarketingDraft(
       "Creatina de 300 g a S/ 89. Favorece la recuperación muscular y la función cognitiva.",

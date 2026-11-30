@@ -70,6 +70,7 @@ export async function orchestrate(input: {
   assistant: AiAssistantCode;
   status: ConversationStatus;
   message: string;
+  context?: string;
   ask: ProviderAsk;
   execute: (name: AiToolName, args: Record<string, unknown>) => Promise<unknown>;
 }): Promise<OrchestratorResult> {
@@ -195,7 +196,12 @@ export async function orchestrate(input: {
   }
 
   if (staffOnly) {
-    return done(staffSuggestion(records), providerCalls, records, true);
+    return done(
+      staffSuggestion(records, `${input.context ?? ""}\n${input.message}`),
+      providerCalls,
+      records,
+      true,
+    );
   }
   return {
     ...emptyHandoff("adaptive", "La solicitud superó el límite de herramientas."),
@@ -211,18 +217,46 @@ function toolSignature(name: string, args: Record<string, unknown>): string {
     .join("&")}`;
 }
 
-function describeTool(output: unknown): string {
+function presentationToken(text: string): { amount: string; unit: string } | null {
+  const match = text.match(/(\d+(?:[.,]\d+)?)\s*(kg|g|ml|l|unidades?)/i);
+  if (!match?.[1] || !match[2]) return null;
+  return { amount: match[1].replace(",", "."), unit: match[2].toLowerCase() };
+}
+
+function matchesPresentation(
+  item: Record<string, unknown>,
+  token: { amount: string; unit: string },
+) {
+  const haystack = `${item.name ?? ""} ${item.presentation ?? ""}`.toLowerCase();
+  const unit = token.unit.startsWith("unidad") ? "unidad" : token.unit;
+  return haystack.includes(token.amount) && haystack.includes(unit);
+}
+
+function describeItem(item: Record<string, unknown>): string {
+  const name = typeof item.name === "string" ? item.name : "Producto publicado";
+  const presentation = typeof item.presentation === "string" ? ` ${item.presentation}` : "";
+  const price = item.effective_price ?? item.price_pen ?? item.pricePen;
+  const availability =
+    typeof item.availability_status === "string" ? item.availability_status : "unknown";
+  return `${name}${presentation}. Precio publicado: ${price ?? "no informado"} PEN. Existencia: ${availability}.`;
+}
+
+function describeTool(output: unknown, request: string): string {
   if (!output || typeof output !== "object") return "";
   const record = output as Record<string, unknown>;
-  const items = Array.isArray(record.items) ? record.items : [];
-  const first = items.find((item) => item && typeof item === "object") as
-    Record<string, unknown> | undefined;
-  if (first) {
-    const name = typeof first.name === "string" ? first.name : "Producto publicado";
-    const price = first.effective_price ?? first.price_pen ?? first.pricePen;
-    const availability =
-      typeof first.availability_status === "string" ? first.availability_status : "unknown";
-    return `${name}. Precio publicado: ${price ?? "no informado"} PEN. Existencia: ${availability}.`;
+  const items = (Array.isArray(record.items) ? record.items : []).filter(
+    (item): item is Record<string, unknown> => Boolean(item) && typeof item === "object",
+  );
+  if (items.length > 0) {
+    const token = presentationToken(request);
+    const chosen = token ? items.filter((item) => matchesPresentation(item, token)) : items;
+    if (token && chosen.length === 0) {
+      return `No encontré la presentación solicitada de ${token.amount} ${token.unit}. Alternativas: ${items
+        .slice(0, 3)
+        .map((item) => describeItem(item))
+        .join(" ")}`;
+    }
+    return describeItem(chosen[0] ?? items[0] ?? {});
   }
   const price = record.pricePen ?? record.effective_price ?? record.unit_price_pen;
   if (price !== undefined) return `Precio publicado: ${String(price)} PEN.`;
@@ -232,10 +266,10 @@ function describeTool(output: unknown): string {
   return "";
 }
 
-function staffSuggestion(records: ToolRecord[]): string {
+function staffSuggestion(records: ToolRecord[], request: string): string {
   const summary = records
     .filter((record) => record.status === "succeeded")
-    .map((record) => describeTool(record.output))
+    .map((record) => describeTool(record.output, request))
     .find((item) => item.length > 0);
   if (!summary) {
     return "No hay un precio publicado en las herramientas. Confírmalo en el catálogo antes de responder; esta nota no se envía al cliente.";
