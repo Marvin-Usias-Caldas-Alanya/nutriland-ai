@@ -40,7 +40,7 @@ Estado: el 2026-11-30 el pull request #1 aprobó el Quality Gate en el commit `4
 
 ## Fase 08 — Publicación
 
-Estado: preparada el 2026-11-30. El administrador humano está confirmado y entró a `/admin`. El administrador fixture ya no tiene ese rol. El pull request #1 no se fusionó. Vercel no tiene URL verificada.
+Estado: publicada el 2026-11-30 en https://nutriland-ai.vercel.app/, commit `02baacd`. El administrador humano está confirmado. Queda pendiente fusionar la corrección de textos del panel y, después del despliegue de ese commit, crear la etiqueta `v1.0.0`.
 
 ## Fase posterior — Evidencia de la intervención
 

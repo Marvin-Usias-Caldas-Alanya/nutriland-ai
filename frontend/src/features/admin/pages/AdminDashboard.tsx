@@ -55,8 +55,9 @@ export function AdminDashboard() {
           </dl>
           {excludedSales > 0 || excludedUnits > 0 ? (
             <p className="text-sm text-muted-foreground" role="status">
-              Quedaron fuera {excludedSales} ventas y {excludedUnits} unidades de prueba. Esos
-              registros se conservan.
+              Quedaron fuera {countLabel(excludedSales, "venta", "ventas")} y{" "}
+              {countLabel(excludedUnits, "unidad", "unidades")} de prueba. Esos registros se
+              conservan.
             </p>
           ) : null}
           <Suspense fallback={<p role="status">Cargando gráfico…</p>}>
@@ -69,16 +70,20 @@ export function AdminDashboard() {
         </>
       ) : null}
       <section>
-        <h2 className="font-medium">Fases posteriores</h2>
+        <h2 className="font-medium">Límites vigentes</h2>
         <ul className="mt-2 grid gap-1 text-sm text-muted-foreground">
-          <li>Marketing y redes sociales: fase posterior.</li>
-          <li>Inteligencia artificial y copiloto: fase posterior.</li>
-          <li>Handoff humano y base de conocimiento operativa: fase posterior.</li>
-          <li>Indicadores de investigación pretest y postest: todavía no hay observación.</li>
+          <li>La existencia importada sigue sin confirmarse y no equivale a cero.</li>
+          <li>La publicación en redes sociales es manual.</li>
+          <li>Gemini atiende solo cuentas controladas y no sustituye la revisión humana.</li>
+          <li>Los indicadores de pretest y postest todavía no tienen observación.</li>
         </ul>
       </section>
     </section>
   );
+}
+
+function countLabel(count: number, singular: string, plural: string) {
+  return `${count} ${count === 1 ? singular : plural}`;
 }
 
 function Metric({ label, value }: { label: string; value: string }) {

@@ -2,7 +2,7 @@
 
 ## Cuenta humana
 
-El correo autorizado es `74020389@continental.edu.pe`. El 2026-11-30 la cuenta quedó confirmada y activa, con el rol `administrator`, y el propietario ingresó a `/admin`. También conserva el rol `customer` que crea el alta automática. La contraseña no está en el repositorio.
+El correo autorizado es `74020389@continental.edu.pe`. El panel público está en https://nutriland-ai.vercel.app/admin. El 2026-11-30 la cuenta quedó confirmada y activa, con el rol `administrator`, y el propietario ingresó al panel. También conserva el rol `customer` que crea el alta automática. La contraseña no está en el repositorio. La versión desplegada todavía muestra «Fases posteriores»; la redacción corregida llega después de fusionar y desplegar el cambio de `develop`.
 
 El registro público crea clientes. No crea administradores. Retirar el último administrador activo produce el error `last_administrator`.
 

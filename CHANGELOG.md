@@ -1,10 +1,23 @@
 # Registro de cambios
 
-El formato se inspira en Keep a Changelog. El proyecto todavía no tiene versiones publicadas.
+El formato se inspira en Keep a Changelog. La aplicación pública corresponde al commit `02baacd`. La etiqueta `v1.0.0` todavía no existe.
 
-## [Sin publicar] — 1.0.0 — 2026-11-30
+## [Sin publicar] — corrección posterior a `02baacd` — 2026-11-30
 
-La etiqueta y la fusión con `main` quedan pendientes de la autorización del propietario.
+Esta corrección está en `develop` y no está en https://nutriland-ai.vercel.app/.
+
+### Corregido
+
+- El panel administrativo deja de anunciar marketing, redes, inteligencia artificial y copiloto como una fase posterior. Conserva los límites reales: existencia no confirmada, publicación manual, Gemini controlado y observación académica pendiente.
+- «1 ventas» queda en «1 venta».
+
+### Verificado
+
+- `npm run check` terminó con código 0. Vitest: 77 pruebas. Líneas 92.70 % (1424/1536), sentencias 86.88 % (1531/1762), ramas 71.95 % (1021/1419), funciones 90.80 % (464/511). Playwright: 8 pruebas, 12.3 s.
+
+## [1.0.0] — desplegado sin etiqueta — 2026-11-30
+
+El pull request #1 se fusionó en `02baacd28566e07d3e88db52fd8e1653efbc596f`. Vercel publicó https://nutriland-ai.vercel.app/. La etiqueta Git queda pendiente hasta que la corrección de textos también esté desplegada.
 
 ### Seguridad
 

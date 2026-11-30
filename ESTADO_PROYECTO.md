@@ -1,12 +1,12 @@
 # Estado del proyecto
 
-- Fase activa: 08, entrega de la versión 1.0.0, el 2026-11-30. El pull request #1 está abierto y sin fusionar. Vercel todavía no tiene una URL pública verificada.
+- Fase activa: 08, cierre técnico de la versión 1.0.0, el 2026-11-30. La aplicación pública está en https://nutriland-ai.vercel.app/. El commit desplegado es `02baacd28566e07d3e88db52fd8e1653efbc596f`. La etiqueta `v1.0.0` queda pendiente de la corrección de textos que todavía no está en `main`.
 - Fases 01 y 02: cerradas en local y conservadas en el commit `93f240b` de `main`.
 - Rama de trabajo: `develop`.
 - Supabase: proyecto `kcqnainnntrnmyoqvyna`, 27 migraciones aplicadas. La última es `20261130180000_business_indicators_search_path.sql`. No se ejecutó `db reset`.
 - Edge Function desplegada: `assistant`. La clave `GEMINI_API_KEY` ya existía y no se volvió a crear ni se mostró.
-- Despliegue de la aplicación web: no realizado.
-- SonarQube Cloud: los secretos `SONAR_TOKEN` y `SONAR_HOST_URL` ya están en GitHub. Su análisis todavía no se ha comprobado. El plan gratuito documentado solo analiza `main` y los pull requests hacia `main`.
+- Despliegue de la aplicación web: https://nutriland-ai.vercel.app/, commit `02baacd`. El texto «Fases posteriores» sigue en esa versión.
+- SonarQube Cloud: el análisis de `main` sobre `02baacd` aprobó el Quality Gate el 2026-11-30T19:14:37Z. El plan gratuito solo analiza `main` y los pull requests hacia `main`.
 - GitHub Actions: `main` terminó en éxito. El primer `develop` falló en Playwright. La corrección `95759b8` terminó en éxito.
 
 ## Comprobado en la fase 03
@@ -83,6 +83,18 @@
 - `npm run check` terminó con código 0. Vitest: 13 archivos, 77 pruebas, 0 fallos. Líneas 92.70 % (1423/1535), sentencias 86.88 % (1530/1761), ramas 71.98 % (1020/1417), funciones 90.78 % (463/510). Playwright: 8 pruebas, 0 fallos, 11.8 s. Índice de producción 241.98 kB, gzip 74.69 kB.
 - Vercel no se desplegó. `main` no se fusionó.
 - El Quality Gate del pull request #1 sobre `36a2de0` quedó OK el 2026-11-30T19:05:17Z. Fiabilidad, seguridad y mantenibilidad nuevas en A. Cobertura nueva 82.4 %. Duplicidad nueva 0.0 %. Bugs nuevos 0. Vulnerabilidades nuevas 0. Hotspots revisados 100 %. Quedan 98 code smells abiertos. GitHub Actions del mismo commit terminó en éxito.
+
+## Comprobado en la validación de producción
+
+- `origin/main` es `02baacd28566e07d3e88db52fd8e1653efbc596f`, la fusión del pull request #1. `ae757a4` es ancestro de ese commit. No había etiqueta `v1.0.0`.
+- https://nutriland-ai.vercel.app/ respondió HTTPS 200, servidor Vercel, HSTS y `Last-Modified` Mon, 30 Nov 2026 19:20:44 GMT. La portada muestra productos y precios reales. El catálogo anuncia 237 productos. La búsqueda «creatina» dejó 24. El detalle `creatine-micronized-300-g` muestra Bpi Sports, S/ 149, regular S/ 169, «Existencia no registrada» y cinco imágenes cargadas. Sin sesión, `/admin` y `/carrito` redirigen a `/iniciar-sesion`. La recarga directa de `/catalogo` y del detalle renderiza después del estado «Cargando…». El tema claro cambia el control a «Activar tema oscuro». Un ancho de 390 px mantiene la portada usable. No se capturó la consola del navegador. Los filtros de categoría y marca no se releyeron después de cargar sus opciones.
+- El panel publicado conserva la sección «Fases posteriores». Esa redacción se corrigió en local a «Límites vigentes» y el plural «1 ventas» pasó a «1 venta». Esa corrección no está en el commit desplegado.
+- PostgreSQL: 238 productos, 237 publicados, 56 tablas públicas con RLS, 27 migraciones y 1 administrador activo. La cuenta institucional está confirmada y tiene el rol `administrator`. `commercial_summary(false)` coincide con 237 publicados, 237 registrados, 11 categorías, 34 marcas, 0 unidades conocidas, 237 variantes con existencia desconocida, S/ 0.00 en ventas y pagos, 1 venta de prueba excluida y 4 unidades de prueba excluidas. Las cinco funciones privadas conservan `search_path` fijo.
+- El propietario declaró Site URL `https://nutriland-ai.vercel.app` y las redirecciones locales y públicas de `/actualizar-contrasena`. La evidencia visual queda en su poder. No se volvió a leer el panel de Auth ni se pidió la contraseña.
+- Gemini, desde el dominio público y con cuentas de prueba, modelo `gemini-3.5-flash-lite`: el asistente comercial devolvió HTTP 200, `providerCalls` 2 y `search_products`, y listó presentaciones de 300 g con precios. El texto no mencionó 1000 g ni la existencia. El copiloto devolvió HTTP 200, `providerCalls` 3, `search_products` y `get_current_price`. Durante `HUMAN_ACTIVE`, la misma llamada comercial quedó bloqueada con `providerCalls` 0. `search_knowledge_text` de «Ayacucho Huancayo» devolvió 1 fila. Estos eventos tienen `data_origin` `test` y no son una muestra académica.
+- El handoff de prueba recorrió solicitud, toma de control, mensaje humano visible para ese cliente, aislamiento frente a otro cliente, ausencia de sugerencias de copiloto para el cliente y resolución. Realtime no se volvió a medir en esta corrida. Marketing no se ejecutó en vivo porque exige la sesión del administrador humano.
+- GitHub Actions del push a `main` en `02baacd` terminó en éxito: https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai/actions/runs/46492892054. El Quality Gate de ese análisis de `main` quedó OK. Fiabilidad, seguridad y mantenibilidad nuevas en A. Cobertura nueva 83.4 %. Duplicidad nueva 0.0 %. Bugs nuevos 0. Vulnerabilidades nuevas 0. Code smells nuevos 19. Hotspots revisados 100 %. El periodo de código nuevo empieza en `93f240b`. Estas cifras no son las del pull request ni las de la corrección de textos.
+- La verificación local de la corrección de textos, todavía sin publicar: `npm run check` código 0. Vitest 13 archivos, 77 pruebas, 0 fallos. Líneas 92.70 % (1424/1536), sentencias 86.88 % (1531/1762), ramas 71.95 % (1021/1419), funciones 90.80 % (464/511). Playwright 8 pruebas, 0 fallos, 12.3 s. Índice 241.98 kB, gzip 74.69 kB.
 
 ## Comprobado en la fase 05
 

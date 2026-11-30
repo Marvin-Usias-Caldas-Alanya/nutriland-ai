@@ -2,21 +2,20 @@
 
 Sistema web empresarial para Nutriland Sport. Forma parte de una investigación universitaria de Ingeniería de Sistemas e Informática sobre un sistema híbrido de inteligencia artificial y transferencia a atención humana para redes sociales y ventas.
 
-La versión preparada es 1.0.0. La existencia importada sigue sin registrar. No hay búsqueda vectorial ni publicación automática en redes. La fusión con `main` y el hosting público siguen pendientes.
+La aplicación pública es https://nutriland-ai.vercel.app/, commit `02baacd28566e07d3e88db52fd8e1653efbc596f`. La etiqueta `v1.0.0` queda pendiente de una corrección de textos que todavía no está desplegada. La existencia importada sigue sin registrar. No hay búsqueda vectorial ni publicación automática en redes. Esta demostración académica no equivale a un sistema comercial completamente validado.
 
 ## Confirmado
 
 - Frontend en `frontend/`: React 19, Vite 8, TypeScript 6.0.3, Tailwind CSS 4 y una base de shadcn/ui.
 - Contrato compartido en `shared/`.
-- Supabase en `backend/supabase/`, con 26 migraciones aplicadas al proyecto `kcqnainnntrnmyoqvyna`.
+- Supabase en `backend/supabase/`, con 27 migraciones aplicadas al proyecto `kcqnainnntrnmyoqvyna`.
 - Calidad local: ESLint, Prettier, Vitest, Testing Library, Playwright y configuración de SonarQube.
+- El análisis de SonarQube de `main` sobre `02baacd` aprobó el Quality Gate el 2026-11-30. No cubre commits posteriores.
 
 ## Pendiente
 
-- El propietario confirma el correo institucional, define su contraseña y comprueba `/admin`.
-- Autorizar la fusión del pull request #1 y pulsar Deploy en Vercel.
+- Autorizar la fusión de la corrección de textos del panel y, tras el despliegue, crear la etiqueta `v1.0.0`.
 - Registro real de existencias y embeddings de conocimiento.
-- El Quality Gate del pull request #1 quedó aprobado en `7c5dcf1`. Esa aprobación no cubre commits posteriores hasta un análisis nuevo.
 
 ## Requisitos locales
 

@@ -1,10 +1,10 @@
 # Guía de despliegue
 
-Estado: Supabase y la función `assistant` están en el proyecto de desarrollo. Vercel todavía no tiene un despliegue verificado.
+Estado: https://nutriland-ai.vercel.app/ sirve el commit `02baacd28566e07d3e88db52fd8e1653efbc596f`. Supabase y la función `assistant` están en `kcqnainnntrnmyoqvyna`.
 
 ## Frontend en Vercel
 
-El procedimiento sigue sin ejecutarse. El plan Hobby gratuito de Vercel admite un proyecto personal; no se activa un plan de pago.
+El plan Hobby gratuito publicó la rama `main`. No se activó un plan de pago. GitHub Actions no despliega la aplicación; Vercel lo hizo desde su proyecto.
 
 1. Importar `https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai`.
 2. Root Directory: la raíz del repositorio. `vercel.json` define `npm ci`, `npm run build -w @nutriland/frontend`, `frontend/dist` y la reescritura de la SPA.
@@ -24,15 +24,13 @@ El procedimiento sigue sin ejecutarse. El plan Hobby gratuito de Vercel admite u
 ## Pasos del propietario
 
 1. El correo institucional ya está confirmado y el ingreso a `/admin` ya ocurrió. No hace falta repetir la contraseña.
-2. En GitHub, abre el pull request #1 y pulsa Merge. No se fusionó desde el agente.
-3. En Vercel, con la rama `main`, pulsa Deploy. Las variables públicas ya están. No agregues `GEMINI_API_KEY` ni `service_role`.
-4. Copia la URL real. En Supabase Authentication > URL Configuration, pon esa URL como Site URL y agrega estos callbacks, además de `http://127.0.0.1:5173`:
-   - `https://<dominio-real>/`
-   - `https://<dominio-real>/actualizar-contrasena`
+2. El pull request #1 ya está fusionado en `02baacd`. Una corrección posterior de textos del panel requiere otro pull request hacia `main` y la autorización del propietario. No se fusiona desde el agente.
+3. Vercel ya publicó `main`. No agregues `GEMINI_API_KEY` ni `service_role`.
+4. El propietario declaró Site URL `https://nutriland-ai.vercel.app` y estas redirecciones: `http://127.0.0.1:5173/actualizar-contrasena`, `https://nutriland-ai.vercel.app`, `https://nutriland-ai.vercel.app/` y `https://nutriland-ai.vercel.app/actualizar-contrasena`.
 5. No uses un comodín de cualquier dominio.
 6. El administrador de prueba ya no tiene el rol `administrator`. El último administrador activo es la cuenta institucional y no se puede retirar.
 7. La protección de contraseñas filtradas requiere el plan Pro de Supabase o uno superior. No se activa en este presupuesto.
 
 ## Verificación posterior
 
-`npm run check` en el commit desplegado y una prueba de `/`, `/catalogo` y una ruta interna recargada. La URL pública no se declara hasta verla.
+El 2026-11-30, `/`, `/catalogo` y la recarga de una ruta interna respondieron en https://nutriland-ai.vercel.app/. La etiqueta `v1.0.0` se crea solo sobre el commit que quede desplegado después de la corrección de textos.
