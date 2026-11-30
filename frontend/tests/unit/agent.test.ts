@@ -1,0 +1,131 @@
+import { describe, expect, it } from "vitest";
+
+import {
+  decideBeforeModel,
+  minimizeForModel,
+  orchestrate,
+  ProviderLimitError,
+} from "@nutriland/shared";
+
+describe("decisión de handoff", () => {
+  it("resuelve una consulta de catálogo sin transferirla", () => {
+    expect(decideBeforeModel("¿Qué creatinas tienen disponibles en el catálogo?")).toBeNull();
+  });
+
+  it("registra una solicitud explícita sin llamar al modelo", async () => {
+    let calls = 0;
+    const result = await orchestrate({
+      assistant: "commercial",
+      status: "AI_ACTIVE",
+      message: "Quiero hablar con una persona",
+      confirmed: false,
+      ask: async () => {
+        calls += 1;
+        return { text: "no debe usarse", calls: [] };
+      },
+      execute: async () => ({}),
+    });
+
+    expect(calls).toBe(0);
+    expect(result.handoff?.category).toBe("requested");
+    expect(result.providerCalls).toBe(0);
+  });
+
+  it("no deriva una consulta médica a un vendedor", async () => {
+    const result = await orchestrate({
+      assistant: "commercial",
+      status: "AI_ACTIVE",
+      message: "Necesito un diagnóstico para una enfermedad",
+      confirmed: false,
+      ask: async () => ({ text: "", calls: [] }),
+      execute: async () => ({}),
+    });
+
+    expect(result.medical).toBe(true);
+    expect(result.handoff).toBeNull();
+  });
+
+  it("bloquea una respuesta autónoma durante la atención humana", async () => {
+    const result = await orchestrate({
+      assistant: "commercial",
+      status: "HUMAN_ACTIVE",
+      message: "¿Cuál es el precio?",
+      confirmed: false,
+      ask: async () => ({ text: "respuesta", calls: [] }),
+      execute: async () => ({}),
+    });
+
+    expect(result.blockedAutonomous).toBe(true);
+    expect(result.providerCalls).toBe(0);
+  });
+
+  it("rechaza una herramienta no autorizada y conserva el resultado real", async () => {
+    const result = await orchestrate({
+      assistant: "commercial",
+      status: "AI_ACTIVE",
+      message: "Busca creatina",
+      confirmed: false,
+      ask: async ({ pendingResults }) => {
+        if (pendingResults.length > 0) return { text: "Usé el catálogo.", calls: [] };
+        return {
+          text: "",
+          calls: [
+            { id: "1", name: "commercial_snapshot", arguments: {} },
+            { id: "2", name: "search_products", arguments: { query: "creatina" } },
+          ],
+        };
+      },
+      execute: async () => ({ items: [{ name: "Creatina real" }] }),
+    });
+
+    expect(result.tools.map((tool) => tool.status)).toEqual(["rejected", "succeeded"]);
+    expect(result.text).toBe("Usé el catálogo.");
+  });
+
+  it("transfiere cuando las herramientas fallan dos veces", async () => {
+    const result = await orchestrate({
+      assistant: "commercial",
+      status: "AI_ACTIVE",
+      message: "Compara estos dos suplementos",
+      confirmed: false,
+      ask: async () => ({
+        text: "",
+        calls: [
+          { id: "1", name: "compare_products", arguments: {} },
+          { id: "2", name: "get_product_details", arguments: {} },
+        ],
+      }),
+      execute: async () => {
+        throw new Error("tool_failed");
+      },
+    });
+
+    expect(result.handoff?.category).toBe("adaptive");
+    expect(result.providerCalls).toBe(1);
+  });
+
+  it("informa la cuota sin reintentar", async () => {
+    let calls = 0;
+    const result = await orchestrate({
+      assistant: "commercial",
+      status: "AI_ACTIVE",
+      message: "¿Cuánto cuesta este producto?",
+      confirmed: false,
+      ask: async () => {
+        calls += 1;
+        throw new ProviderLimitError();
+      },
+      execute: async () => ({}),
+    });
+
+    expect(calls).toBe(1);
+    expect(result.text).toContain("cuota gratuita");
+    expect(result.handoff).toBeNull();
+  });
+
+  it("elimina correo y teléfono antes de enviar contexto", () => {
+    expect(minimizeForModel("Escribe a ana@tienda.pe o al +51 983 510 180")).toBe(
+      "Escribe a [correo] o al [telefono]",
+    );
+  });
+});
