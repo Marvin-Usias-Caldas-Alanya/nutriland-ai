@@ -23,6 +23,10 @@ La etiqueta y la fusión con `main` quedan pendientes de la autorización del pr
 
 - Vercel instala con `npm ci`.
 
+### Verificado
+
+- El Quality Gate del pull request #1 quedó aprobado en `36a2de0`: fiabilidad A, cobertura nueva 82.4 % y duplicidad nueva 0.0 %.
+
 ## [Sin publicar] — 0.7.1 — 2026-11-30
 
 ### Corregido

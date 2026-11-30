@@ -82,6 +82,7 @@
 - La función `assistant` no se volvió a desplegar. La búsqueda que ya ejecuta quedó corregida en PostgreSQL.
 - `npm run check` terminó con código 0. Vitest: 13 archivos, 77 pruebas, 0 fallos. Líneas 92.70 % (1423/1535), sentencias 86.88 % (1530/1761), ramas 71.98 % (1020/1417), funciones 90.78 % (463/510). Playwright: 8 pruebas, 0 fallos, 11.8 s. Índice de producción 241.98 kB, gzip 74.69 kB.
 - Vercel no se desplegó. `main` no se fusionó.
+- El Quality Gate del pull request #1 sobre `36a2de0` quedó OK el 2026-11-30T19:05:17Z. Fiabilidad, seguridad y mantenibilidad nuevas en A. Cobertura nueva 82.4 %. Duplicidad nueva 0.0 %. Bugs nuevos 0. Vulnerabilidades nuevas 0. Hotspots revisados 100 %. Quedan 98 code smells abiertos. GitHub Actions del mismo commit terminó en éxito.
 
 ## Comprobado en la fase 05
 
