@@ -38,9 +38,13 @@ Estado: hecha en local el 2026-11-30. La prueba fixture, la confirmación de car
 
 Estado: el 2026-11-30 el pull request #1 aprobó el Quality Gate en el commit `4b40ed6`. Fiabilidad, seguridad y mantenibilidad nuevas quedaron en A. Cobertura nueva 81.9 %. Duplicidad nueva 0.0 %. El análisis anterior, `0c41dc5`, había fallado con fiabilidad D, cobertura nueva 72.0 % y duplicidad nueva 13.1 %.
 
-## Fase 07 — Redes, reportes y evidencia de investigación
+## Fase 08 — Publicación
 
-Propuesta: campañas, aprobación humana, tablero, exportación y la instrumentación que defina el instrumento oficial.
+Estado: preparada el 2026-11-30. El administrador humano tiene el rol y falta que confirme su contraseña. El pull request #1 no se fusionó. Vercel no tiene URL verificada.
+
+## Fase posterior — Evidencia de la intervención
+
+Propuesta: la recolección se hace con el instrumento oficial. No forma parte de esta entrega técnica.
 
 ## Transversal
 

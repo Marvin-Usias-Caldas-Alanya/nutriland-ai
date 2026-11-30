@@ -1,9 +1,9 @@
-# Manual de usuario
+# Manuales de uso
 
-## Disponible en la fase 01
+Los recorridos reales de esta versión están separados por rol.
 
-1. Abre la aplicación.
-2. Lee el estado de la fase y si Supabase está configurado.
-3. Usa el botón de tema para alternar claro y oscuro. La preferencia queda en este navegador.
+- Cliente: `MANUAL_CLIENTE.md`
+- Empleado: `MANUAL_EMPLEADO.md`
+- Administrador: `MANUAL_ADMINISTRADOR.md`
 
-No hay registro, catálogo, carrito ni chat. Esas acciones se documentarán cuando existan.
+La instalación local está en el `README.md`. El despliegue está en `docs/12-despliegue/GUIA_DESPLIEGUE.md`.

@@ -2,6 +2,19 @@
 
 El formato se inspira en Keep a Changelog. El proyecto todavía no tiene versiones publicadas.
 
+## [Sin publicar] — 1.0.0 — 2026-11-30
+
+La etiqueta y la fusión con `main` quedan pendientes de la autorización del propietario.
+
+### Seguridad
+
+- El visitante anónimo ya no puede ejecutar funciones de pedidos, pagos, inventario ni conversaciones. Conserva la consulta pública del catálogo.
+- El correo institucional autorizado quedó como administrador y como única dirección adicional admitida por Gemini.
+
+### Cambiado
+
+- Vercel instala con `npm ci`.
+
 ## [Sin publicar] — 0.7.1 — 2026-11-30
 
 ### Corregido

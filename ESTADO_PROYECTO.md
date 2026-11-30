@@ -1,9 +1,9 @@
 # Estado del proyecto
 
-- Fase activa: 07.2, corrección del Quality Gate, el 2026-11-30. El hosting público y el administrador humano siguen pendientes.
+- Fase activa: 08, entrega de la versión 1.0.0, el 2026-11-30. El pull request #1 está abierto y sin fusionar. Vercel todavía no tiene una URL pública verificada.
 - Fases 01 y 02: cerradas en local y conservadas en el commit `93f240b` de `main`.
 - Rama de trabajo: `develop`.
-- Supabase: proyecto `kcqnainnntrnmyoqvyna`, 25 migraciones aplicadas. La última es `20261130150700_knowledge_address_terms.sql`. No se ejecutó `db reset`.
+- Supabase: proyecto `kcqnainnntrnmyoqvyna`, 26 migraciones aplicadas. La última es `20261130160000_revoke_anonymous_execute.sql`. No se ejecutó `db reset`.
 - Edge Function desplegada: `assistant`. La clave `GEMINI_API_KEY` ya existía y no se volvió a crear ni se mostró.
 - Despliegue de la aplicación web: no realizado.
 - SonarQube Cloud: los secretos `SONAR_TOKEN` y `SONAR_HOST_URL` ya están en GitHub. Su análisis todavía no se ha comprobado. El plan gratuito documentado solo analiza `main` y los pull requests hacia `main`.
@@ -58,6 +58,17 @@
 - Deno no está instalado. No hay LCOV separado de Edge Functions. La lógica extraída se mide con Vitest.
 - `npm run check` terminó con código 0. Vitest: 13 archivos, 75 pruebas, 0 fallos. Líneas 92.53 % (1363/1473), sentencias 86.65 % (1461/1686), ramas 71.26 % (950/1333), funciones 90.59 % (443/489). Playwright: 8 pruebas, 0 fallos, 11.0 s. Índice de producción 241.93 kB, gzip 74.66 kB.
 - El análisis de `4b40ed6` en el pull request #1 aprobó el Quality Gate. Fiabilidad, seguridad y mantenibilidad nuevas en A. Cobertura nueva 81.9 %. Duplicidad nueva 0.0 %. Bugs nuevos 0. Vulnerabilidades nuevas 0. Hotspots revisados 100 %. Quedan 94 code smells abiertos. La deuda técnica informada es 492 minutos.
+
+## Comprobado en la fase 08
+
+- La cuenta `74020389@continental.edu.pe` existe, todavía sin confirmar, con los roles activos `administrator` y `customer`. Supabase aceptó el envío del código de acceso con HTTP 200. El ingreso a `/admin` no se pudo comprobar porque la contraseña la define el propietario.
+- Siguen activos un administrador de prueba, un empleado de prueba y un cliente de prueba. No se retiró el administrador de prueba.
+- `AI_ALLOWED_EMAILS` contiene solo el correo institucional. Las cuentas `@nutriland.invalid` siguen pudiendo llamar al modelo. Un visitante cualquiera no.
+- La función `assistant` activa es la versión 14, actualizada el 2026-11-30T11:13:45Z. Una llamada de copiloto devolvió HTTP 200, `providerCalls` 2, y el texto «No encontré ningún producto de creatina de 300 g». No mencionó 1000 g. El catálogo publicado tiene 9 nombres con creatina y 300, y 6 con creatina y 1000.
+- Hay 237 productos publicados y 1 borrador fixture. 56 tablas públicas, las 56 con RLS. 26 migraciones.
+- `anon` solo puede ejecutar las siete funciones públicas del catálogo. `authenticated` conserva `place_order` y `search_products`.
+- Las siete incidencias críticas de SonarQube son complejidad cognitiva. No son bugs ni vulnerabilidades. No se refactorizó el código para el despliegue.
+- El pull request #1 está `mergeable` y `clean`. `main` sigue en `93f240b`. No se fusionó ni se etiquetó `v1.0.0`.
 
 ## Comprobado en la fase 05
 
