@@ -49,3 +49,14 @@ export {
   minorUnitsToPen,
 } from "./catalog/import.ts";
 export type { CatalogImportRequest } from "./catalog/import.ts";
+export {
+  availabilityLabel,
+  commercialErrorMessage,
+  decodeHtml,
+  effectiveUnitPrice,
+  lineAmount,
+  mapStoreProduct,
+  slugify,
+  stripHtml,
+} from "./catalog/commerce.ts";
+export type { ImportedCatalogItem } from "./catalog/commerce.ts";
