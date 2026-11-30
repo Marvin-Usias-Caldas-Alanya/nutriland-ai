@@ -2,6 +2,16 @@
 
 El formato se inspira en Keep a Changelog. La aplicación publicada y la etiqueta `v1.0.0` corresponden al commit `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`. Un commit posterior de documentación en `develop` no mueve esa etiqueta ni cambia el despliegue.
 
+## [Sin publicar en Vercel] — organización documental del PROMPT 009 — 2026-11-30
+
+### Documentado
+
+- Matrices de desarrollo, uso de IA, mockups, pruebas y evolución de calidad.
+- 28 capturas públicas y 29 reconstrucciones de pantalla.
+- La literatura de los 40 artículos queda pendiente porque no hay fuentes en las carpetas de la tesis.
+
+La etiqueta `v1.0.0` no se mueve.
+
 ## [Sin publicar en Vercel] — documentación posterior a v1.0.0 — 2026-11-30
 
 ### Documentado

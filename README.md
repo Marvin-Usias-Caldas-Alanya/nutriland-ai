@@ -48,7 +48,18 @@ La aplicación queda en `http://127.0.0.1:5173`.
 
 ## Documentación
 
-Empieza por `AGENTS.md`, `ESTADO_PROYECTO.md` y `docs/03-arquitectura/ARQUITECTURA_GENERAL.md`.
+- Aplicación: https://nutriland-ai.vercel.app/
+- Versión: etiqueta `v1.0.0`.
+- Índice de la tesis: `docs/09-investigacion/INDICE_MAESTRO_TESIS.md`.
+- Arquitectura: `docs/03-arquitectura/ARQUITECTURA_GENERAL.md`.
+- Requisitos: `docs/02-requisitos/REQUISITOS_FUNCIONALES.md`.
+- Mockups y capturas: `docs/14-diseno-ux-ui/`.
+- Proceso y uso de IA: `docs/15-proceso-desarrollo/`.
+- Pruebas y SonarQube: `docs/06-pruebas/`.
+- Manuales: `docs/09-manuales/MANUAL_USUARIO.md`.
+- Investigación: `docs/09-investigacion/PAQUETE_TECNICO.md`.
+
+Empieza por `AGENTS.md` y `ESTADO_PROYECTO.md`.
 
 ## Seguridad
 

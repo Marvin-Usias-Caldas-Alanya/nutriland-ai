@@ -131,4 +131,13 @@ RAG textual sin embeddings. Publicación en redes manual. Existencias reales sin
 
 ## Evidencias
 
-[REGISTRO_EVIDENCIAS.md](../08-evidencias/REGISTRO_EVIDENCIAS.md), EV-001 a EV-028. Las capturas del propietario no están en el repositorio.
+[REGISTRO_EVIDENCIAS.md](../08-evidencias/REGISTRO_EVIDENCIAS.md), EV-001 a EV-031. EV-029 son 28 capturas públicas. Las capturas autenticadas del propietario no están en el repositorio.
+
+## Organización posterior a la etiqueta
+
+Estos documentos viven en `develop` y no cambian `v1.0.0`:
+
+- Desarrollo: [MATRIZ_DESARROLLO_USO_IA.md](MATRIZ_DESARROLLO_USO_IA.md) y [../15-proceso-desarrollo/MATRIZ_USO_IA.md](../15-proceso-desarrollo/MATRIZ_USO_IA.md).
+- Interfaces: [../14-diseno-ux-ui/MATRIZ_MOCKUPS.md](../14-diseno-ux-ui/MATRIZ_MOCKUPS.md).
+- Calidad: [../06-pruebas/MATRIZ_EVOLUCION_CALIDAD.md](../06-pruebas/MATRIZ_EVOLUCION_CALIDAD.md).
+- Literatura: [revision-literatura/INVENTARIO_40_ARTICULOS.md](revision-literatura/INVENTARIO_40_ARTICULOS.md). Está pendiente de fuente: 0 de 40 artículos.

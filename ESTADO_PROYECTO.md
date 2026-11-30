@@ -1,6 +1,6 @@
 # Estado del proyecto
 
-- Fase activa: ninguna. El desarrollo funcional de la versión 1.0.0 quedó cerrado el 2026-11-30. La aplicación pública es https://nutriland-ai.vercel.app/. El commit publicado y etiquetado es `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`, etiqueta anotada `v1.0.0`. Este archivo puede avanzar en `develop` sin mover esa etiqueta.
+- Fase activa: ninguna de desarrollo funcional. El 2026-11-30 se organiza la documentación en `develop`. La aplicación pública es https://nutriland-ai.vercel.app/. El commit publicado y etiquetado es `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`, etiqueta anotada `v1.0.0`. La documentación no mueve esa etiqueta. Los 40 artículos científicos no están en las carpetas de la tesis.
 - Fases 01 y 02: cerradas en local y conservadas en el commit `93f240b` de `main`.
 - Rama de trabajo: `develop`.
 - Supabase: proyecto `kcqnainnntrnmyoqvyna`, 27 migraciones aplicadas. La última es `20261130180000_business_indicators_search_path.sql`. No se ejecutó `db reset`.
