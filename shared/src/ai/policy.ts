@@ -80,6 +80,30 @@ export function minimizeForModel(value: string): string {
     .slice(0, 2000);
 }
 
+const UNVERIFIED_HEALTH_CLAIM =
+  /recuperaci[oó]n muscular|funci[oó]n cognitiva|masa muscular|estado de [aá]nimo|diagn[oó]stico|tratamiento|cura\b|enfermedad/i;
+
+export function reviewMarketingDraft(text: string): {
+  text: string;
+  omittedClaims: number;
+  requiresHumanReview: true;
+} {
+  const sentences = text
+    .split(/(?<=[.!?])\s+/)
+    .map((sentence) => sentence.trim())
+    .filter((sentence) => sentence.length > 0);
+  const kept = sentences.filter((sentence) => !UNVERIFIED_HEALTH_CLAIM.test(sentence));
+  const omittedClaims = sentences.length - kept.length;
+  const body = kept.join(" ");
+  const notice =
+    "Borrador para revisión humana. No está aprobado ni publicado. Las afirmaciones de salud no confirmadas se omiten.";
+  return {
+    text: body.length > 0 ? `${notice} ${body}` : notice,
+    omittedClaims,
+    requiresHumanReview: true,
+  };
+}
+
 export function toolAllowed(assistant: AiAssistantCode, tool: string): tool is AiToolName {
   return (ASSISTANT_TOOLS[assistant] as readonly string[]).includes(tool);
 }

@@ -103,6 +103,7 @@ export async function orchestrate(input: {
 
   const tools = ASSISTANT_TOOLS[input.assistant];
   const records: ToolRecord[] = [];
+  const seen = new Map<string, unknown>();
   let providerCalls = 0;
   let pending: ToolRecord[] = [];
 
@@ -116,6 +117,12 @@ export async function orchestrate(input: {
       }
 
       for (const call of response.calls) {
+        const signature = toolSignature(call.name, call.arguments);
+        const previous = seen.get(signature);
+        if (previous !== undefined) {
+          records.push({ name: call.name, status: "succeeded", output: previous });
+          continue;
+        }
         if (!toolAllowed(input.assistant, call.name)) {
           records.push({
             name: call.name,
@@ -126,6 +133,7 @@ export async function orchestrate(input: {
         }
         try {
           const output = await input.execute(call.name, call.arguments);
+          seen.set(signature, output);
           records.push({ name: call.name, status: "succeeded", output });
           if (stockNeedsHuman(input.message, output)) {
             if (staffOnly) {
@@ -178,18 +186,52 @@ export async function orchestrate(input: {
   }
 
   if (staffOnly) {
-    return done(
-      "La consulta superó el límite de herramientas. Mantén la atención humana.",
-      providerCalls,
-      records,
-      true,
-    );
+    return done(staffSuggestion(records), providerCalls, records, true);
   }
   return {
     ...emptyHandoff("adaptive", "La solicitud superó el límite de herramientas."),
     providerCalls,
     tools: records,
   };
+}
+
+function toolSignature(name: string, args: Record<string, unknown>): string {
+  return `${name}:${Object.keys(args)
+    .sort()
+    .map((key) => `${key}=${JSON.stringify(args[key])}`)
+    .join("&")}`;
+}
+
+function describeTool(output: unknown): string {
+  if (!output || typeof output !== "object") return "";
+  const record = output as Record<string, unknown>;
+  const items = Array.isArray(record.items) ? record.items : [];
+  const first = items.find((item) => item && typeof item === "object") as
+    Record<string, unknown> | undefined;
+  if (first) {
+    const name = typeof first.name === "string" ? first.name : "Producto publicado";
+    const price = first.effective_price ?? first.price_pen ?? first.pricePen;
+    const availability =
+      typeof first.availability_status === "string" ? first.availability_status : "unknown";
+    return `${name}. Precio publicado: ${price ?? "no informado"} PEN. Existencia: ${availability}.`;
+  }
+  const price = record.pricePen ?? record.effective_price ?? record.unit_price_pen;
+  if (price !== undefined) return `Precio publicado: ${String(price)} PEN.`;
+  if ("salesCount" in record) {
+    return `Productos publicados: ${String(record.publishedProducts)}. Ventas empresariales: ${String(record.salesCount)}. Pruebas excluidas: ${String(record.fixtureSalesExcluded ?? 0)}.`;
+  }
+  return "";
+}
+
+function staffSuggestion(records: ToolRecord[]): string {
+  const summary = records
+    .filter((record) => record.status === "succeeded")
+    .map((record) => describeTool(record.output))
+    .find((item) => item.length > 0);
+  if (!summary) {
+    return "No hay un precio publicado en las herramientas. Confírmalo en el catálogo antes de responder; esta nota no se envía al cliente.";
+  }
+  return `Propuesta privada, sin enviar al cliente. ${summary} Confirma el dato antes de responder.`;
 }
 
 function emptyHandoff(category: HandoffCategory, reason: string): OrchestratorResult {

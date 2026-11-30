@@ -5,7 +5,7 @@ import {
   ProviderLimitError,
   ProviderUnavailableError,
 } from "../_shared/orchestrator.ts";
-import { minimizeForModel } from "../_shared/policy.ts";
+import { minimizeForModel, reviewMarketingDraft } from "../_shared/policy.ts";
 import type { AiAssistantCode, AiToolName } from "../_shared/tools.ts";
 
 type ConversationStatus =
@@ -135,6 +135,14 @@ Deno.serve(async (request) => {
   const serviceClient = createClient(url, service);
   const { data: userData, error: userError } = await userClient.auth.getUser();
   if (userError || !userData.user) return json({ error: "authentication_required" }, 401);
+  const email = userData.user.email?.toLowerCase() ?? "";
+  const allowlist = (Deno.env.get("AI_ALLOWED_EMAILS") ?? "")
+    .split(",")
+    .map((item) => item.trim().toLowerCase())
+    .filter((item) => item.length > 0);
+  if (!email.endsWith("@nutriland.invalid") && !allowlist.includes(email)) {
+    return json({ error: "ai_limited_to_controlled_accounts" }, 403);
+  }
 
   let body: { conversationId?: string; assistant?: string; message?: string };
   try {
@@ -237,11 +245,13 @@ Deno.serve(async (request) => {
     });
   }
 
-  if (result.text && !result.blockedAutonomous) {
+  const visibleText =
+    assistant === "marketing" && result.text ? reviewMarketingDraft(result.text).text : result.text;
+  if (visibleText && !result.blockedAutonomous) {
     const { error } = await serviceClient.rpc("append_assistant_message", {
       p_conversation_id: conversationId,
       p_actor: userData.user.id,
-      p_body: result.text,
+      p_body: visibleText,
       p_visibility: assistant === "seller_copilot" ? "staff_only" : result.visibility,
       p_generated: result.providerCalls > 0,
     });
@@ -249,7 +259,7 @@ Deno.serve(async (request) => {
   }
 
   return json({
-    text: result.text,
+    text: visibleText,
     handoff: result.handoff,
     providerCalls: result.providerCalls,
     blockedAutonomous: result.blockedAutonomous,
