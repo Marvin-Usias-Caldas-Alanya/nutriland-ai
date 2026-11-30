@@ -5,6 +5,7 @@ import {
   minimizeForModel,
   orchestrate,
   ProviderLimitError,
+  reviewMarketingDraft,
 } from "@nutriland/shared";
 
 describe("decisión de handoff", () => {
@@ -174,6 +175,42 @@ describe("decisión de handoff", () => {
     expect(result.handoff).toBeNull();
     expect(result.visibility).toBe("staff_only");
     expect(result.blockedAutonomous).toBe(false);
+  });
+
+  it("reutiliza una búsqueda repetida y propone el precio ya obtenido", async () => {
+    let executions = 0;
+    const result = await orchestrate({
+      assistant: "seller_copilot",
+      status: "HUMAN_ACTIVE",
+      message: "Resume el precio publicado",
+      ask: async () => ({
+        text: "",
+        calls: [{ id: "1", name: "search_products", arguments: { query: "creatina" } }],
+      }),
+      execute: async () => {
+        executions += 1;
+        return {
+          items: [{ name: "Creatina", effective_price: 89, availability_status: "unknown" }],
+        };
+      },
+    });
+
+    expect(executions).toBe(1);
+    expect(result.handoff).toBeNull();
+    expect(result.visibility).toBe("staff_only");
+    expect(result.text).toContain("89");
+    expect(result.text).not.toContain("límite de herramientas");
+  });
+
+  it("omite una afirmación de salud y conserva el precio en el borrador", () => {
+    const reviewed = reviewMarketingDraft(
+      "Creatina de 300 g a S/ 89. Favorece la recuperación muscular y la función cognitiva.",
+    );
+    expect(reviewed.requiresHumanReview).toBe(true);
+    expect(reviewed.omittedClaims).toBe(1);
+    expect(reviewed.text).toContain("S/ 89");
+    expect(reviewed.text).not.toContain("recuperación muscular");
+    expect(reviewed.text).toContain("revisión humana");
   });
 
   it("elimina correo y teléfono antes de enviar contexto", () => {
