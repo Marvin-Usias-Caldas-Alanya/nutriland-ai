@@ -166,10 +166,10 @@ No afirma que una herramienta haya desarrollado sola la aplicación. No hay porc
 - **Procesamiento:** El modelo puede omitir que la existencia es desconocida
 - **Salida:** Texto con precio
 - **Intervención humana:** El investigador exige que el servidor lo aclare
-- **Verificación:** Prueba unitaria sin llamada al proveedor
+- **Verificación:** Prueba unitaria y una consulta fixture posterior al redespliegue
 - **Riesgo:** Afirmar stock inexistente
-- **Limitación:** El aviso nuevo no está en la función desplegada
-- **Evidencia:** EV-015, EV-037
+- **Limitación:** Si el modelo ya dice que la existencia no está confirmada, el servidor no repite la frase preparada. La consulta del 2026-12-03 siguió esa regla
+- **Evidencia:** EV-015, EV-037, EV-043, EV-044
 - **Control:** `discloseUnknownAvailability` añade el aviso si el resultado trae `unknown` y el texto no lo dice
 
 ## Auditoría y corrección posterior

@@ -8,7 +8,7 @@ La aplicación pública es https://nutriland-ai.vercel.app/, etiqueta `v1.0.0`, 
 
 - Frontend en `frontend/`: React 19, Vite 8, TypeScript 6.0.3, Tailwind CSS 4 y una base de shadcn/ui.
 - Contrato compartido en `shared/`.
-- Supabase en `backend/supabase/`, con 27 migraciones aplicadas al proyecto `kcqnainnntrnmyoqvyna`. Hay una migración 28 preparada y no aplicada.
+- Supabase en `backend/supabase/`, con 28 migraciones aplicadas al proyecto `kcqnainnntrnmyoqvyna`. La número 28, `20261203180000_public_catalog_filters.sql`, se aplicó el 2026-12-03.
 - Los paquetes npm declaran `1.0.1` como versión preparada. La etiqueta Git publicada sigue siendo `v1.0.0`. No son la misma referencia: la etiqueta no se crea hasta que la corrección esté publicada y su Quality Gate esté aprobado.
 - Calidad local: ESLint, Prettier, Vitest, Testing Library, Playwright y configuración de SonarQube.
 - El análisis de SonarQube de `main` sobre `0bf604d` aprobó el Quality Gate el 2026-11-30T19:53:30Z. La cobertura global fue 83.2 % y la cobertura nueva 83.3 %. No es la cobertura de líneas de Vitest.

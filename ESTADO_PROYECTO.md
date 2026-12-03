@@ -144,6 +144,6 @@ Estas cifras son de esta computadora. No sustituyen las del 2026-11-30 ni un an�
 - `npm run check` terminó con código 0. Vitest: 14 archivos, 112 pruebas, 0 fallos. Líneas 93.1 % (1444/1551), sentencias 87.29 % (1553/1779), ramas 72.83 % (1051/1443), funciones 91.66 % (473/516).
 - `npm run build` terminó con código 0. Índice 241.98 kB, gzip 74.68 kB. Supabase 217.49 kB, gzip 56.22 kB.
 - Playwright de extremo a extremo no se ejecutó. La configuración carga credenciales de prueba y `handoff.spec.ts` escribe conversaciones. Las cinco pruebas públicas quedan pendientes de una corrida que no arrastre esas credenciales.
-- La migración `20261203180000` no se aplicó. `assistant` no se redesplegó. No se creó la etiqueta `v1.0.1`. `main` no se fusionó.
+- La migración `20261203180000_public_catalog_filters.sql` se aplicó el 2026-12-03 en `nutriland-ai` (`kcqnainnntrnmyoqvyna`), producción. `db push --skip-vault` informó una migración aplicada. El historial quedó en 28 versiones locales y 28 remotas, todas coincidentes. `assistant` se redesplegó el 2026-12-03 con `node scripts/deploy-assistant.mjs`: versión 16, estado ACTIVE, en el mismo proyecto. Una consulta fixture devolvió HTTP 200, modelo `gemini-3.5-flash-lite`, `providerCalls` 2 y `search_products`. El evento `ai_response_generated` quedó con `data_origin` `test`. No se creó la etiqueta `v1.0.1`. `main` sigue en `0bf604d`.
 - 16 diagramas Mermaid parsearon con Mermaid 11. No se exportó SVG de esos diagramas.
 - Los 29 mockups tienen SVG y PNG. No se añadieron capturas autenticadas.

@@ -6,7 +6,9 @@ No se consultó `pg_policy` en el servidor. La reconstrucción estática cuenta 
 
 La lectura anónima de `categories` y `brands` respondió HTTP 401 el 2026-12-03. PostgreSQL informó permiso denegado sobre `private.has_permission`. La causa es que las políticas de lectura llaman a esa función y la migración `20261130160000` revocó `EXECUTE` a `anon` y a `public`. El `OR` de la política no evita la comprobación de privilegio.
 
-La migración preparada `20261203180000_public_catalog_filters.sql` separa la lectura publicada, que solo compara `publication_status`, de la lectura de personal autenticado, que sí llama a `has_permission('catalog.write')`. No devuelve `EXECUTE` a `anon`, no desactiva RLS y no usa la clave de servicio en el frontend. No está aplicada. Hasta aplicarla, el defecto sigue en producción.
+La migración `20261203180000_public_catalog_filters.sql` separa la lectura publicada, que solo compara `publication_status`, de la lectura de personal autenticado, que sí llama a `has_permission('catalog.write')`. No devuelve `EXECUTE` a `anon`, no desactiva RLS y no usa la clave de servicio en el frontend.
+
+Esa migración se aplicó el 2026-12-03. Una consulta de solo lectura mostró RLS habilitado en las tablas comprobadas, `EXECUTE` de `private.has_permission(text)` en false para `anon` y en true para `authenticated`, y las ocho políticas de escritura `*_write` conservadas. Con la clave anónima, categorías y marcas publicadas respondieron HTTP 200. Las filas no publicadas, el fixture en borrador, perfiles, conversaciones, mensajes, inventario, pedidos y ventas devolvieron cero filas. `commercial_snapshot` y `commercial_summary` respondieron HTTP 401, código 42501.
 
 ## Confirmado en SQL el 2026-11-30
 

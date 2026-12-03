@@ -2,7 +2,7 @@
 
 Reconstrucción estática de las sentencias `create table` de las migraciones de esquema. No es una consulta del esquema remoto ejecutada el 2026-12-03: en esta máquina no se usó la clave de servicio. El cierre de v1.0.0 consultó 56 tablas públicas con RLS. Esta lista nombra esas 56 y, aparte, `private.ai_call_log`.
 
-La migración preparada `20261203180000_public_catalog_filters.sql` no crea tablas ni columnas. No está aplicada en el proyecto remoto.
+La migración `20261203180000_public_catalog_filters.sql` no crea tablas ni columnas. Está aplicada en el proyecto remoto desde el 2026-12-03.
 
 Los atributos salen del SQL. No se añadieron columnas que el archivo no declara. Las restricciones `check` quedan en la definición de la columna o en la migración, y este resumen no las reescribe como si fueran columnas.
 

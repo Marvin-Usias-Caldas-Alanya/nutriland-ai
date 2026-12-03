@@ -6,7 +6,7 @@ El 2026-11-30 la CLI aplicó 11 migraciones al proyecto `kcqnainnntrnmyoqvyna`. 
 
 ## Diseño de la fase 02
 
-El párrafo anterior conserva el conteo de la fase 03: 55 tablas públicas. El cierre de v1.0.0 contó 56. La tabla que completa ese conteo, según las migraciones, es `pending_operations`. La lista nominal está en [DICCIONARIO_DATOS.md](DICCIONARIO_DATOS.md). La migración `20261130121000` no agrega tablas: concedió a `anon` la ejecución de `private.has_permission`. La migración `20261130160000` revocó esa ejecución. La migración preparada `20261203180000_public_catalog_filters.sql` tampoco agrega tablas y no está aplicada.
+El párrafo anterior conserva el conteo de la fase 03: 55 tablas públicas. El cierre de v1.0.0 contó 56. La tabla que completa ese conteo, según las migraciones, es `pending_operations`. La lista nominal está en [DICCIONARIO_DATOS.md](DICCIONARIO_DATOS.md). La migración `20261130121000` no agrega tablas: concedió a `anon` la ejecución de `private.has_permission`. La migración `20261130160000` revocó esa ejecución. La migración `20261203180000_public_catalog_filters.sql` tampoco agrega tablas. Está aplicada desde el 2026-12-03.
 
 La moneda almacenada es PEN y la zona de presentación es `America/Lima`, en `company_settings`. Los instantes usan `timestamptz`.
 

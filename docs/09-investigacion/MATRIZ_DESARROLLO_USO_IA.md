@@ -718,4 +718,26 @@ Reconstrucción retrospectiva del 2026-11-30 a partir de commits, `ESTADO_PROYEC
 - **Evidencia:** EV-035, EV-036, EV-037, EV-038, EV-039
 - **Criterio de aceptación:** La suite local no tiene fallos y la producción no se modificó
 - **Estado:** Implementado en local el 2026-12-03
-- **Limitaciones:** No está en Vercel ni en Supabase remoto. No hay Quality Gate de este commit
+- **Limitaciones:** Este registro describe la preparación local. La aplicación posterior de la migración y el redespliegue de `assistant` están en DES-035
+
+## DES-035 — Publicación controlada del backend
+
+- **Fase:** Publicación
+- **Actividad:** Aplicar la migración de filtros y redesplegar `assistant`
+- **Objetivo:** Corregir el catálogo público y el aviso de existencia sin fusionar ni etiquetar
+- **Entrada requerida:** Autorización expresa del propietario
+- **Procedimiento realizado:** `db push` de `20261203180000` y `node scripts/deploy-assistant.mjs`. Una consulta fixture sobre creatina de 300 g
+- **Participación de ChatGPT:** No se archivó un prompt distinto del encargo
+- **Participación de Cursor:** Ejecutó los comandos autorizados y registró el resultado
+- **Participación del investigador:** Autorizó la migración, el redespliegue y la consulta de prueba
+- **Tecnología utilizada:** Supabase CLI 3.4.0 y Gemini `gemini-3.5-flash-lite`
+- **Inteligencia artificial del producto:** Una llamada, `providerCalls` 2, herramienta `search_products`
+- **Decisión humana:** No fusionar el Pull Request #3 ni mover `v1.0.0`
+- **Resultado técnico:** Migración aplicada. `assistant` versión 16. Respuesta HTTP 200 con existencia no confirmada
+- **Entregable:** EV-041 a EV-045
+- **Archivos relacionados:** Documentación de evidencias y de estado
+- **Commit verificable:** El commit documental de esta publicación, legible en git log
+- **Evidencia:** EV-041, EV-042, EV-043, EV-044, EV-045
+- **Criterio de aceptación:** La función responde y la etiqueta `v1.0.0` permanece en `0bf604d`
+- **Estado:** Hecho el 2026-12-03, sin fusión
+- **Limitaciones:** La respuesta nombró 2 creatinas de 300 g; el catálogo público devolvió más en la misma búsqueda. No es una muestra académica
