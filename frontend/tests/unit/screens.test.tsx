@@ -522,10 +522,10 @@ describe("pantallas", () => {
     window.history.pushState({}, "", path);
     cleanup();
     render(<App />);
-    // Sola, esta ruta resolvió en 760 ms en Node 24. El bucle anterior superaba
-    // el segundo de findByRole porque las raíces previas seguían ocupando el ciclo.
+    // Sola, esta ruta resolvió en 760 ms. Con la suite de cobertura el mismo
+    // encabezado superó los 3000 ms porque la instrumentación ocupa el ciclo.
     expect(
-      await screen.findByRole("heading", { name: heading }, { timeout: 3000 }),
+      await screen.findByRole("heading", { name: heading }, { timeout: 8000 }),
     ).toBeInTheDocument();
     if (path === "/admin") {
       expect(await screen.findByText(/1 venta y 4 unidades/)).toBeInTheDocument();
