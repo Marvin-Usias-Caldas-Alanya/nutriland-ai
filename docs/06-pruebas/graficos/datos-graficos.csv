@@ -1,0 +1,25 @@
+grafico,etiqueta,valor,alcance
+cobertura-nueva-sonarqube,12b19ec,18.2,codigo nuevo
+cobertura-nueva-sonarqube,0c41dc5,72.0,codigo nuevo
+cobertura-nueva-sonarqube,4b40ed6,81.9,codigo nuevo
+cobertura-nueva-sonarqube,36a2de0,82.4,codigo nuevo
+cobertura-nueva-sonarqube,02baacd,83.4,codigo nuevo
+cobertura-nueva-sonarqube,0bf604d,83.3,codigo nuevo
+cobertura-lineas-vitest,base,29.01,lineas sin commit unico
+cobertura-lineas-vitest,previa,31.61,lineas sin commit unico
+cobertura-lineas-vitest,0c41dc5,92.33,lineas
+cobertura-lineas-vitest,4b40ed6,92.53,lineas
+cobertura-lineas-vitest,v1.0.0,92.70,lineas del arbol etiquetado
+duplicidad-nueva,12b19ec,13.86,codigo nuevo
+duplicidad-nueva,0c41dc5,13.1,codigo nuevo
+duplicidad-nueva,4b40ed6,0.0,codigo nuevo
+duplicidad-nueva,0bf604d,0.0,codigo nuevo
+quality-gate,12b19ec,FAILED,analisis
+quality-gate,0c41dc5,ERROR,analisis
+quality-gate,4b40ed6,OK,analisis
+quality-gate,0bf604d,OK,analisis
+pruebas-unitarias,0c41dc5,63,archivos no contados en esta fila
+pruebas-unitarias,4b40ed6,75,13 archivos en la medicion siguiente
+pruebas-unitarias,0bf604d,77,13 archivos
+pruebas-e2e-local,0bf604d,8,con credenciales
+pruebas-e2e-ci,0bf604d,5,3 omitidas

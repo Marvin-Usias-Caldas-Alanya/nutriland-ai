@@ -1,6 +1,6 @@
 # Requisitos funcionales
 
-Estado de todos los identificadores de esta tabla: **propuesta**, derivada del encargo de construcción. Ninguno está aceptado como requisito definitivo de la tesis.
+La tabla siguiente conserva el estado de **propuesta** con el que se redactó en la fase 02. No se acepta como requisito definitivo de la tesis. Al cierre de v1.0.0 la mayoría tiene implementación técnica; el estado por identificador está en [MATRIZ_TRAZABILIDAD_INTEGRAL.md](MATRIZ_TRAZABILIDAD_INTEGRAL.md). RF-013 sigue sin pantalla.
 
 | ID     | Capacidad propuesta                                       | Módulo previsto    |
 | ------ | --------------------------------------------------------- | ------------------ |
@@ -38,4 +38,4 @@ Estado de todos los identificadores de esta tabla: **propuesta**, derivada del e
 
 ## Confirmado en la fase 02
 
-Están implementadas las pantallas de autenticación y la protección de rutas. El esquema cubre RF-001 a RF-030 como estructura, no como módulos de negocio terminados. El registro solo crea clientes. Sin credenciales de Supabase no hay una sesión real.
+En la fase 02 estaban implementadas las pantallas de autenticación y la protección de rutas. El esquema cubría RF-001 a RF-030 como estructura. El registro solo crea clientes. Aquella frase «sin credenciales de Supabase no hay una sesión real» describe esa fase. Después hubo sesión de cuentas de prueba y un administrador humano. RF-013 sigue sin ruta.

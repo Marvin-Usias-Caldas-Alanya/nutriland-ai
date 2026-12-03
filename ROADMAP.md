@@ -40,7 +40,7 @@ Estado: el 2026-11-30 el pull request #1 aprobó el Quality Gate en el commit `4
 
 ## Fase 08 — Publicación
 
-Estado: publicada el 2026-11-30 en https://nutriland-ai.vercel.app/, commit `02baacd`. El administrador humano está confirmado. Queda pendiente fusionar la corrección de textos del panel y, después del despliegue de ese commit, crear la etiqueta `v1.0.0`.
+Estado: cerrada el 2026-11-30. https://nutriland-ai.vercel.app/ sirve `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`, etiqueta `v1.0.0`. No hay una fase de desarrollo funcional siguiente. La preparación local de 1.0.1, del 2026-12-03, corrige filtros, una prueba y el aviso de existencia, y no está publicada ni etiquetada.
 
 ## Fase posterior — Evidencia de la intervención
 
@@ -49,5 +49,5 @@ Propuesta: la recolección se hace con el instrumento oficial. No forma parte de
 ## Transversal
 
 - Primer commit, remoto y ejecución real de GitHub Actions.
-- Análisis SonarQube cuando existan los secretos.
-- Despliegue en Vercel y Supabase, sin hacerlo durante la fase 01.
+- Análisis SonarQube cuando existan los secretos. En el cierre de v1.0.0 el análisis de `0bf604d` ya existió y aprobó el Quality Gate. La corrección de 1.0.1 todavía no tiene análisis.
+- Despliegue en Vercel y Supabase, sin hacerlo durante la fase 01. Vercel sirve v1.0.0. La migración `20261203180000` está aplicada en Supabase desde el 2026-12-03. `assistant` se redesplegó ese día como versión 16. Vercel sigue en v1.0.0.

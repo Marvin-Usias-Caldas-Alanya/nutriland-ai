@@ -1,0 +1,22 @@
+# Registro cronológico del desarrollo
+
+Reconstrucción retrospectiva. Los prompts originales no están archivados en el repositorio. Este registro no los copia. Las fechas salen de `git log` y todas corresponden al 2026-11-30. La hora indicada es la del commit, no la duración de la fase.
+
+| Fase                     | Commit de referencia                       | Hora                    | Objetivo registrado                             | Resultado registrado                      | Límite                                            |
+| ------------------------ | ------------------------------------------ | ----------------------- | ----------------------------------------------- | ----------------------------------------- | ------------------------------------------------- |
+| Preparación y esquema    | `93f240b`                                  | 02:24                   | Monorepo, documentación y esquema               | Repositorio inicial                       | No incluye negocio operativo                      |
+| Identidad y seguridad    | `160d06d`, `95759b8`                       | 02:39 a 02:46           | Auth y rutas protegidas                         | Sesión y corrección de espera infinita    | El primer `develop` falló en Playwright           |
+| Acciones                 | `043e044`                                  | 02:48                   | Dejar constancia del flujo verde                | Acciones en éxito                         | No es el análisis de SonarQube                    |
+| Catálogo y comercio      | `ce352ea`, `e0bc0b8`, `a27f5fd`            | 03:24                   | Importar y operar el catálogo                   | 237 productos y paneles                   | Existencia desconocida                            |
+| Gemini y handoff         | `277e0f5`, `b76d635`, `5d32e8d`, `777d5c6` | 04:25                   | IA gratuita y transferencia humana              | Función y pruebas sin declarar embeddings | Plan gratuito                                     |
+| Cierre funcional         | `e275f3f`, `bc53a51`, `6a97190`            | 05:06                   | Pedido fixture, RAG y Realtime                  | Comprobaciones de la fase 06              | No son observaciones académicas                   |
+| Calidad inicial          | `2e7e42b`, `7d1af71`, `f75b399`, `12b19ec` | 05:18                   | SonarQube y cobertura                           | Gate histórico en fallo                   | Cobertura nueva 18.2 %                            |
+| Presentación y cobertura | `232b310`, `0c41dc5`                       | 05:47                   | 300 g y líneas sobre 85 %                       | Gate todavía en error                     | Fiabilidad D en ese análisis                      |
+| Una sola implementación  | `5692d9c`, `4b40ed6`, `7c5dcf1`            | 06:04 a 06:18           | Cerrar bugs y duplicidad                        | Gate OK sobre `4b40ed6`                   | `7c5dcf1` solo documenta                          |
+| Seguridad y indicadores  | `701376e`, `36a2de0`, `ae757a4`            | 06:42 a 14:08           | Quitar privilegios anónimos y fixtures          | Gate OK sobre `36a2de0`                   | `ae757a4` solo documenta                          |
+| Publicación              | `02baacd`                                  | 14:13                   | Fusionar el PR 1                                | Primer despliegue público                 | Aún decía Fases posteriores                       |
+| Corrección y etiqueta    | `bd2d474`, `0bf604d`                       | 14:44 a 14:52           | Corregir textos y fusionar el PR 2              | `v1.0.0`                                  | La etiqueta no incluye la documentación posterior |
+| Documentación de cierre  | `fe5df96`                                  | Posterior a la etiqueta | Paquete técnico                                 | Índice y evidencias EV-024 a EV-028       | No está desplegado                                |
+| PROMPT 009               | Commit documental de `develop`             | Posterior               | Organizar matrices, mockups y huecos académicos | Este directorio                           | No mueve `v1.0.0` ni fusiona `main`               |
+
+Los identificadores PROMPT 001 a PROMPT 008.3 se usan aquí como nombres de las etapas ya cerradas en `ESTADO_PROYECTO.md` y `ROADMAP.md`. No se recuperó el texto íntegro de cada prompt.

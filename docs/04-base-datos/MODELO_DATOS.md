@@ -2,11 +2,11 @@
 
 ## Confirmado en la fase 03
 
-El 2026-11-30 la CLI aplicó 11 migraciones al proyecto `kcqnainnntrnmyoqvyna`. Una consulta real contó 55 tablas en `public`, 55 con RLS, 103 políticas, 14 funciones en `private`, 29 disparadores públicos, 104 índices y las extensiones `pgcrypto` y `vector`, entre otras del proveedor. El 2026-11-30 se importaron 237 productos publicados desde la Store API. No tienen existencias contadas.
+El 2026-11-30 la CLI aplicó 11 migraciones al proyecto `kcqnainnntrnmyoqvyna`. Una consulta real contó 55 tablas en `public`, 55 con RLS, 103 políticas, 14 funciones en `private`, 29 disparadores públicos, 104 índices y las extensiones `pgcrypto` y `vector`, entre otras del proveedor. El 2026-11-30 se importaron 237 productos publicados desde la Store API. No tienen existencias contadas. El cierre de `v1.0.0` verificó después 56 tablas públicas, las 56 con RLS y 27 migraciones. Este cierre no volvió a enumerar cada nombre.
 
 ## Diseño de la fase 02
 
-Hay 55 tablas en `public`. La migración `20261130121000` no agrega tablas: concede a `anon` la ejecución de `private.has_permission`, necesaria para leer el catálogo publicado.
+El párrafo anterior conserva el conteo de la fase 03: 55 tablas públicas. El cierre de v1.0.0 contó 56. La tabla que completa ese conteo, según las migraciones, es `pending_operations`. La lista nominal está en [DICCIONARIO_DATOS.md](DICCIONARIO_DATOS.md). La migración `20261130121000` no agrega tablas: concedió a `anon` la ejecución de `private.has_permission`. La migración `20261130160000` revocó esa ejecución. La migración `20261203180000_public_catalog_filters.sql` tampoco agrega tablas. Está aplicada desde el 2026-12-03.
 
 La moneda almacenada es PEN y la zona de presentación es `America/Lima`, en `company_settings`. Los instantes usan `timestamptz`.
 

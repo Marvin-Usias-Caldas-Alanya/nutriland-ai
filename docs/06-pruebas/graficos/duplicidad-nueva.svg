@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="260" viewBox="0 0 640 260">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16" y="24" font-size="16">Duplicidad nueva documentada</text>
+<text x="16" y="44" font-size="12" fill="#546e7a">Puntos leídos en los análisis. No se interpolan valores intermedios.</text>
+<rect x="60" y="89.12" width="36" height="110.88" fill="#ef6c00"/><text x="48" y="79.12" font-size="11">13.86%</text><text x="40" y="220" font-size="10">12b19ec</text><rect x="190" y="95.2" width="36" height="104.8" fill="#ef6c00"/><text x="178" y="85.2" font-size="11">13.1%</text><text x="170" y="220" font-size="10">0c41dc5</text><rect x="320" y="200" width="36" height="0" fill="#ef6c00"/><text x="308" y="190" font-size="11">0%</text><text x="300" y="220" font-size="10">4b40ed6</text><rect x="450" y="200" width="36" height="0" fill="#ef6c00"/><text x="438" y="190" font-size="11">0%</text><text x="430" y="220" font-size="10">0bf604d</text>
+</svg>

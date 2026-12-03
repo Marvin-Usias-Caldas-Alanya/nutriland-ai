@@ -3,10 +3,12 @@ import { describe, expect, it } from "vitest";
 import {
   catalogQueryMatches,
   decideBeforeModel,
+  discloseUnknownAvailability,
   minimizeForModel,
   orchestrate,
   ProviderLimitError,
   reviewMarketingDraft,
+  UNKNOWN_AVAILABILITY_NOTICE,
 } from "@nutriland/shared";
 
 describe("decisión de handoff", () => {
@@ -78,6 +80,51 @@ describe("decisión de handoff", () => {
 
     expect(result.tools.map((tool) => tool.status)).toEqual(["rejected", "succeeded"]);
     expect(result.text).toBe("Usé el catálogo.");
+  });
+
+  it("añade la existencia desconocida cuando el modelo recomienda un precio", async () => {
+    const result = await orchestrate({
+      assistant: "commercial",
+      status: "AI_ACTIVE",
+      message: "¿Cuánto cuesta la creatina de 300 g?",
+      ask: async ({ pendingResults }) => {
+        if (pendingResults.length > 0) {
+          return { text: "La creatina de 300 g está a 149 soles.", calls: [] };
+        }
+        return {
+          text: "",
+          calls: [{ id: "1", name: "search_products", arguments: { query: "creatina de 300 g" } }],
+        };
+      },
+      execute: async () => ({
+        items: [
+          {
+            name: "CREATINE MICRONIZED – 300 G.",
+            effective_price: 149,
+            availability_status: "unknown",
+          },
+        ],
+      }),
+    });
+
+    expect(result.handoff).toBeNull();
+    expect(result.text).toContain("149");
+    expect(result.text).toContain(UNKNOWN_AVAILABILITY_NOTICE);
+    expect(result.visibility).toBe("customer");
+  });
+
+  it("no duplica el aviso si el texto ya explica la existencia", () => {
+    const text = discloseUnknownAvailability(
+      "El precio es 149 y la existencia no está confirmada.",
+      [
+        {
+          name: "search_products",
+          status: "succeeded",
+          output: { items: [{ availability_status: "unknown" }] },
+        },
+      ],
+    );
+    expect(text).not.toContain(UNKNOWN_AVAILABILITY_NOTICE);
   });
 
   it("transfiere cuando las herramientas fallan dos veces", async () => {

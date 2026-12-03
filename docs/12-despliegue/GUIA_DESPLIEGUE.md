@@ -1,6 +1,6 @@
 # Guía de despliegue
 
-Estado: https://nutriland-ai.vercel.app/ sirve el commit `02baacd28566e07d3e88db52fd8e1653efbc596f`. Supabase y la función `assistant` están en `kcqnainnntrnmyoqvyna`.
+Estado: https://nutriland-ai.vercel.app/ sirve el commit `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`, etiqueta `v1.0.0`. Supabase y la función `assistant` están en `kcqnainnntrnmyoqvyna`. Vercel permanece en el plan Hobby.
 
 ## Frontend en Vercel
 
@@ -33,4 +33,4 @@ El plan Hobby gratuito publicó la rama `main`. No se activó un plan de pago. G
 
 ## Verificación posterior
 
-El 2026-11-30, `/`, `/catalogo` y la recarga de una ruta interna respondieron en https://nutriland-ai.vercel.app/. La etiqueta `v1.0.0` se crea solo sobre el commit que quede desplegado después de la corrección de textos.
+El 2026-11-30, `/`, `/catalogo` y la recarga de una ruta interna respondieron en https://nutriland-ai.vercel.app/. La etiqueta `v1.0.0` quedó en `0bf604d`. Una actualización posterior se fusiona a `main` solo con autorización; no se mueve la etiqueta ya publicada. No existe un manual de mantenimiento separado: el mantenimiento de esta entrega es no añadir funciones, conservar las migraciones y repetir `npm run check` antes de otro cambio autorizado.

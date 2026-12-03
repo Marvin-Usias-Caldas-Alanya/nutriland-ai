@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<rect width="1440" height="900" fill="#f4f7f4"/><rect width="1440" height="76" fill="#ffffff"/><line x1="0" y1="76" x2="1440" y2="76" stroke="#d5e2da"/><circle cx="40" cy="38" r="14" fill="#1f6b45"/><text x="64" y="44" fill="#1c3328" font-size="20" font-family="Segoe UI, Helvetica Neue, sans-serif" font-weight="700">Nutriland AI</text><text x="280" y="44" fill="#5d7368" font-size="15" font-family="Segoe UI, Helvetica Neue, sans-serif">Catálogo</text><text x="400" y="44" fill="#5d7368" font-size="15" font-family="Segoe UI, Helvetica Neue, sans-serif">Ingresar</text><rect x="1248" y="20" width="156" height="36" rx="18" fill="#1f6b45"/><text x="1326" y="43" text-anchor="middle" fill="#f4faf6" font-size="14" font-family="Segoe UI, Helvetica Neue, sans-serif">Ingresar</text>
+<text x="48" y="112" fill="#1c3328" font-size="28" font-family="Segoe UI, Helvetica Neue, sans-serif" font-weight="700">Detalle de producto</text>
+<text x="48" y="138" fill="#5d7368" font-size="14" font-family="Segoe UI, Helvetica Neue, sans-serif">Visitante · /catalogo/:slug</text>
+<rect x="48" y="168" width="520" height="520" rx="16" fill="#ffffff" stroke="#d5e2da"/>
+<rect x="72" y="192" width="472" height="300" rx="12" fill="#e7f2eb"/>
+<text x="308" y="348" text-anchor="middle" fill="#5d7368" font-family="Segoe UI, Helvetica Neue, sans-serif" font-size="14">Imagen principal</text>
+<rect x="600" y="168" width="760" height="520" rx="16" fill="#ffffff" stroke="#d5e2da"/>
+<text x="632" y="224" fill="#1c3328" font-size="28" font-family="Segoe UI, Helvetica Neue, sans-serif" font-weight="700">Creatina micronizada 300 g</text>
+<text x="632" y="260" fill="#5d7368" font-size="16" font-family="Segoe UI, Helvetica Neue, sans-serif">BPI Sports · Suplementos</text>
+<text x="632" y="318" fill="#1f6b45" font-size="32" font-family="Segoe UI, Helvetica Neue, sans-serif" font-weight="700">S/ 149</text>
+<text x="632" y="350" fill="#5d7368" font-size="14" font-family="Segoe UI, Helvetica Neue, sans-serif">Precio regular S/ 169</text>
+<rect x="632" y="378" width="420" height="44" rx="10" fill="#fbf3e4"/>
+<text x="652" y="406" fill="#8a5a12" font-size="15" font-family="Segoe UI, Helvetica Neue, sans-serif">Existencia no registrada</text>
+<rect x="632" y="448" width="220" height="40" rx="12" fill="#1f6b45"/>
+<text x="742" y="474" text-anchor="middle" fill="#f4faf6" font-size="14" font-family="Segoe UI, Helvetica Neue, sans-serif">Agregar al carrito</text>
+<text x="24" y="884" fill="#5d7368" font-size="12" font-family="Segoe UI, Helvetica Neue, sans-serif">MK-003 · Reconstrucción visual de la interfaz de v1.0.0. No es una captura ni un diseño anterior al desarrollo.</text>
+</svg>
