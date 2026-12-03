@@ -377,6 +377,41 @@ function describeTool(output: unknown, request: string): string {
   return "";
 }
 
+function valueMarksUnknownAvailability(value: unknown, depth = 0): boolean {
+  if (depth > 6 || !value || typeof value !== "object") return false;
+  if (Array.isArray(value)) {
+    return value.some((item) => valueMarksUnknownAvailability(item, depth + 1));
+  }
+  const record = value as Record<string, unknown>;
+  if (
+    record.availability_status === "unknown" ||
+    record.availabilityStatus === "unknown" ||
+    record.state === "unknown"
+  ) {
+    return true;
+  }
+  return Object.values(record).some(
+    (child) =>
+      child && typeof child === "object" && valueMarksUnknownAvailability(child, depth + 1),
+  );
+}
+
+export const UNKNOWN_AVAILABILITY_NOTICE =
+  "La existencia de los productos consultados no está confirmada. El precio publicado no implica unidades disponibles.";
+
+export function discloseUnknownAvailability(text: string, records: ToolRecord[]): string {
+  const unknown = records.some(
+    (record) => record.status === "succeeded" && valueMarksUnknownAvailability(record.output),
+  );
+  if (
+    !unknown ||
+    /existencia no confirmada|no está confirmada|existencia no registrada/i.test(text)
+  ) {
+    return text;
+  }
+  return `${text.trim()} ${UNKNOWN_AVAILABILITY_NOTICE}`;
+}
+
 function reconcileCatalogDenial(text: string, records: ToolRecord[], request: string): string {
   if (!/no encontr|no hay|no ubiq|no localic/i.test(text)) return text;
   const recovered = records
@@ -415,8 +450,9 @@ function done(
   tools: ToolRecord[],
   staffOnly: boolean,
 ): OrchestratorResult {
+  const base = text.trim() || "No encontré información suficiente en las herramientas disponibles.";
   return {
-    text: text.trim() || "No encontré información suficiente en las herramientas disponibles.",
+    text: discloseUnknownAvailability(base, tools),
     providerCalls,
     handoff: null,
     blockedAutonomous: false,

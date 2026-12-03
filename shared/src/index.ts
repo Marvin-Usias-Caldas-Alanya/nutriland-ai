@@ -46,9 +46,11 @@ export {
 } from "./ai/policy.ts";
 export {
   catalogQueryMatches,
+  discloseUnknownAvailability,
   orchestrate,
   ProviderLimitError,
   ProviderUnavailableError,
+  UNKNOWN_AVAILABILITY_NOTICE,
 } from "./ai/orchestrator.ts";
 export { handleAssistantRequest } from "./ai/http.ts";
 export type { AssistantDatabase, AssistantQuery } from "./ai/http.ts";

@@ -103,6 +103,11 @@ export function CatalogPage() {
             </select>
           </label>
         </form>
+        {filters.isError ? (
+          <p role="status">
+            No pudimos cargar las categorías y las marcas. La búsqueda sigue disponible.
+          </p>
+        ) : null}
         <div className="flex flex-wrap gap-2 text-sm">
           <button
             className="rounded-lg border border-border px-3 py-2"
