@@ -1,15 +1,15 @@
 # Registro de cambios
 
-El formato se inspira en Keep a Changelog. La aplicación publicada y la etiqueta `v1.0.0` corresponden al commit `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`. Un commit posterior de documentación en `develop` no mueve esa etiqueta ni cambia el despliegue.
+El formato se inspira en Keep a Changelog. La aplicación publicada es la etiqueta `v1.0.1`, commit `825b56c2c1883320740abafaa6ab937d657f0e69`. La etiqueta `v1.0.0` permanece en `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`.
 
-## [Sin etiquetar] — preparación de 1.0.1 — 2026-12-03
+## [1.0.1] — 2026-12-03
 
-Esta versión no está publicada, no tiene etiqueta Git y no tiene análisis de SonarQube. La etiqueta `v1.0.0` no se mueve.
+Publicada en https://nutriland-ai.vercel.app/. El Quality Gate de `main` sobre `825b56c` quedó OK el 2026-12-03T23:27:53Z.
 
-### Corregido en local
+### Corregido
 
-- Las políticas de lectura del catálogo publicado dejan de llamar a `private.has_permission` para el rol anónimo. La migración `20261203180000_public_catalog_filters.sql` se aplicó el 2026-12-03 en el proyecto `kcqnainnntrnmyoqvyna`. El frontend público y `assistant` siguen en v1.0.0.
-- El orquestador añade un aviso determinista cuando una herramienta devuelve existencia `unknown`. `assistant` se redesplegó el 2026-12-03 como versión 16. El frontend público sigue en v1.0.0.
+- Las políticas de lectura del catálogo publicado dejan de llamar a `private.has_permission` para el rol anónimo. La migración `20261203180000_public_catalog_filters.sql` está aplicada en `kcqnainnntrnmyoqvyna`.
+- El orquestador añade un aviso determinista cuando una herramienta devuelve existencia `unknown`. `assistant` está redesplegada como versión 16.
 - El recorrido de rutas de la prueba unitaria queda aislado por pantalla. En Node.js 24.15.0 la ruta `/admin/productos` resolvió sola en 760 ms y el bucle único superaba el segundo de espera.
 
 ### Documentado

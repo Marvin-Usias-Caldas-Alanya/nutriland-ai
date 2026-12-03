@@ -741,3 +741,25 @@ Reconstrucción retrospectiva del 2026-11-30 a partir de commits, `ESTADO_PROYEC
 - **Criterio de aceptación:** La función responde y la etiqueta `v1.0.0` permanece en `0bf604d`
 - **Estado:** Hecho el 2026-12-03, sin fusión
 - **Limitaciones:** La respuesta nombró 2 creatinas de 300 g; el catálogo público devolvió más en la misma búsqueda. No es una muestra académica
+
+## DES-036 — Fusión, validación y etiqueta v1.0.1
+
+- **Fase:** Publicación
+- **Actividad:** Fusionar, validar producción y etiquetar
+- **Objetivo:** Congelar v1.0.1 sin mover v1.0.0
+- **Entrada requerida:** Autorización del propietario y la fusión manual del Pull Request #3
+- **Procedimiento realizado:** Verificación del commit `825b56c`, del dominio público, de Supabase y del Quality Gate. Etiqueta anotada y avance de `develop`
+- **Participación de ChatGPT:** No se archivó un prompt distinto del encargo
+- **Participación de Cursor:** Comprobó la fusión, el sitio público y la calidad, y creó la etiqueta
+- **Participación del investigador:** Fusionó el Pull Request #3 y autorizó la etiqueta
+- **Tecnología utilizada:** GitHub, Vercel, Supabase CLI 3.4.0 y SonarQube Cloud
+- **Inteligencia artificial del producto:** No hubo una llamada nueva a Gemini
+- **Decisión humana:** Etiquetar el commit desplegado y dejar la documentación posterior en `develop`
+- **Resultado técnico:** `v1.0.1` en `825b56c`. Quality Gate OK. Cobertura global 83.8 %
+- **Entregable:** EV-046
+- **Archivos relacionados:** ESTADO_PROYECTO.md y CALIDAD_SONARQUBE.md
+- **Commit verificable:** `825b56c2c1883320740abafaa6ab937d657f0e69`
+- **Evidencia:** EV-046
+- **Criterio de aceptación:** La etiqueta nueva apunta al commit desplegado y `v1.0.0` sigue en `0bf604d`
+- **Estado:** Hecho el 2026-12-03
+- **Limitaciones:** El panel de Vercel no se abrió porque pide autenticación. La respuesta de IA siguió sin enumerar todas las creatinas de 300 g. Los pendientes académicos no forman parte de esta etiqueta

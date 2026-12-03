@@ -144,6 +144,20 @@ Estas cifras son de esta computadora. No sustituyen las del 2026-11-30 ni un an�
 - `npm run check` terminó con código 0. Vitest: 14 archivos, 112 pruebas, 0 fallos. Líneas 93.1 % (1444/1551), sentencias 87.29 % (1553/1779), ramas 72.83 % (1051/1443), funciones 91.66 % (473/516).
 - `npm run build` terminó con código 0. Índice 241.98 kB, gzip 74.68 kB. Supabase 217.49 kB, gzip 56.22 kB.
 - Playwright de extremo a extremo no se ejecutó. La configuración carga credenciales de prueba y `handoff.spec.ts` escribe conversaciones. Las cinco pruebas públicas quedan pendientes de una corrida que no arrastre esas credenciales.
-- La migración `20261203180000_public_catalog_filters.sql` se aplicó el 2026-12-03 en `nutriland-ai` (`kcqnainnntrnmyoqvyna`), producción. `db push --skip-vault` informó una migración aplicada. El historial quedó en 28 versiones locales y 28 remotas, todas coincidentes. `assistant` se redesplegó el 2026-12-03 con `node scripts/deploy-assistant.mjs`: versión 16, estado ACTIVE, en el mismo proyecto. Una consulta fixture devolvió HTTP 200, modelo `gemini-3.5-flash-lite`, `providerCalls` 2 y `search_products`. El evento `ai_response_generated` quedó con `data_origin` `test`. No se creó la etiqueta `v1.0.1`. `main` sigue en `0bf604d`.
+- La migración `20261203180000_public_catalog_filters.sql` se aplicó el 2026-12-03 en `nutriland-ai` (`kcqnainnntrnmyoqvyna`), producción. `assistant` se redesplegó ese día como versión 16.
 - 16 diagramas Mermaid parsearon con Mermaid 11. No se exportó SVG de esos diagramas.
 - Los 29 mockups tienen SVG y PNG. No se añadieron capturas autenticadas.
+
+## Cierre publicado de v1.0.1
+
+El Pull Request #3 se fusionó el 2026-12-03T23:26:50Z. El commit de fusión es `825b56c2c1883320740abafaa6ab937d657f0e69`. Su segundo padre es `e847840` y el árbol no difiere de ese commit. `origin/main` quedó en ese SHA. La etiqueta `v1.0.0` sigue en `0bf604d`.
+
+Vercel informó `Deployment has completed` sobre `825b56c` a las 23:27:29Z. https://nutriland-ai.vercel.app/ respondió HTTP 200, con HSTS y `Last-Modified` 23:28:03Z. El paquete público contiene el texto de la corrección de filtros. El panel de Vercel pidió autenticación, así que la palabra Ready no se leyó en pantalla.
+
+En el catálogo público se vieron 237 productos, 11 categorías y 34 marcas. Proteínas devolvió 86, Cbum 8, la combinación con la búsqueda «chocolate» devolvió 1 y el restablecimiento volvió a 237. El detalle mostró fotografía, S/ 12.00, precio regular S/ 14.00 y «Existencia no registrada». `/admin` redirigió a `/iniciar-sesion`. El tema oscuro y el ancho de 390 px se comprobaron. No hubo 401 en categorías ni marcas.
+
+Supabase sigue en `kcqnainnntrnmyoqvyna`, con 28 migraciones coincidentes y sin pendientes. `assistant` sigue en la versión 16, ACTIVE y con JWT. No se hizo otra llamada a Gemini.
+
+El Quality Gate de ese análisis de `main` está OK. Cobertura global 83.8 %, cobertura nueva 95.6 %, duplicidad global y nueva 0.0 %, fiabilidad, seguridad y mantenibilidad A, 0 bugs, 0 vulnerabilidades, 117 code smells, 0 security hotspots, deuda 607 min y 6210 líneas. Vitest de la corrección se conserva aparte: 112 pruebas, 0 fallos, líneas 93.10 %, sentencias 87.29 %, ramas 72.83 % y funciones 91.66 %.
+
+GitHub Actions [47227398147](https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai/actions/runs/47227398147) terminó en éxito. Playwright aprobó. El workflow no define credenciales E2E, así que las 3 pruebas que las exigen se omiten y corren las 5 públicas. La etiqueta anotada `v1.0.1` apunta a `825b56c`.

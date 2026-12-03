@@ -2,7 +2,7 @@
 
 Punto de entrada para redactar la tesis, el Anexo 7, el artículo y la sustentación. No sustituye la metodología oficial ni contiene resultados de la intervención.
 
-La aplicación etiquetada y publicada es la etiqueta `v1.0.0`, commit `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`, en https://nutriland-ai.vercel.app/. El árbol Git de la etiqueta está en https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai/tree/v1.0.0. Este archivo pertenece a un commit posterior de `develop`. No mueve la etiqueta ni cambia lo que Vercel publica. El índice de consulta es [INDICE_MAESTRO_TESIS.md](INDICE_MAESTRO_TESIS.md).
+La aplicación etiquetada y publicada es `v1.0.1`, commit `825b56c2c1883320740abafaa6ab937d657f0e69`, en https://nutriland-ai.vercel.app/. El árbol está en https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai/tree/v1.0.1. La etiqueta `v1.0.0` permanece en `0bf604d`. Este archivo, cuando se actualiza después de la etiqueta, vive en `develop` y no dispara otro despliegue. El índice de consulta es [INDICE_MAESTRO_TESIS.md](INDICE_MAESTRO_TESIS.md).
 
 ## Información general
 
@@ -59,7 +59,7 @@ La venta de mostrador del empleado está en `/equipo`, no en una ruta propia. El
 
 ## Base de datos
 
-Proyecto `kcqnainnntrnmyoqvyna`. En el cierre de v1.0.0: 56 tablas públicas, las 56 con RLS y 27 migraciones. El 2026-12-03 se aplicó la migración 28, `20261203180000`, y se redesplegó `assistant` como versión 16 desde el commit funcional `4073e99`. Vercel sigue en v1.0.0. El inventario nominal de la fase 03 era 55 tablas; este cierre no repitió la lista nombre por nombre. Modelo y diccionario: [MODELO_DATOS.md](../04-base-datos/MODELO_DATOS.md), [DICCIONARIO_DATOS.md](../04-base-datos/DICCIONARIO_DATOS.md), [POLITICAS_RLS.md](../04-base-datos/POLITICAS_RLS.md). Las migraciones están en `backend/supabase/migrations/`.
+Proyecto `kcqnainnntrnmyoqvyna`. En el cierre de v1.0.0: 56 tablas públicas, las 56 con RLS y 27 migraciones. El 2026-12-03 se aplicó la migración 28, `20261203180000`, y `assistant` quedó en la versión 16. Vercel publica `v1.0.1`. El inventario nominal de la fase 03 era 55 tablas; este cierre no repitió la lista nombre por nombre. Modelo y diccionario: [MODELO_DATOS.md](../04-base-datos/MODELO_DATOS.md), [DICCIONARIO_DATOS.md](../04-base-datos/DICCIONARIO_DATOS.md), [POLITICAS_RLS.md](../04-base-datos/POLITICAS_RLS.md). Las migraciones están en `backend/supabase/migrations/`.
 
 Datos empresariales confirmados, sin tratar la existencia desconocida como cero y sin interpretar S/ 0.00 como una afirmación sobre las ventas reales de la tienda: 237 productos publicados, 238 registrados, 11 categorías, 34 marcas, 237 variantes con existencia desconocida, 0 unidades empresariales conocidas, S/ 0.00 registrados en ventas y pagos del sistema, 1 venta de prueba y 4 unidades de prueba excluidas. El administrador puede incluirlas con el filtro correspondiente.
 

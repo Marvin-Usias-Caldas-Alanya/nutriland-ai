@@ -49,5 +49,5 @@ Propuesta: la recolección se hace con el instrumento oficial. No forma parte de
 ## Transversal
 
 - Primer commit, remoto y ejecución real de GitHub Actions.
-- Análisis SonarQube cuando existan los secretos. En el cierre de v1.0.0 el análisis de `0bf604d` ya existió y aprobó el Quality Gate. La corrección de 1.0.1 todavía no tiene análisis.
-- Despliegue en Vercel y Supabase, sin hacerlo durante la fase 01. Vercel sirve v1.0.0. La migración `20261203180000` está aplicada en Supabase desde el 2026-12-03. `assistant` se redesplegó ese día como versión 16. Vercel sigue en v1.0.0.
+- Análisis SonarQube cuando existan los secretos. El análisis de `v1.0.0` sobre `0bf604d` aprobó el Quality Gate el 2026-11-30. El de `v1.0.1` sobre `825b56c` lo aprobó el 2026-12-03.
+- Despliegue en Vercel y Supabase, sin hacerlo durante la fase 01. Vercel sirve `v1.0.1` en el commit `825b56c`. La migración `20261203180000` está aplicada. `assistant` está en la versión 16.
