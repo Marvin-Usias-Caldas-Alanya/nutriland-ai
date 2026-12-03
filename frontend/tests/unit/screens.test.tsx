@@ -1,9 +1,9 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { render, screen } from "@testing-library/react";
+import { cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AuthProvider } from "@/features/auth/auth-context.tsx";
 import {
@@ -449,57 +449,89 @@ describe("servicios con cliente controlado", () => {
   });
 });
 
-describe("pantallas", () => {
-  it("recorre las rutas autenticadas y públicas", async () => {
-    const routes: Array<[string, string, string]> = [
-      ["/", "Nutriland AI", "customer"],
-      ["/catalogo", "Catálogo", "customer"],
-      ["/catalogo/creatina", "Creatina", "customer"],
-      ["/iniciar-sesion", "Ingresar", "customer"],
-      ["/registro", "Crear cuenta", "customer"],
-      ["/recuperar-contrasena", "Recuperar contraseña", "customer"],
-      ["/actualizar-contrasena", "Nueva contraseña", "customer"],
-      ["/cliente", "Espacio del cliente", "customer"],
-      ["/carrito", "Carrito", "customer"],
-      ["/cliente/pedidos", "Pedidos", "customer"],
-      ["/cliente/asistente", "Asistente comercial", "customer"],
-      ["/equipo", "Operación de tienda", "employee"],
-      ["/equipo/pedidos", "Pedidos", "employee"],
-      ["/equipo/inventario", "Inventario", "employee"],
-      ["/equipo/bandeja", "Bandeja", "employee"],
-      ["/admin", "Resumen comercial", "administrator"],
-      ["/admin/productos", "Productos", "administrator"],
-      ["/admin/inventario", "Inventario", "administrator"],
-      ["/admin/pedidos", "Pedidos", "administrator"],
-      ["/admin/ventas", "Ventas", "administrator"],
-      ["/admin/promociones", "Promociones", "administrator"],
-      ["/admin/clientes", "Clientes y usuarios", "administrator"],
-      ["/admin/conocimiento", "Conocimiento empresarial", "administrator"],
-      ["/admin/contenido", "Contenido comercial", "administrator"],
-      ["/admin/calendario", "Calendario de contenido", "administrator"],
-      ["/admin/consulta", "Consulta administrativa", "administrator"],
-      ["/admin/supervision", "Supervisión", "administrator"],
-      ["/admin/diagnostico", "Diagnóstico", "administrator"],
-      ["/cuenta", "Perfil", "administrator"],
-      ["/ruta-inexistente", "Nutriland AI", "customer"],
-    ];
+const visibleRoutes: Array<[string, string, string]> = [
+  ["/", "Nutriland AI", "customer"],
+  ["/catalogo", "Catálogo", "customer"],
+  ["/catalogo/creatina", "Creatina", "customer"],
+  ["/iniciar-sesion", "Ingresar", "customer"],
+  ["/registro", "Crear cuenta", "customer"],
+  ["/recuperar-contrasena", "Recuperar contraseña", "customer"],
+  ["/actualizar-contrasena", "Nueva contraseña", "customer"],
+  ["/cliente", "Espacio del cliente", "customer"],
+  ["/carrito", "Carrito", "customer"],
+  ["/cliente/pedidos", "Pedidos", "customer"],
+  ["/cliente/asistente", "Asistente comercial", "customer"],
+  ["/equipo", "Operación de tienda", "employee"],
+  ["/equipo/pedidos", "Pedidos", "employee"],
+  ["/equipo/inventario", "Inventario", "employee"],
+  ["/equipo/bandeja", "Bandeja", "employee"],
+  ["/admin", "Resumen comercial", "administrator"],
+  ["/admin/productos", "Productos", "administrator"],
+  ["/admin/inventario", "Inventario", "administrator"],
+  ["/admin/pedidos", "Pedidos", "administrator"],
+  ["/admin/ventas", "Ventas", "administrator"],
+  ["/admin/promociones", "Promociones", "administrator"],
+  ["/admin/clientes", "Clientes y usuarios", "administrator"],
+  ["/admin/conocimiento", "Conocimiento empresarial", "administrator"],
+  ["/admin/contenido", "Contenido comercial", "administrator"],
+  ["/admin/calendario", "Calendario de contenido", "administrator"],
+  ["/admin/consulta", "Consulta administrativa", "administrator"],
+  ["/admin/supervision", "Supervisión", "administrator"],
+  ["/admin/diagnostico", "Diagnóstico", "administrator"],
+  ["/cuenta", "Perfil", "administrator"],
+  ["/ruta-inexistente", "Nutriland AI", "customer"],
+];
 
-    for (const [path, heading, role] of routes) {
-      harness.mode.role = role;
-      harness.mode.authenticated =
-        !path.startsWith("/iniciar") &&
-        !path.startsWith("/registro") &&
-        !path.startsWith("/recuperar") &&
-        !path.startsWith("/actualizar");
-      window.history.pushState({}, "", path);
-      const view = render(<App />);
-      expect(await screen.findByRole("heading", { name: heading })).toBeInTheDocument();
-      if (path === "/admin") {
-        expect(await screen.findByText(/1 venta y 4 unidades/)).toBeInTheDocument();
-      }
-      view.unmount();
+describe("pantallas", () => {
+  beforeAll(async () => {
+    await Promise.all([
+      import("@/features/auth/components/AuthForms.tsx"),
+      import("@/features/auth/pages/ProfilePage.tsx"),
+      import("@/features/catalog/pages/CatalogPage.tsx"),
+      import("@/features/catalog/pages/ProductPage.tsx"),
+      import("@/features/cart/pages/CartPage.tsx"),
+      import("@/features/customers/pages/CustomerHome.tsx"),
+      import("@/features/orders/pages/CustomerOrdersPage.tsx"),
+      import("@/features/staff/pages/EmployeeDesk.tsx"),
+      import("@/features/admin/pages/AdminDashboard.tsx"),
+      import("@/features/admin/pages/AdminProductsPage.tsx"),
+      import("@/features/admin/pages/AdminInventoryPage.tsx"),
+      import("@/features/admin/pages/AdminOrdersPage.tsx"),
+      import("@/features/admin/pages/AdminSalesPage.tsx"),
+      import("@/features/admin/pages/AdminPromotionsPage.tsx"),
+      import("@/features/admin/pages/AdminCustomersPage.tsx"),
+      import("@/features/ai-assistant/pages/AssistantPage.tsx"),
+      import("@/features/employee-inbox/pages/InboxPage.tsx"),
+      import("@/features/knowledge-base/pages/KnowledgePage.tsx"),
+      import("@/features/marketing-ai/pages/MarketingPage.tsx"),
+      import("@/features/marketing-ai/pages/CalendarPage.tsx"),
+      import("@/features/administrative-ai/pages/AdminAssistantPage.tsx"),
+      import("@/features/ai-monitoring/pages/MonitoringPage.tsx"),
+      import("@/features/shell/pages/DiagnosticsPage.tsx"),
+      import("@/layouts/RoleLayouts.tsx"),
+    ]);
+  });
+
+  it.each(visibleRoutes)("%s muestra %s", async (path, heading, role) => {
+    harness.mode.role = role;
+    harness.mode.authenticated =
+      !path.startsWith("/iniciar") &&
+      !path.startsWith("/registro") &&
+      !path.startsWith("/recuperar") &&
+      !path.startsWith("/actualizar");
+    window.history.pushState({}, "", path);
+    cleanup();
+    render(<App />);
+    // Sola, esta ruta resolvió en 760 ms en Node 24. El bucle anterior superaba
+    // el segundo de findByRole porque las raíces previas seguían ocupando el ciclo.
+    expect(
+      await screen.findByRole("heading", { name: heading }, { timeout: 3000 }),
+    ).toBeInTheDocument();
+    if (path === "/admin") {
+      expect(await screen.findByText(/1 venta y 4 unidades/)).toBeInTheDocument();
     }
-  }, 60000);
+    cleanup();
+  });
 
   it("filtra el catálogo, pagina y muestra un error de búsqueda", async () => {
     const { CatalogPage } = await import("@/features/catalog/pages/CatalogPage.tsx");
