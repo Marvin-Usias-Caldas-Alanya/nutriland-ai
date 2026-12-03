@@ -1,10 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="194" viewBox="0 0 480 194">
-<rect width="100%" height="100%" fill="#f7f7f5"/>
-<text x="24" y="28" font-size="16" font-family="Segoe UI, sans-serif" fill="#16352c">MK-016 · Bandeja</text>
-<text x="24" y="50" font-size="12" font-family="Segoe UI, sans-serif" fill="#546e7a">/equipo/bandeja · Reconstrucción retrospectiva de v1.0.0. No es una captura.</text>
-<rect x="24" y="78" width="432" height="32" rx="6" fill="#e8f5e9" stroke="#2e7d32"/>
-<text x="36" y="99" font-size="14" fill="#1b3a2f">Cola</text>
-<rect x="24" y="120" width="432" height="32" rx="6" fill="#e8f5e9" stroke="#2e7d32"/>
-<text x="36" y="141" font-size="14" fill="#1b3a2f">conversación y copiloto</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<rect width="1440" height="900" fill="#f4f7f4"/><rect width="248" height="900" fill="#12382c"/><text x="28" y="42" fill="#f4faf6" font-size="18" font-family="Segoe UI, Helvetica Neue, sans-serif" font-weight="700">Nutriland AI</text><text x="28" y="64" fill="#d7ebe1" font-size="12" font-family="Segoe UI, Helvetica Neue, sans-serif">Empleado</text><text x="32" y="108" fill="#d7ebe1" font-size="14" font-family="Segoe UI, Helvetica Neue, sans-serif">Operación</text><text x="32" y="144" fill="#d7ebe1" font-size="14" font-family="Segoe UI, Helvetica Neue, sans-serif">Pedidos</text><text x="32" y="180" fill="#d7ebe1" font-size="14" font-family="Segoe UI, Helvetica Neue, sans-serif">Inventario</text><rect x="16" y="194" width="216" height="32" rx="8" fill="#1f6b45"/><text x="32" y="216" fill="#f4faf6" font-size="14" font-family="Segoe UI, Helvetica Neue, sans-serif">Bandeja</text>
+<text x="280" y="36" fill="#1c3328" font-size="28" font-family="Segoe UI, Helvetica Neue, sans-serif" font-weight="700">Bandeja</text>
+<text x="280" y="62" fill="#5d7368" font-size="14" font-family="Segoe UI, Helvetica Neue, sans-serif">Empleado · /equipo/bandeja</text>
+<rect x="280" y="92" width="320" height="460" rx="16" fill="#ffffff" stroke="#d5e2da"/>
+<text x="300" y="128" fill="#1c3328" font-size="16" font-family="Segoe UI, Helvetica Neue, sans-serif">Cola</text>
+<text x="300" y="164" fill="#5d7368" font-size="14" font-family="Segoe UI, Helvetica Neue, sans-serif">Solicitado</text>
+<text x="300" y="196" fill="#1f6b45" font-size="14" font-family="Segoe UI, Helvetica Neue, sans-serif">Asignado</text>
+<rect x="624" y="92" width="430" height="460" rx="16" fill="#ffffff" stroke="#d5e2da"/>
+<text x="648" y="128" fill="#1c3328" font-size="16" font-family="Segoe UI, Helvetica Neue, sans-serif">Conversación</text>
+<text x="648" y="168" fill="#5d7368" font-size="14" font-family="Segoe UI, Helvetica Neue, sans-serif">HUMAN_ACTIVE bloquea la respuesta autónoma.</text>
+<rect x="648" y="202" width="180" height="40" rx="12" fill="#1f6b45"/>
+<text x="738" y="228" text-anchor="middle" fill="#f4faf6" font-size="14" font-family="Segoe UI, Helvetica Neue, sans-serif">Resolver</text>
+<rect x="1078" y="92" width="330" height="460" rx="16" fill="#ffffff" stroke="#d5e2da"/>
+<text x="1102" y="128" fill="#1c3328" font-size="16" font-family="Segoe UI, Helvetica Neue, sans-serif">Copiloto privado</text>
+<text x="1102" y="168" fill="#5d7368" font-size="14" font-family="Segoe UI, Helvetica Neue, sans-serif">El cliente no ve esta sugerencia.</text>
+<text x="24" y="884" fill="#5d7368" font-size="12" font-family="Segoe UI, Helvetica Neue, sans-serif">MK-016 · Reconstrucción visual de la interfaz de v1.0.0. No es una captura ni un diseño anterior al desarrollo.</text>
 </svg>

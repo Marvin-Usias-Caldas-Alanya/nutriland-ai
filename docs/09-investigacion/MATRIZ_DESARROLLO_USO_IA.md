@@ -1,6 +1,6 @@
 # Matriz de desarrollo y uso de IA
 
-Reconstrucción retrospectiva del 2026-11-30 a partir de commits, `ESTADO_PROYECTO.md` y evidencias. No es una bitácora automática. No asigna porcentajes de autoría. El mismo contenido está en [MATRIZ_DESARROLLO_USO_IA.csv](MATRIZ_DESARROLLO_USO_IA.csv).
+Reconstrucción retrospectiva del 2026-11-30 a partir de commits, `ESTADO_PROYECTO.md` y evidencias, ampliada el 2026-12-03 con DES-032, DES-033 y DES-034. No es una bitácora automática. No asigna porcentajes de autoría. El mismo contenido está en [MATRIZ_DESARROLLO_USO_IA.csv](MATRIZ_DESARROLLO_USO_IA.csv).
 
 ## DES-001 — Preparación del entorno
 
@@ -634,21 +634,88 @@ Reconstrucción retrospectiva del 2026-11-30 a partir de commits, `ESTADO_PROYEC
 
 ## DES-031 — Documentación final
 
+- **Fase:** Documentación final
 - **Actividad:** Dejar el paquete de la tesis
 - **Objetivo:** Enlazar los documentos reales
 - **Entrada requerida:** Repositorio etiquetado
 - **Procedimiento realizado:** Se escribió el paquete y el índice en develop
-- **Participación de ChatGPT:** Este prompt organiza la documentación
-- **Participación de Cursor:** Cursor edita solo documentos
+- **Participación de ChatGPT:** El encargo organizó la documentación. No se conserva el prompt original
+- **Participación de Cursor:** Cursor editó documentos
 - **Participación del investigador:** El investigador encargó la organización
 - **Tecnología utilizada:** Markdown, Git
 - **Inteligencia artificial del producto:** No
 - **Decisión humana:** No fusionar a main automáticamente
-- **Resultado técnico:** Commit documental fe5df96 y este cierre
+- **Resultado técnico:** Commit documental fe5df96
 - **Entregable:** docs/09-investigacion/
-- **Archivos relacionados:** fe5df96
-- **Commit verificable:** EV-028
-- **Evidencia:** Los enlaces corresponden a archivos reales
-- **Criterio de aceptación:** En curso en este prompt
-- **Estado:** Los 40 artículos no están en las carpetas de la tesis
-- **Limitaciones:** undefined
+- **Archivos relacionados:** docs/09-investigacion/
+- **Commit verificable:** fe5df96
+- **Evidencia:** EV-028
+- **Criterio de aceptación:** Los enlaces corresponden a archivos reales
+- **Estado:** Hecho el 2026-11-30 en develop
+- **Limitaciones:** Los 40 artículos no están en las carpetas de la tesis
+
+## DES-032 — Restauración
+
+- **Fase:** Restauración
+- **Actividad:** Restaurar el repositorio en otra computadora
+- **Objetivo:** Conservar v1.0.0 reproducible
+- **Entrada requerida:** Repositorio GitHub y la etiqueta v1.0.0
+- **Procedimiento realizado:** Se comprobó main, develop y la etiqueta. No se movió la etiqueta
+- **Participación de ChatGPT:** No se conserva un prompt original de esta restauración
+- **Participación de Cursor:** Cursor asistió la comprobación local
+- **Participación del investigador:** El investigador dispuso la computadora y el directorio
+- **Tecnología utilizada:** Git 2.53.0, Node.js 24.15.0, npm 11.12.1
+- **Inteligencia artificial del producto:** No
+- **Decisión humana:** Mantener Vercel como hosting
+- **Resultado técnico:** Copia local de develop
+- **Entregable:** Directorio de trabajo
+- **Archivos relacionados:** README.md
+- **Commit verificable:** 0bf604d para la etiqueta y bb5f871 para develop documental
+- **Evidencia:** EV-032
+- **Criterio de aceptación:** La etiqueta sigue apuntando a 0bf604d
+- **Estado:** Hecho el 2026-12-03
+- **Limitaciones:** No se reinstaló Supabase CLI ni Deno
+
+## DES-033 — Auditoría integral
+
+- **Fase:** Auditoría
+- **Actividad:** Auditar el sistema restaurado
+- **Objetivo:** Distinguir defectos comprobados de pendientes documentales
+- **Entrada requerida:** Código, documentación y la aplicación pública
+- **Procedimiento realizado:** Lectura de repositorio, HTTP anónimo y pruebas unitarias. Sin escrituras de producción
+- **Participación de ChatGPT:** El resumen quedó fuera del repositorio para una revisión posterior
+- **Participación de Cursor:** Cursor ejecutó la auditoría y redactó los informes
+- **Participación del investigador:** El investigador encargó la auditoría y fijó las restricciones
+- **Tecnología utilizada:** Git, Vitest, HTTP
+- **Inteligencia artificial del producto:** No se llamó a Gemini
+- **Decisión humana:** No corregir durante la auditoría
+- **Resultado técnico:** Veredicto B
+- **Entregable:** Informes en C:\TESIS\AUDITORIA
+- **Archivos relacionados:** Fuera del repositorio
+- **Commit verificable:** No hay commit de los informes
+- **Evidencia:** EV-033, EV-034
+- **Criterio de aceptación:** El veredicto separa lo comprobado de lo pendiente
+- **Estado:** Hecho el 2026-12-03
+- **Limitaciones:** Los informes no están en Git
+
+## DES-034 — Corrección local de v1.0.1
+
+- **Fase:** Corrección
+- **Actividad:** Corregir filtros, la prueba de rutas y el aviso de existencia, y completar documentación
+- **Objetivo:** Dejar la corrección lista sin publicarla
+- **Entrada requerida:** Hallazgos de la auditoría
+- **Procedimiento realizado:** Migración nueva, orquestador, pruebas y documentos. Sin aplicar la migración ni redesplegar assistant
+- **Participación de ChatGPT:** No se archivó un prompt distinto del encargo de esta fase
+- **Participación de Cursor:** Implementación asistida, pruebas y documentación
+- **Participación del investigador:** Autoriza por separado migración, despliegue, fusión y etiqueta
+- **Tecnología utilizada:** PostgreSQL, Vitest, Mermaid, BPMN 2.0, resvg
+- **Inteligencia artificial del producto:** Aviso determinista en el orquestador, sin llamada a Gemini
+- **Decisión humana:** No conceder EXECUTE de has_permission a anon
+- **Resultado técnico:** Rama de corrección preparada
+- **Entregable:** Migración, pruebas y documentos de esta fase
+- **Archivos relacionados:** backend/supabase/migrations/20261203180000_public_catalog_filters.sql
+- **Commit verificable:** El de la rama de corrección, legible en git log después del commit
+- **Evidencia:** EV-035, EV-036, EV-037, EV-038, EV-039
+- **Criterio de aceptación:** La suite local no tiene fallos y la producción no se modificó
+- **Estado:** Implementado en local el 2026-12-03
+- **Limitaciones:** No está en Vercel ni en Supabase remoto. No hay Quality Gate de este commit

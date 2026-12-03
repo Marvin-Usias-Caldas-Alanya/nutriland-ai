@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="Definitions_ContenidoRedes" targetNamespace="https://nutriland-ai.vercel.app/bpmn">
+  <process id="ContenidoRedes" name="Generación y revisión de contenido" isExecutable="false">
+    <documentation>Proceso implementado técnicamente hasta la revisión humana. La publicación en la red es externa y manual.</documentation>
+    <startEvent id="Start" name="Pedido de contenido"/><userTask id="Genera" name="Generar borrador"/><exclusiveGateway id="Revisa" name="¿Aprobado por una persona?"/><userTask id="Rechaza" name="Rechazar el borrador"/><userTask id="Aprueba" name="Aprobar el borrador"/><userTask id="Manual" name="Publicar manualmente fuera del sistema"/><endEvent id="End" name="Fin de la pieza"/>
+    <sequenceFlow id="Flow_1" sourceRef="Start" targetRef="Genera"/><sequenceFlow id="Flow_2" sourceRef="Genera" targetRef="Revisa"/><sequenceFlow id="Flow_3" sourceRef="Revisa" targetRef="Aprueba" name="Sí"/><sequenceFlow id="Flow_4" sourceRef="Revisa" targetRef="Rechaza" name="No"/><sequenceFlow id="Flow_5" sourceRef="Rechaza" targetRef="End"/><sequenceFlow id="Flow_6" sourceRef="Aprueba" targetRef="Manual"/><sequenceFlow id="Flow_7" sourceRef="Manual" targetRef="End"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_ContenidoRedes">
+    <bpmndi:BPMNPlane id="Plane_ContenidoRedes" bpmnElement="ContenidoRedes">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start"><dc:Bounds x="160" y="120" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Genera_di" bpmnElement="Genera"><dc:Bounds x="340" y="120" width="140" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Revisa_di" bpmnElement="Revisa"><dc:Bounds x="520" y="120" width="50" height="50"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Rechaza_di" bpmnElement="Rechaza"><dc:Bounds x="700" y="120" width="140" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Aprueba_di" bpmnElement="Aprueba"><dc:Bounds x="880" y="120" width="140" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Manual_di" bpmnElement="Manual"><dc:Bounds x="1060" y="120" width="140" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="End_di" bpmnElement="End"><dc:Bounds x="1240" y="120" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"/><bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"/><bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"/><bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"/><bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"/><bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6"/><bpmndi:BPMNEdge id="Flow_7_di" bpmnElement="Flow_7"/>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

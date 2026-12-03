@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" id="Definitions_GestionVentas" targetNamespace="https://nutriland-ai.vercel.app/bpmn">
+  <process id="GestionVentas" name="Gestión de ventas" isExecutable="false">
+    <documentation>Proceso implementado técnicamente. El cliente informa un pago y no lo verifica.</documentation>
+    <startEvent id="Start" name="Pedido cumplido o mostrador"/><userTask id="Venta" name="Registrar la venta"/><userTask id="Pago" name="Informar el pago"/><exclusiveGateway id="Verifica" name="¿Personal autorizado?"/><userTask id="Ok" name="Verificar el pago"/><endEvent id="End" name="Pago pendiente o verificado"/>
+    <sequenceFlow id="Flow_1" sourceRef="Start" targetRef="Venta"/><sequenceFlow id="Flow_2" sourceRef="Venta" targetRef="Pago"/><sequenceFlow id="Flow_3" sourceRef="Pago" targetRef="Verifica"/><sequenceFlow id="Flow_4" sourceRef="Verifica" targetRef="Ok" name="Sí"/><sequenceFlow id="Flow_5" sourceRef="Verifica" targetRef="End" name="No"/><sequenceFlow id="Flow_6" sourceRef="Ok" targetRef="End"/>
+  </process>
+  <bpmndi:BPMNDiagram id="Diagram_GestionVentas">
+    <bpmndi:BPMNPlane id="Plane_GestionVentas" bpmnElement="GestionVentas">
+      <bpmndi:BPMNShape id="Start_di" bpmnElement="Start"><dc:Bounds x="160" y="120" width="36" height="36"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Venta_di" bpmnElement="Venta"><dc:Bounds x="340" y="120" width="140" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Pago_di" bpmnElement="Pago"><dc:Bounds x="520" y="120" width="140" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Verifica_di" bpmnElement="Verifica"><dc:Bounds x="700" y="120" width="50" height="50"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="Ok_di" bpmnElement="Ok"><dc:Bounds x="880" y="120" width="140" height="80"/></bpmndi:BPMNShape><bpmndi:BPMNShape id="End_di" bpmnElement="End"><dc:Bounds x="1060" y="120" width="36" height="36"/></bpmndi:BPMNShape>
+      <bpmndi:BPMNEdge id="Flow_1_di" bpmnElement="Flow_1"/><bpmndi:BPMNEdge id="Flow_2_di" bpmnElement="Flow_2"/><bpmndi:BPMNEdge id="Flow_3_di" bpmnElement="Flow_3"/><bpmndi:BPMNEdge id="Flow_4_di" bpmnElement="Flow_4"/><bpmndi:BPMNEdge id="Flow_5_di" bpmnElement="Flow_5"/><bpmndi:BPMNEdge id="Flow_6_di" bpmnElement="Flow_6"/>
+    </bpmndi:BPMNPlane>
+  </bpmndi:BPMNDiagram>
+</definitions>

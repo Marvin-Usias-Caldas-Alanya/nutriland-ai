@@ -1,6 +1,6 @@
 # Instrucciones para agentes
 
-Nutriland AI v1.0.0 está publicado en https://nutriland-ai.vercel.app/, commit `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`. El alcance funcional permanece congelado. No hay una fase de desarrollo siguiente. La fase cerrada está registrada en `ESTADO_PROYECTO.md`.
+Nutriland AI v1.0.0 está publicado en https://nutriland-ai.vercel.app/, commit `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`. El alcance funcional permanece congelado. La preparación local de 1.0.1 no está etiquetada, no está fusionada en `main` y no está desplegada. La fase cerrada está registrada en `ESTADO_PROYECTO.md`.
 
 ## Antes de trabajar
 

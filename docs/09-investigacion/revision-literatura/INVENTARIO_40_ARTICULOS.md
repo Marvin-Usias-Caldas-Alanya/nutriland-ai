@@ -1,13 +1,13 @@
 # Inventario de los 40 artículos
 
-| Dato                                  | Estado                                                 |
-| ------------------------------------- | ------------------------------------------------------ |
-| Artículos seleccionados identificados | 0                                                      |
-| Archivos originales disponibles       | 0                                                      |
-| Estados del arte completos            | 0                                                      |
-| Matrices individuales completas       | 0                                                      |
-| Referencias verificadas               | 0                                                      |
-| Carpetas revisadas                    | `D:\TESIS\02-TESIS`, `D:\TESIS\03-ARTICULO-CIENTIFICO` |
+| Dato                                  | Estado                                                                                                                                                             |
+| ------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Artículos seleccionados identificados | 0                                                                                                                                                                  |
+| Archivos originales disponibles       | 0                                                                                                                                                                  |
+| Estados del arte completos            | 0                                                                                                                                                                  |
+| Matrices individuales completas       | 0                                                                                                                                                                  |
+| Referencias verificadas               | 0                                                                                                                                                                  |
+| Carpetas revisadas                    | `D:\TESIS\02-TESIS` y `D:\TESIS\03-ARTICULO-CIENTIFICO`, computadora anterior. En esta computadora no se recrearon; la aplicación está en `C:\TESIS\01-APLICACION` |
 
 Identificadores ART-001 a ART-040: reservados y sin asignar.
 

@@ -1,6 +1,6 @@
 # Requisitos no funcionales
 
-Estado: **propuesta**, salvo donde se indica que la infraestructura de la fase 01 ya lo prepara.
+La columna «Preparado en fase 01» conserva el texto de esa fase. En v1.0.0, RLS, Actions, SonarQube y Vercel ya se ejecutaron. El detalle está en [MATRIZ_TRAZABILIDAD_INTEGRAL.md](MATRIZ_TRAZABILIDAD_INTEGRAL.md). El estado de origen sigue siendo propuesta de la fase 02, salvo la infraestructura que la fase 01 ya preparaba.
 
 | ID      | Requisito propuesto                                    | Preparado en fase 01                                    |
 | ------- | ------------------------------------------------------ | ------------------------------------------------------- |

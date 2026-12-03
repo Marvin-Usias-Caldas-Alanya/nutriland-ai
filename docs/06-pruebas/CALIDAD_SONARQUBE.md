@@ -121,3 +121,7 @@ Leído en la API pública. Fecha del análisis: 2026-11-30T19:53:30Z. Es el aná
 ## Pendiente
 
 La cobertura de ramas local es 71.95 % y no alcanza el objetivo interno de 85 %. No es una condición del Quality Gate. Deno no está instalado, así que no hay LCOV propio de la función alojada. Un trabajo verde de Actions no sustituye esta lectura del Quality Gate. SonarQube no sustituye una auditoría integral de seguridad.
+
+## Preparación de 1.0.1
+
+`sonar.projectVersion` quedó en `1.0.1` para el próximo análisis. El último análisis leído sigue siendo el de `0bf604d`, que informó la versión de proyecto `0.1.0`. No hay Quality Gate, cobertura, duplicidad, fiabilidad, seguridad, mantenibilidad, bugs, vulnerabilidades, code smells, hotspots ni deuda técnica medidos para la corrección del 2026-12-03. Los gráficos históricos no se modifican. Los 116 code smells del análisis etiquetado se conservan; no se cambiaron reglas para aprobarlos.

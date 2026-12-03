@@ -133,4 +133,17 @@ Líneas por módulo: admin 98.66 % (147/149), asistente comercial 92.31 % (60/65
 
 - El correo de ejemplo.com fue rechazado por Supabase y el envío público quedó limitado. Las cuentas de prueba se aprovisionaron por SQL, con correo ya confirmado. El flujo público de confirmación no se recorrió de punta a punta.
 - `claim_initial_administrator` ya se usó para la cuenta de prueba. El alta de una persona real queda en `private.grant_administrator` y requiere su correo, no su contraseña. No se retiró el único administrador activo.
-- El análisis de SonarQube Cloud todavía no tiene un resultado leído. No hay Quality Gate, duplicidad ni vulnerabilidades medidas.
+- Al cerrar la fase que escribió este bloqueo, el análisis de SonarQube Cloud todavía no tenía un resultado leído. Ese bloqueo quedó superado: el cierre de v1.0.0 leyó el Quality Gate OK del commit `0bf604d` el 2026-11-30T19:53:30Z. No se borra la frase original; se precisa su fecha.
+
+## Corrección local del 2026-12-03
+
+Estas cifras son de esta computadora. No sustituyen las del 2026-11-30 ni un análisis de SonarQube.
+
+- Node.js 24.15.0, npm 11.12.1, Git 2.53.0 y PowerShell 5.1. El aviso `Unknown env config "devdir"` se reproduce en cada llamada a npm. No hay `.npmrc` en el repositorio. CI sigue en Node.js 26.
+- La ruta `/admin/productos`, sola, mostró el encabezado en 760 ms. El fallo de la suite venía del bucle que acumulaba renderizados y superaba el segundo de `findByRole`. No era un encabezado ausente.
+- `npm run check` terminó con código 0. Vitest: 14 archivos, 112 pruebas, 0 fallos. Líneas 93.1 % (1444/1551), sentencias 87.29 % (1553/1779), ramas 72.83 % (1051/1443), funciones 91.66 % (473/516).
+- `npm run build` terminó con código 0. Índice 241.98 kB, gzip 74.68 kB. Supabase 217.49 kB, gzip 56.22 kB.
+- Playwright de extremo a extremo no se ejecutó. La configuración carga credenciales de prueba y `handoff.spec.ts` escribe conversaciones. Las cinco pruebas públicas quedan pendientes de una corrida que no arrastre esas credenciales.
+- La migración `20261203180000` no se aplicó. `assistant` no se redesplegó. No se creó la etiqueta `v1.0.1`. `main` no se fusionó.
+- 16 diagramas Mermaid parsearon con Mermaid 11. No se exportó SVG de esos diagramas.
+- Los 29 mockups tienen SVG y PNG. No se añadieron capturas autenticadas.

@@ -1,12 +1,27 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" width="480" height="236" viewBox="0 0 480 236">
-<rect width="100%" height="100%" fill="#f7f7f5"/>
-<text x="24" y="28" font-size="16" font-family="Segoe UI, sans-serif" fill="#16352c">MK-001 · Portada</text>
-<text x="24" y="50" font-size="12" font-family="Segoe UI, sans-serif" fill="#546e7a">/ · Reconstrucción retrospectiva de v1.0.0. No es una captura.</text>
-<rect x="24" y="78" width="432" height="32" rx="6" fill="#e8f5e9" stroke="#2e7d32"/>
-<text x="36" y="99" font-size="14" fill="#1b3a2f">Encabezado</text>
-<rect x="24" y="120" width="432" height="32" rx="6" fill="#e8f5e9" stroke="#2e7d32"/>
-<text x="36" y="141" font-size="14" fill="#1b3a2f">búsqueda</text>
-<rect x="24" y="162" width="432" height="32" rx="6" fill="#e8f5e9" stroke="#2e7d32"/>
-<text x="36" y="183" font-size="14" fill="#1b3a2f">productos</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900">
+<rect width="1440" height="900" fill="#f4f7f4"/><rect width="1440" height="76" fill="#ffffff"/><line x1="0" y1="76" x2="1440" y2="76" stroke="#d5e2da"/><circle cx="40" cy="38" r="14" fill="#1f6b45"/><text x="64" y="44" fill="#1c3328" font-size="20" font-family="Segoe UI, Helvetica Neue, sans-serif" font-weight="700">Nutriland AI</text><text x="280" y="44" fill="#5d7368" font-size="15" font-family="Segoe UI, Helvetica Neue, sans-serif">Catálogo</text><text x="400" y="44" fill="#5d7368" font-size="15" font-family="Segoe UI, Helvetica Neue, sans-serif">Ingresar</text><rect x="1248" y="20" width="156" height="36" rx="18" fill="#1f6b45"/><text x="1326" y="43" text-anchor="middle" fill="#f4faf6" font-size="14" font-family="Segoe UI, Helvetica Neue, sans-serif">Ingresar</text>
+<text x="48" y="150" fill="#1c3328" font-size="40" font-family="Segoe UI, Helvetica Neue, sans-serif" font-weight="700">Suplementos de Nutriland Sport</text>
+<text x="48" y="186" fill="#5d7368" font-size="16" font-family="Segoe UI, Helvetica Neue, sans-serif">Consulta el catálogo publicado. El precio visible no confirma existencias.</text>
+<text x="48" y="214" fill="#5d7368" font-size="13" font-family="Segoe UI, Helvetica Neue, sans-serif">Buscar producto</text>
+<rect x="48" y="222" width="760" height="42" rx="10" fill="#ffffff" stroke="#d5e2da"/>
+<rect x="824" y="222" width="180" height="40" rx="12" fill="#1f6b45"/>
+<text x="914" y="248" text-anchor="middle" fill="#f4faf6" font-size="14" font-family="Segoe UI, Helvetica Neue, sans-serif">Buscar</text>
+<rect x="48" y="250" width="412" height="280" rx="16" fill="#ffffff" stroke="#d5e2da"/>
+<rect x="68" y="274" width="372" height="120" rx="12" fill="#e7f2eb"/>
+<text x="254" y="342" text-anchor="middle" fill="#5d7368" font-size="13" font-family="Segoe UI, Helvetica Neue, sans-serif">Fotografía del catálogo</text>
+<text x="68" y="422" fill="#1c3328" font-size="16" font-family="Segoe UI, Helvetica Neue, sans-serif">Creatina micronizada 300 g</text>
+<text x="68" y="450" fill="#1f6b45" font-size="18" font-family="Segoe UI, Helvetica Neue, sans-serif" font-weight="700">S/ 149</text>
+<text x="68" y="478" fill="#8a5a12" font-size="13" font-family="Segoe UI, Helvetica Neue, sans-serif">Existencia no registrada</text><rect x="488" y="250" width="412" height="280" rx="16" fill="#ffffff" stroke="#d5e2da"/>
+<rect x="508" y="274" width="372" height="120" rx="12" fill="#e7f2eb"/>
+<text x="694" y="342" text-anchor="middle" fill="#5d7368" font-size="13" font-family="Segoe UI, Helvetica Neue, sans-serif">Fotografía del catálogo</text>
+<text x="508" y="422" fill="#1c3328" font-size="16" font-family="Segoe UI, Helvetica Neue, sans-serif">Proteína de suero 2 lb</text>
+<text x="508" y="450" fill="#1f6b45" font-size="18" font-family="Segoe UI, Helvetica Neue, sans-serif" font-weight="700">S/ 189</text>
+<text x="508" y="478" fill="#8a5a12" font-size="13" font-family="Segoe UI, Helvetica Neue, sans-serif">Existencia no registrada</text><rect x="928" y="250" width="412" height="280" rx="16" fill="#ffffff" stroke="#d5e2da"/>
+<rect x="948" y="274" width="372" height="120" rx="12" fill="#e7f2eb"/>
+<text x="1134" y="342" text-anchor="middle" fill="#5d7368" font-size="13" font-family="Segoe UI, Helvetica Neue, sans-serif">Fotografía del catálogo</text>
+<text x="948" y="422" fill="#1c3328" font-size="16" font-family="Segoe UI, Helvetica Neue, sans-serif">Aminoácidos 300 g</text>
+<text x="948" y="450" fill="#1f6b45" font-size="18" font-family="Segoe UI, Helvetica Neue, sans-serif" font-weight="700">S/ 99</text>
+<text x="948" y="478" fill="#8a5a12" font-size="13" font-family="Segoe UI, Helvetica Neue, sans-serif">Existencia no registrada</text>
+<text x="24" y="884" fill="#5d7368" font-size="12" font-family="Segoe UI, Helvetica Neue, sans-serif">MK-001 · Reconstrucción visual de la interfaz de v1.0.0. No es una captura ni un diseño anterior al desarrollo.</text>
 </svg>

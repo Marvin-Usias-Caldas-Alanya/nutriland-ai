@@ -5,7 +5,7 @@
 - El alta pública solo crea el rol cliente.
 - Un cliente no cambia su rol, precios, inventario ni el estado verificado de un pago.
 - Mientras una conversación está en atención humana, la IA no publica una respuesta visible para el cliente.
-- El asistente no debe inventar precios, productos, stock ni beneficios médicos. El asistente todavía no está implementado.
+- El asistente no debe inventar precios, productos, stock ni beneficios médicos. La frase «todavía no está implementado» correspondía a la fase 02. En v1.0.0 el asistente está implementado y el stock desconocido no se afirma como existencia.
 - La semilla de permisos existe y queda pendiente de confirmación con la empresa.
 
 ## Propuesta

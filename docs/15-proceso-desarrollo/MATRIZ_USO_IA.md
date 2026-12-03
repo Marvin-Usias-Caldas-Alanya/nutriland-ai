@@ -157,3 +157,30 @@ No afirma que una herramienta haya desarrollado sola la aplicación. No hay porc
 - **Riesgo:** Delegar una decisión no registrada
 - **Limitación:** No hay porcentajes de contribución
 - **Evidencia:** EV-013, EV-024, EV-027
+
+## Corrección de disponibilidad
+
+- **Herramienta:** Gemini
+- **Finalidad:** Redactar la respuesta comercial
+- **Entrada:** Precio devuelto por una herramienta
+- **Procesamiento:** El modelo puede omitir que la existencia es desconocida
+- **Salida:** Texto con precio
+- **Intervención humana:** El investigador exige que el servidor lo aclare
+- **Verificación:** Prueba unitaria sin llamada al proveedor
+- **Riesgo:** Afirmar stock inexistente
+- **Limitación:** El aviso nuevo no está en la función desplegada
+- **Evidencia:** EV-015, EV-037
+- **Control:** `discloseUnknownAvailability` añade el aviso si el resultado trae `unknown` y el texto no lo dice
+
+## Auditoría y corrección posterior
+
+- **Herramienta:** Cursor
+- **Finalidad:** Comprobar y corregir sin ampliar el alcance
+- **Entrada:** Informes de auditoría
+- **Procesamiento:** Edición local y pruebas
+- **Salida:** Migración, pruebas y documentación
+- **Intervención humana:** El investigador autoriza producción por separado
+- **Verificación:** EV-033 a EV-040
+- **Riesgo:** Presentar la corrección local como publicada
+- **Limitación:** Los informes de auditoría están fuera de Git
+- **Evidencia:** EV-033, EV-035

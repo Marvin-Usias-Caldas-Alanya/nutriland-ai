@@ -5,7 +5,7 @@
 
 ## Decisión
 
-1. El esquema relacional de 55 tablas se versiona en migraciones por dominio. No se aplicó en un proyecto remoto.
+1. El esquema relacional previsto entonces en 55 tablas se versiona en migraciones por dominio. Esta decisión es anterior a la aplicación remota. El cierre contó 56 tablas públicas. No se aplicó en un proyecto remoto en el momento de esta decisión.
 2. Supabase Auth con correo y contraseña es el único inicio de sesión. El cliente muestra error si no hay URL ni clave anónima. No hay sesión simulada.
 3. El alta pública fuerza el rol `customer` en un disparador. El primer administrador se reclama con `private.claim_initial_administrator` desde una conexión privilegiada, después de que esa persona ya se registró.
 4. Los permisos de interfaz usan el rol leído en `user_roles`. Un usuario autenticado sin rol reconocido no entra a un área privada.

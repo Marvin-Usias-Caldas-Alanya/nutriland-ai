@@ -1,6 +1,6 @@
 # Migraciones
 
-Once archivos ordenados. Diez definen 55 tablas y el último corrige el acceso anónimo al catálogo publicado. El 2026-11-30 se aplicaron al proyecto de desarrollo `kcqnainnntrnmyoqvyna`.
+El párrafo y la tabla siguientes describen los primeros once archivos. El 2026-11-30 se aplicaron 27 migraciones al proyecto `kcqnainnntrnmyoqvyna`. Diez de esos archivos definen las tablas. El cierre contó 56 tablas públicas, no 55: `pending_operations` es la que completa el conteo. La migración `20261203180000_public_catalog_filters.sql` está preparada el 2026-12-03 y no está aplicada.
 
 | Archivo                                  | Dominio                                    |
 | ---------------------------------------- | ------------------------------------------ |

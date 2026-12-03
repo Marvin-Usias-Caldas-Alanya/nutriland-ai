@@ -2,6 +2,22 @@
 
 El formato se inspira en Keep a Changelog. La aplicación publicada y la etiqueta `v1.0.0` corresponden al commit `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`. Un commit posterior de documentación en `develop` no mueve esa etiqueta ni cambia el despliegue.
 
+## [Sin etiquetar] — preparación de 1.0.1 — 2026-12-03
+
+Esta versión no está publicada, no tiene etiqueta Git y no tiene análisis de SonarQube. La etiqueta `v1.0.0` no se mueve.
+
+### Corregido en local
+
+- Las políticas de lectura del catálogo publicado dejan de llamar a `private.has_permission` para el rol anónimo. La migración `20261203180000_public_catalog_filters.sql` no está aplicada en Supabase.
+- El orquestador añade un aviso determinista cuando una herramienta devuelve existencia `unknown`. La función `assistant` no se redesplegó.
+- El recorrido de rutas de la prueba unitaria queda aislado por pantalla. En Node.js 24.15.0 la ruta `/admin/productos` resolvió sola en 760 ms y el bucle único superaba el segundo de espera.
+
+### Documentado
+
+- Mockups MK-001 a MK-029 rehechos, catálogo visual, matriz integral, diagramas, BPMN técnico y diccionario nominal de 56 tablas.
+
+## [Sin publicar en Vercel] — organización documental del PROMPT 009 — 2026-11-30
+
 ## [Sin publicar en Vercel] — organización documental del PROMPT 009 — 2026-11-30
 
 ### Documentado
@@ -21,7 +37,7 @@ La etiqueta `v1.0.0` no se mueve.
 
 ## [Sin publicar] — corrección posterior a `02baacd` — 2026-11-30
 
-Esta corrección está en `develop` y no está en https://nutriland-ai.vercel.app/.
+Esta corrección se escribió primero en `develop`. El cierre posterior la publicó: el paquete de Vercel del commit `0bf604d` contiene «Límites vigentes». El texto de abajo conserva lo que era cierto antes de esa fusión.
 
 ### Corregido
 
