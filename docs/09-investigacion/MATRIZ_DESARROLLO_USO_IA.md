@@ -763,3 +763,25 @@ Reconstrucción retrospectiva del 2026-11-30 a partir de commits, `ESTADO_PROYEC
 - **Criterio de aceptación:** La etiqueta nueva apunta al commit desplegado y `v1.0.0` sigue en `0bf604d`
 - **Estado:** Hecho el 2026-12-03
 - **Limitaciones:** El panel de Vercel no se abrió porque pide autenticación. La respuesta de IA siguió sin enumerar todas las creatinas de 300 g. Los pendientes académicos no forman parte de esta etiqueta
+
+## DES-037 — Preflight del asistente y pantalla local
+
+- **Fase:** Corrección local v1.0.2
+- **Actividad:** Corregir el preflight y la pantalla del asistente
+- **Objetivo:** Preparar la demostración desde el navegador
+- **Entrada requerida:** Logs de `assistant` versión 16
+- **Procedimiento realizado:** Se reprodujo el OPTIONS 405 y se preparó la interfaz local sin desplegar
+- **Participación de ChatGPT:** No se archivó un prompt distinto del encargo
+- **Participación de Cursor:** Implementó CORS, errores visibles, la pantalla y la bandeja
+- **Participación del investigador:** No autorizó cambios de producción en este paso
+- **Tecnología utilizada:** React, Supabase y Vitest
+- **Inteligencia artificial del producto:** El modo `authenticated_customer` queda apagado
+- **Decisión humana:** No cambiar secretos ni el límite de 40 llamadas por hora
+- **Resultado técnico:** Rama local sin despliegue
+- **Entregable:** `fix/v1.0.2-chatbot-cors`
+- **Archivos relacionados:** AssistantPage.tsx, InboxPage.tsx y http.ts
+- **Commit verificable:** El commit local de `fix/v1.0.2-chatbot-cors`, posterior a `7dc5229`
+- **Evidencia:** EV-047 y EV-048
+- **Criterio de aceptación:** La prueba local cubre el preflight y el error visible
+- **Estado:** Hecho en local el 2026-12-04, sin publicar
+- **Limitaciones:** No se recorrieron dos sesiones en producción

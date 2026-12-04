@@ -46,6 +46,29 @@ export function assistantCorsHeaders(
   };
 }
 
+export function resolveAssistantTransport(input: {
+  method: string;
+  origin: string | null;
+  extraOrigins?: string;
+  outcomeStatus?: number;
+  outcomeBody?: unknown;
+}): { status: number; headers: Record<string, string>; body: string | null } {
+  const cors = assistantCorsHeaders(input.origin, input.extraOrigins);
+  if (cors === null) {
+    return {
+      status: 403,
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ error: "origin_not_allowed" }),
+    };
+  }
+  if (input.method === "OPTIONS") return { status: 204, headers: cors, body: null };
+  return {
+    status: input.outcomeStatus ?? 200,
+    headers: { ...cors, "content-type": "application/json" },
+    body: JSON.stringify(input.outcomeBody ?? {}),
+  };
+}
+
 type GeminiPart = {
   text?: string;
   thought?: boolean;
@@ -210,7 +233,13 @@ export async function handleAssistantRequest(input: {
   const account = userData.user;
   if (userError || !account) return { status: 401, body: { error: "authentication_required" } };
   const email = account.email ?? "";
-  if (!modelAccessAllowed(email, input.env("AI_ALLOWED_EMAILS") ?? "")) {
+  if (
+    !modelAccessAllowed(
+      email,
+      input.env("AI_ALLOWED_EMAILS") ?? "",
+      input.env("AI_ACCESS_MODE") ?? "allowlist",
+    )
+  ) {
     return { status: 403, body: { error: "ai_limited_to_controlled_accounts" } };
   }
 

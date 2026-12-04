@@ -191,8 +191,8 @@ Los SVG son reconstrucciones visuales de la versión publicada, rehechas el 2026
 - **Imagen:** [PNG](mockups/png/MK-012.png)
 - **Captura:** Pendiente del propietario
 - **Prueba:** CP-021 y EV-015
-- **Estado:** Reconstrucción. Captura pendiente. Detalle visual del 2026-12-03
-- **Observaciones:** Historial, confirmación, solicitud y respuesta humana son estados de esta ruta Reconstrucción visual de la interfaz publicada. No es un diseño anterior al desarrollo.
+- **Estado:** Reconstrucción local del 2026-12-04. Captura autenticada pendiente. No está publicada.
+- **Observaciones:** Historial con título y fecha, burbujas, Markdown, compositor y solicitud humana. El SVG se actualizó con la interfaz local. El PNG anterior no se regeneró en esta corrida.
 
 ## MK-013 — Operación de tienda
 
@@ -255,8 +255,8 @@ Los SVG son reconstrucciones visuales de la versión publicada, rehechas el 2026
 - **Imagen:** [PNG](mockups/png/MK-016.png)
 - **Captura:** Pendiente del propietario
 - **Prueba:** Prueba E2E de handoff
-- **Estado:** Reconstrucción. Captura pendiente. Detalle visual del 2026-12-03
-- **Observaciones:** Cola, asignación, copiloto, resolución y devolución son estados de esta ruta Reconstrucción visual de la interfaz publicada. No es un diseño anterior al desarrollo.
+- **Estado:** Reconstrucción local del 2026-12-04. Captura autenticada pendiente. No está publicada.
+- **Observaciones:** Cola con estado legible, conversación, respuesta, resolución, devolución y copiloto privado. El SVG se actualizó. El PNG anterior no se regeneró en esta corrida.
 
 ## MK-017 — Resumen comercial
 

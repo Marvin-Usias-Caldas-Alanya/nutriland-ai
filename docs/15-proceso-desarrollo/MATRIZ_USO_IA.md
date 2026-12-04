@@ -198,3 +198,16 @@ No afirma que una herramienta haya desarrollado sola la aplicación. No hay porc
 - **Riesgo:** Presentar la corrección local como publicada
 - **Limitación:** Los informes de auditoría están fuera de Git
 - **Evidencia:** EV-033, EV-035
+
+## Preflight del navegador
+
+- **Herramienta:** Navegador y función `assistant`
+- **Finalidad:** Llegar a Gemini desde la aplicación publicada
+- **Entrada:** OPTIONS cross-origin con Authorization, apikey y content-type
+- **Procesamiento:** La versión 16 respondió 405 antes del POST
+- **Salida:** Mensaje del cliente persistido y ninguna respuesta
+- **Intervención humana:** El investigador autoriza el redespliegue por separado
+- **Verificación:** Logs del 2026-12-04 y pruebas locales de CP-022
+- **Riesgo:** Abrir el modelo a cualquier cuenta o subir la cuota
+- **Limitación:** `AI_ACCESS_MODE` no se configuró en el proyecto remoto. El límite horario sigue en 40
+- **Evidencia:** EV-047

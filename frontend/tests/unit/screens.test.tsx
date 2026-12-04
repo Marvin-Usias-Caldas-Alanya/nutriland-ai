@@ -72,6 +72,8 @@ const harness = vi.hoisted(() => {
     openCart: false,
     failSearch: false,
     assistantDown: false,
+    holdAssistant: false,
+    assistantGate: null as Promise<void> | null,
   };
 
   function row(table: string) {
@@ -300,28 +302,31 @@ const harness = vi.hoisted(() => {
       signOut: async () => ({ error: null }),
     },
     functions: {
-      invoke: async () => ({
-        data: mode.assistantDown
-          ? null
-          : {
-              text: "Encontré creatina de 300 g a 89 PEN.",
-              products: [
-                {
-                  name: "Creatina",
-                  slug: "creatina",
-                  effective_price: 89,
-                  availability_status: "unknown",
-                },
-              ],
-              pendingAction: { pendingId: USER_ID, name: "Creatina", quantity: 1, pricePen: 89 },
-              handoff: null,
-              providerCalls: 0,
-              blockedAutonomous: false,
-              medical: false,
-              model: null,
-            },
-        error: mode.assistantDown ? { message: "method_not_allowed" } : null,
-      }),
+      invoke: async () => {
+        if (mode.holdAssistant && mode.assistantGate) await mode.assistantGate;
+        return {
+          data: mode.assistantDown
+            ? null
+            : {
+                text: "Encontré creatina de 300 g a 89 PEN.",
+                products: [
+                  {
+                    name: "Creatina",
+                    slug: "creatina",
+                    effective_price: 89,
+                    availability_status: "unknown",
+                  },
+                ],
+                pendingAction: { pendingId: USER_ID, name: "Creatina", quantity: 1, pricePen: 89 },
+                handoff: null,
+                providerCalls: 0,
+                blockedAutonomous: false,
+                medical: false,
+                model: null,
+              },
+          error: mode.assistantDown ? { message: "method_not_allowed" } : null,
+        };
+      },
     },
     channel: () => {
       const channel = {
@@ -363,6 +368,8 @@ beforeEach(() => {
   harness.mode.openCart = false;
   harness.mode.failSearch = false;
   harness.mode.assistantDown = false;
+  harness.mode.holdAssistant = false;
+  harness.mode.assistantGate = null;
   if (!URL.createObjectURL) URL.createObjectURL = () => "blob:test";
   if (!URL.revokeObjectURL) URL.revokeObjectURL = () => undefined;
   Object.defineProperty(navigator, "clipboard", {
@@ -516,26 +523,30 @@ describe("pantallas", () => {
     ]);
   });
 
-  it.each(visibleRoutes)("%s muestra %s", async (path, heading, role) => {
-    harness.mode.role = role;
-    harness.mode.authenticated =
-      !path.startsWith("/iniciar") &&
-      !path.startsWith("/registro") &&
-      !path.startsWith("/recuperar") &&
-      !path.startsWith("/actualizar");
-    window.history.pushState({}, "", path);
-    cleanup();
-    render(<App />);
-    // Sola, esta ruta resolvió en 760 ms. Con la suite de cobertura el mismo
-    // encabezado superó los 3000 ms porque la instrumentación ocupa el ciclo.
-    expect(
-      await screen.findByRole("heading", { name: heading }, { timeout: 8000 }),
-    ).toBeInTheDocument();
-    if (path === "/admin") {
-      expect(await screen.findByText(/1 venta y 4 unidades/)).toBeInTheDocument();
-    }
-    cleanup();
-  });
+  it.each(visibleRoutes)(
+    "%s muestra %s",
+    async (path, heading, role) => {
+      harness.mode.role = role;
+      harness.mode.authenticated =
+        !path.startsWith("/iniciar") &&
+        !path.startsWith("/registro") &&
+        !path.startsWith("/recuperar") &&
+        !path.startsWith("/actualizar");
+      window.history.pushState({}, "", path);
+      cleanup();
+      render(<App />);
+      // Sola, esta ruta resolvió en 760 ms. Con la suite de cobertura el mismo
+      // encabezado superó los 3000 ms porque la instrumentación ocupa el ciclo.
+      expect(
+        await screen.findByRole("heading", { name: heading }, { timeout: 8000 }),
+      ).toBeInTheDocument();
+      if (path === "/admin") {
+        expect(await screen.findByText(/1 venta y 4 unidades/)).toBeInTheDocument();
+      }
+      cleanup();
+    },
+    20000,
+  );
 
   it("filtra el catálogo, pagina y muestra un error de búsqueda", async () => {
     const { CatalogPage } = await import("@/features/catalog/pages/CatalogPage.tsx");
@@ -655,11 +666,13 @@ describe("pantallas", () => {
 
     const assistant = render(providers(<AssistantPage />));
     await user.click(await screen.findByRole("button", { name: "Nueva conversación" }));
+    await user.click(screen.getByRole("button", { name: /Quiero creatina/ }));
+    expect(await screen.findAllByText("Quiero creatina de 300 g")).toHaveLength(2);
     await user.type(screen.getByLabelText("Mensaje"), "Precio de creatina de 300 g");
     await user.click(screen.getByRole("button", { name: "Enviar" }));
-    expect(await screen.findByText(/300 g/)).toBeInTheDocument();
+    expect(await screen.findAllByText(/300 g/)).not.toHaveLength(0);
     await user.click(screen.getByRole("button", { name: "Confirmar" }));
-    await user.click(screen.getByRole("button", { name: "Quiero hablar con una persona" }));
+    await user.click(screen.getByRole("button", { name: "Hablar con una persona" }));
     assistant.unmount();
 
     harness.mode.assistantDown = true;
@@ -673,8 +686,25 @@ describe("pantallas", () => {
     failed.unmount();
     harness.mode.assistantDown = false;
 
+    let releaseAssistant: (value?: void | PromiseLike<void>) => void = () => undefined;
+    harness.mode.assistantGate = new Promise<void>((resolve) => {
+      releaseAssistant = resolve;
+    });
+    harness.mode.holdAssistant = true;
+    const waiting = render(providers(<AssistantPage />));
+    await user.click(await screen.findByRole("button", { name: "Nueva conversación" }));
+    await user.type(screen.getByLabelText("Mensaje"), "busco proteina");
+    await user.click(screen.getByRole("button", { name: "Enviar" }));
+    expect(await screen.findByText("Consultando…")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Enviar" })).toBeDisabled();
+    releaseAssistant();
+    expect(await screen.findByRole("button", { name: "Confirmar" })).toBeInTheDocument();
+    waiting.unmount();
+    harness.mode.holdAssistant = false;
+    harness.mode.assistantGate = null;
+
     const inbox = render(providers(<InboxPage />));
-    await user.click(await screen.findByRole("button", { name: /QUEUED/ }));
+    await user.click(await screen.findByRole("button", { name: /En espera de un empleado/ }));
     await user.click(screen.getByRole("button", { name: "Tomar conversación" }));
     await user.click(screen.getByRole("button", { name: "Pedir sugerencia" }));
     await user.click(await screen.findByRole("button", { name: "Usar" }));
@@ -729,7 +759,7 @@ describe("pantallas", () => {
     await user.click(screen.getByRole("button", { name: "Guardar perfil" }));
     expect(await screen.findByText("Perfil actualizado.")).toBeInTheDocument();
     profile.unmount();
-  });
+  }, 20000);
 
   it("cubre el inicio, el gráfico, los formularios y el arranque", async () => {
     const { AdminDashboard } = await import("@/features/admin/pages/AdminDashboard.tsx");

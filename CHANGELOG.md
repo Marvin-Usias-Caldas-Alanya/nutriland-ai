@@ -2,14 +2,25 @@
 
 El formato se inspira en Keep a Changelog. La aplicación publicada es la etiqueta `v1.0.1`, commit `825b56c2c1883320740abafaa6ab937d657f0e69`. La etiqueta `v1.0.0` permanece en `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`.
 
-## [Sin publicar] — diagnóstico del asistente — 2026-12-04
+## [Sin publicar] — asistente y handoff v1.0.2 — 2026-12-04
 
-La rama `fix/v1.0.2-chatbot-cors` no está fusionada, no mueve `v1.0.1` y no está desplegada.
+La rama `fix/v1.0.2-chatbot-cors` no está fusionada, no mueve `v1.0.1` y no está desplegada. No se cambiaron secretos ni el límite de 40 llamadas por hora.
 
 ### Corregido en la rama
 
-- La función `assistant` responde al preflight `OPTIONS` del navegador con el origen público permitido. En producción, la versión 16 respondió 405 y el `POST` no se envió.
-- Si la invocación falla, el cliente ve «El asistente no está disponible. Puedes solicitar atención humana.»
+- La función `assistant` responde al preflight `OPTIONS` del navegador. En producción, la versión 16 respondió 405 y el `POST` no se envió.
+- Un fallo de invocación queda visible. Un 403 explica que la cuenta no está habilitada para la intervención.
+- El modo `authenticated_customer` existe en el código y permanece apagado. El valor por defecto sigue siendo la lista de cuentas controladas.
+- La pantalla del cliente y la bandeja muestran historial, estados, Markdown seguro y el handoff sin anunciar un tiempo de espera.
+- El marco de la aplicación usa la altura visible. El compositor y el botón de atención humana quedan dentro de la pantalla en escritorio, laptop y teléfono.
+
+### Verificado en local el 2026-12-04
+
+- `npm run check` terminó con código 0: formato, tipos, ESLint, 121 pruebas unitarias y compilación.
+- Cobertura de Vitest, en una corrida aparte: 15 archivos, 121 pruebas, 0 fallos. Sentencias 87.13 % (1740/1997), ramas 73.03 % (1211/1658), funciones 91.32 % (516/565), líneas 92.94 % (1607/1729).
+- Playwright `tests/e2e/home.spec.ts`: 7 pruebas aprobadas. `handoff.spec.ts` no se ejecutó porque escribe conversaciones.
+- Lectura con la cuenta fixture en `127.0.0.1:5173`, sin enviar mensajes ni asumir conversaciones. Las imágenes están en `docs/14-diseno-ux-ui/capturas-implementacion/v102-local/`.
+- No se hizo el recorrido de dos sesiones en producción ni se llamó a Gemini desde esta corrección.
 
 ## [1.0.1] — 2026-12-03
 

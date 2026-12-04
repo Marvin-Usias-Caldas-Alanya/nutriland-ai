@@ -167,3 +167,11 @@ GitHub Actions [47227398147](https://github.com/Marvin-Usias-Caldas-Alanya/nutri
 Producción sigue en `v1.0.1`. `assistant` versión 16 recibió, a las 2026-12-04T00:45:23Z, un `OPTIONS` desde Chrome y respondió HTTP 405. No hubo `POST` posterior ni una reserva en `private.ai_call_log` durante esa hora. La conversación nueva quedó `AI_ACTIVE`, con un mensaje de cliente, cero mensajes del asistente, cero herramientas y cero handoffs. La cuenta no es fixture. La llamada fixture anterior, hecha con Node a las 23:19:45Z, sí respondió HTTP 200.
 
 La pantalla solo muestra el texto devuelto cuando hay handoff. Un fallo de invocación devolvía un texto local y la página lo descartaba. La rama `fix/v1.0.2-chatbot-cors` corrige el preflight y muestra el fallo. No está desplegada. `main` y `v1.0.1` no se movieron.
+
+## Corrección local v1.0.2 — 2026-12-04
+
+La causa del silencio en el navegador es el preflight. `assistant` versión 16 respondió HTTP 405 a `OPTIONS` desde `https://nutriland-ai.vercel.app`, sin cabeceras CORS, y Chrome no envió el `POST`. La llamada fixture de Node no pasa por ese preflight. En la rama, `OPTIONS` de un origen permitido responde 204 y un origen desconocido responde 403 sin reflejar el origen. El `POST` sigue exigiendo JWT. El modo `authenticated_customer` está en el código y no se activó en el secreto remoto. El límite horario sigue en 40.
+
+`npm run check` terminó con código 0. Vitest en la corrida de cobertura: 15 archivos, 121 pruebas, 0 fallos. Sentencias 87.13 % (1740/1997), ramas 73.03 % (1211/1658), funciones 91.32 % (516/565), líneas 92.94 % (1607/1729). La corrida anterior de la corrección de filtros tenía 112 pruebas y líneas 93.10 % (1444/1551). El porcentaje de líneas baja porque el denominador creció con la interfaz; las líneas cubiertas suben de 1444 a 1607. No se excluyeron archivos ni se borraron pruebas.
+
+Playwright ejecutó `tests/e2e/home.spec.ts`: 7 aprobadas. `handoff.spec.ts` no se ejecutó. Una lectura local con la cuenta fixture abrió `/cliente/asistente` y `/equipo/bandeja` sin enviar mensajes, sin crear conversaciones y sin asumir la cola. Las capturas están en `docs/14-diseno-ux-ui/capturas-implementacion/v102-local/`. El recorrido de dos sesiones en producción no se hizo. No hubo llamada a Gemini ni cambio de secretos.

@@ -20,9 +20,9 @@ export function AppShell({
   children: ReactNode;
 }) {
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <header className="border-b border-border">
-        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-4 py-4">
+    <div className="flex h-dvh flex-col overflow-hidden bg-background text-foreground">
+      <header className="shrink-0 border-b border-border">
+        <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 px-4 py-3">
           <div>
             <p className="text-sm text-muted-foreground">{APP_NAME}</p>
             <p className="text-lg font-semibold">{title}</p>
@@ -40,15 +40,24 @@ export function AppShell({
           </div>
         </div>
       </header>
-      <div className="mx-auto grid max-w-5xl gap-6 px-4 py-6 md:grid-cols-[220px_1fr]">
-        <nav aria-label={title} className="grid content-start gap-2 text-sm">
+      <div className="mx-auto grid h-full min-h-0 w-full max-w-5xl flex-1 grid-rows-[auto_minmax(0,1fr)] gap-3 px-4 py-3 md:grid-cols-[11rem_minmax(0,1fr)] md:grid-rows-[minmax(0,1fr)]">
+        <nav
+          aria-label={title}
+          className="flex flex-wrap gap-1 text-sm md:grid md:content-start md:gap-2 md:overflow-y-auto"
+        >
           {links.map((link) => (
-            <Link key={link.to} to={link.to} className="rounded-lg px-3 py-2 hover:bg-muted">
+            <Link
+              key={link.to}
+              to={link.to}
+              className="shrink-0 rounded-lg px-3 py-2 hover:bg-muted"
+            >
               {link.label}
             </Link>
           ))}
         </nav>
-        <main id="contenido">{children}</main>
+        <main id="contenido" className="flex min-h-0 flex-col overflow-y-auto">
+          {children}
+        </main>
       </div>
     </div>
   );

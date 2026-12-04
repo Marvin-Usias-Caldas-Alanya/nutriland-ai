@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   assistantCorsHeaders,
   handleAssistantRequest,
+  resolveAssistantTransport,
   type AssistantDatabase,
   type AssistantQuery,
 } from "@nutriland/shared";
@@ -64,6 +65,67 @@ const base = {
   env: (name: string) => (name === "GEMINI_API_KEY" ? "test-key" : undefined),
 };
 
+describe("preflight del navegador", () => {
+  it("responde 204 al origen público y conserva las cabeceras de Supabase", () => {
+    const preflight = resolveAssistantTransport({
+      method: "OPTIONS",
+      origin: "https://nutriland-ai.vercel.app",
+    });
+    expect(preflight.status).toBe(204);
+    expect(preflight.body).toBeNull();
+    expect(preflight.headers["access-control-allow-origin"]).toBe(
+      "https://nutriland-ai.vercel.app",
+    );
+    expect(preflight.headers["access-control-allow-headers"]).toContain("authorization");
+    expect(preflight.headers["access-control-allow-headers"]).toContain("apikey");
+    expect(preflight.headers["access-control-allow-headers"]).toContain("content-type");
+    expect(JSON.stringify(preflight.headers)).not.toContain("*");
+    for (const origin of ["http://localhost:5173", "http://127.0.0.1:5173"]) {
+      expect(resolveAssistantTransport({ method: "OPTIONS", origin }).status).toBe(204);
+    }
+  });
+
+  it("rechaza un origen desconocido y aplica CORS también al error y al éxito", () => {
+    const rejected = resolveAssistantTransport({
+      method: "OPTIONS",
+      origin: "https://otro.example",
+    });
+    expect(rejected.status).toBe(403);
+    expect(rejected.body).toContain("origin_not_allowed");
+    expect(rejected.headers["access-control-allow-origin"]).toBeUndefined();
+    const success = resolveAssistantTransport({
+      method: "POST",
+      origin: "https://nutriland-ai.vercel.app",
+      outcomeStatus: 200,
+      outcomeBody: { text: "respuesta" },
+    });
+    const failure = resolveAssistantTransport({
+      method: "POST",
+      origin: "https://nutriland-ai.vercel.app",
+      outcomeStatus: 403,
+      outcomeBody: { error: "ai_limited_to_controlled_accounts" },
+    });
+    expect(success.status).toBe(200);
+    expect(failure.status).toBe(403);
+    expect(success.headers["access-control-allow-origin"]).toBe("https://nutriland-ai.vercel.app");
+    expect(failure.headers["access-control-allow-origin"]).toBe("https://nutriland-ai.vercel.app");
+    expect(success.headers["content-type"]).toBe("application/json");
+  });
+
+  it("el manejador interno sigue rechazando OPTIONS si no hay preflight", async () => {
+    expect(
+      (
+        await handleAssistantRequest({
+          ...base,
+          method: "OPTIONS",
+          bodyText: null,
+          clients: null,
+        })
+      ).status,
+    ).toBe(405);
+  });
+});
+
 describe("orígenes del asistente", () => {
   it("autoriza el sitio público y rechaza el resto", () => {
     const allowed = assistantCorsHeaders("https://nutriland-ai.vercel.app", undefined);
@@ -78,6 +140,43 @@ describe("orígenes del asistente", () => {
       ],
     ).toBe("https://preview.example");
     expect(assistantCorsHeaders("https://otro.example", "*")).toBeNull();
+  });
+});
+
+describe("acceso de clientes autenticados", () => {
+  it("mantiene la lista por defecto y abre el modo explícito sin llamar al modelo", async () => {
+    const external = database({ user: { id: "user-1", email: "ana@tienda.pe" } });
+    expect(
+      (
+        await handleAssistantRequest({
+          ...base,
+          bodyText: "{}",
+          clients: { user: external, service: external },
+        })
+      ).status,
+    ).toBe(403);
+    const opened = await handleAssistantRequest({
+      ...base,
+      env: (name: string) => (name === "AI_ACCESS_MODE" ? "authenticated_customer" : undefined),
+      bodyText: "{}",
+      clients: { user: external, service: external },
+    });
+    expect(opened.status).toBe(400);
+    const blank = database({ user: { id: "user-1", email: " " } });
+    expect(
+      (
+        await handleAssistantRequest({
+          ...base,
+          env: (name: string) => (name === "AI_ACCESS_MODE" ? "authenticated_customer" : undefined),
+          bodyText: JSON.stringify({
+            conversationId: "c1",
+            assistant: "commercial",
+            message: "hola",
+          }),
+          clients: { user: blank, service: blank },
+        })
+      ).status,
+    ).toBe(403);
   });
 });
 

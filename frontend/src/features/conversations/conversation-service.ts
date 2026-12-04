@@ -6,6 +6,7 @@ export type ConversationRow = {
   id: string;
   status: string;
   created_at: string;
+  title: string;
 };
 
 export type MessageRow = {
@@ -21,6 +22,7 @@ export type ProductCard = {
   slug?: string;
   image_url?: string;
   effective_price?: number | string;
+  regular_price?: number | string;
   availability_status?: string;
 };
 
@@ -44,6 +46,23 @@ export function getConversationClient() {
   return getCommerceClient();
 }
 
+export function conversationTitle(body: string | undefined): string {
+  const clean = (body ?? "").replace(/\s+/g, " ").trim();
+  if (clean.length === 0) return "Conversación sin mensajes";
+  return clean.length > 72 ? `${clean.slice(0, 69)}…` : clean;
+}
+
+export function assistantFailureMessage(error: unknown): string {
+  const status = invokeStatus(error);
+  if (status === 403) {
+    return "Tu cuenta no está habilitada para el asistente en esta intervención. Puedes solicitar atención humana.";
+  }
+  if (status === 429) {
+    return "Espera un momento antes de enviar otro mensaje.";
+  }
+  return "El asistente no está disponible. Puedes solicitar atención humana.";
+}
+
 export async function listOwnConversations(): Promise<ConversationRow[]> {
   const client = requiredClient();
   const { data, error } = await client
@@ -52,7 +71,28 @@ export async function listOwnConversations(): Promise<ConversationRow[]> {
     .order("created_at", { ascending: false })
     .limit(20);
   if (error) throw error;
-  return data ?? [];
+  const conversations = (data ?? []) as Array<Omit<ConversationRow, "title">>;
+  const { data: previews, error: previewError } = await client
+    .from("messages")
+    .select("conversation_id, author_kind, body, created_at")
+    .order("created_at", { ascending: true })
+    .limit(200);
+  if (previewError) throw previewError;
+  const firstCustomerMessage = new Map<string, string>();
+  for (const message of (previews ?? []) as Array<{
+    conversation_id?: string;
+    author_kind?: string;
+    body?: string;
+  }>) {
+    if (message.author_kind !== "customer" || !message.conversation_id) continue;
+    if (!firstCustomerMessage.has(message.conversation_id)) {
+      firstCustomerMessage.set(message.conversation_id, message.body ?? "");
+    }
+  }
+  return conversations.map((conversation) => ({
+    ...conversation,
+    title: conversationTitle(firstCustomerMessage.get(conversation.id)),
+  }));
 }
 
 export async function openConversation(): Promise<string> {
@@ -100,9 +140,7 @@ export async function sendCustomerMessage(
   const { data, error } = await client.functions.invoke("assistant", {
     body: { conversationId, assistant: "commercial", message: body },
   });
-  if (error) {
-    throw new Error("El asistente no está disponible. Puedes solicitar atención humana.");
-  }
+  if (error) throw new Error(assistantFailureMessage(error));
   return data as AssistantReply;
 }
 
@@ -191,6 +229,17 @@ export async function decideSuggestion(
     })
     .eq("id", id);
   if (error) throw error;
+}
+
+function invokeStatus(error: unknown): number | null {
+  if (!error || typeof error !== "object" || !("context" in error)) return null;
+  const context = (error as { context?: unknown }).context;
+  if (typeof Response !== "undefined" && context instanceof Response) return context.status;
+  if (context && typeof context === "object" && "status" in context) {
+    const status = (context as { status?: unknown }).status;
+    return typeof status === "number" ? status : null;
+  }
+  return null;
 }
 
 function requiredClient() {
