@@ -15,6 +15,37 @@ import {
 } from "./runtime.ts";
 import type { AiAssistantCode, AiToolName } from "./tools.ts";
 
+export const ASSISTANT_PUBLIC_ORIGINS = [
+  "https://nutriland-ai.vercel.app",
+  "http://localhost:5173",
+  "http://127.0.0.1:5173",
+] as const;
+
+const ASSISTANT_CORS_HEADERS =
+  "authorization, apikey, content-type, x-client-info, x-supabase-api-version";
+
+export function assistantCorsHeaders(
+  origin: string | null,
+  extraOrigins: string | undefined,
+): Record<string, string> | null {
+  if (!origin) return {};
+  const allowed = new Set<string>([
+    ...ASSISTANT_PUBLIC_ORIGINS,
+    ...(extraOrigins ?? "")
+      .split(",")
+      .map((item) => item.trim())
+      .filter((item) => item.length > 0 && item !== "*"),
+  ]);
+  if (!allowed.has(origin)) return null;
+  return {
+    "access-control-allow-origin": origin,
+    "access-control-allow-methods": "POST, OPTIONS",
+    "access-control-allow-headers": ASSISTANT_CORS_HEADERS,
+    "access-control-max-age": "600",
+    vary: "Origin",
+  };
+}
+
 type GeminiPart = {
   text?: string;
   thought?: boolean;

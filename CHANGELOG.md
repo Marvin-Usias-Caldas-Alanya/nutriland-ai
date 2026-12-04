@@ -2,6 +2,15 @@
 
 El formato se inspira en Keep a Changelog. La aplicación publicada es la etiqueta `v1.0.1`, commit `825b56c2c1883320740abafaa6ab937d657f0e69`. La etiqueta `v1.0.0` permanece en `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`.
 
+## [Sin publicar] — diagnóstico del asistente — 2026-12-04
+
+La rama `fix/v1.0.2-chatbot-cors` no está fusionada, no mueve `v1.0.1` y no está desplegada.
+
+### Corregido en la rama
+
+- La función `assistant` responde al preflight `OPTIONS` del navegador con el origen público permitido. En producción, la versión 16 respondió 405 y el `POST` no se envió.
+- Si la invocación falla, el cliente ve «El asistente no está disponible. Puedes solicitar atención humana.»
+
 ## [1.0.1] — 2026-12-03
 
 Publicada en https://nutriland-ai.vercel.app/. El Quality Gate de `main` sobre `825b56c` quedó OK el 2026-12-03T23:27:53Z.

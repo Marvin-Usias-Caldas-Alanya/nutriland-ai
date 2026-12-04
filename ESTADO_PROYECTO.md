@@ -161,3 +161,9 @@ Supabase sigue en `kcqnainnntrnmyoqvyna`, con 28 migraciones coincidentes y sin 
 El Quality Gate de ese análisis de `main` está OK. Cobertura global 83.8 %, cobertura nueva 95.6 %, duplicidad global y nueva 0.0 %, fiabilidad, seguridad y mantenibilidad A, 0 bugs, 0 vulnerabilidades, 117 code smells, 0 security hotspots, deuda 607 min y 6210 líneas. Vitest de la corrección se conserva aparte: 112 pruebas, 0 fallos, líneas 93.10 %, sentencias 87.29 %, ramas 72.83 % y funciones 91.66 %.
 
 GitHub Actions [47227398147](https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai/actions/runs/47227398147) terminó en éxito. Playwright aprobó. El workflow no define credenciales E2E, así que las 3 pruebas que las exigen se omiten y corren las 5 públicas. La etiqueta anotada `v1.0.1` apunta a `825b56c`.
+
+## Diagnóstico del asistente — 2026-12-04
+
+Producción sigue en `v1.0.1`. `assistant` versión 16 recibió, a las 2026-12-04T00:45:23Z, un `OPTIONS` desde Chrome y respondió HTTP 405. No hubo `POST` posterior ni una reserva en `private.ai_call_log` durante esa hora. La conversación nueva quedó `AI_ACTIVE`, con un mensaje de cliente, cero mensajes del asistente, cero herramientas y cero handoffs. La cuenta no es fixture. La llamada fixture anterior, hecha con Node a las 23:19:45Z, sí respondió HTTP 200.
+
+La pantalla solo muestra el texto devuelto cuando hay handoff. Un fallo de invocación devolvía un texto local y la página lo descartaba. La rama `fix/v1.0.2-chatbot-cors` corrige el preflight y muestra el fallo. No está desplegada. `main` y `v1.0.1` no se movieron.

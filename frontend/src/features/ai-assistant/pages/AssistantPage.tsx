@@ -80,13 +80,17 @@ export function AssistantPage() {
       setDraft("");
       setCards(reply.products);
       setPending(reply.pendingAction);
-      if (reply.handoff) setNotice(reply.text);
-      await queryClient.invalidateQueries({ queryKey: ["messages", activeId] });
-      await queryClient.invalidateQueries({ queryKey: ["own-conversations"] });
+      if (reply.blockedAutonomous) {
+        setNotice(
+          "Esta conversación la atiende una persona. El asistente no responde hasta que el equipo la devuelva.",
+        );
+      } else if (reply.handoff) setNotice(reply.text);
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "No se pudo enviar el mensaje.");
     } finally {
       setBusy(false);
+      await queryClient.invalidateQueries({ queryKey: ["messages", activeId] });
+      await queryClient.invalidateQueries({ queryKey: ["own-conversations"] });
     }
   }
 

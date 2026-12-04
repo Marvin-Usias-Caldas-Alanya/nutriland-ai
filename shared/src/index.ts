@@ -52,7 +52,11 @@ export {
   ProviderUnavailableError,
   UNKNOWN_AVAILABILITY_NOTICE,
 } from "./ai/orchestrator.ts";
-export { handleAssistantRequest } from "./ai/http.ts";
+export {
+  assistantCorsHeaders,
+  ASSISTANT_PUBLIC_ORIGINS,
+  handleAssistantRequest,
+} from "./ai/http.ts";
 export type { AssistantDatabase, AssistantQuery } from "./ai/http.ts";
 export {
   assembleAssistantReply,

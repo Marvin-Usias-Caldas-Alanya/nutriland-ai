@@ -101,16 +101,7 @@ export async function sendCustomerMessage(
     body: { conversationId, assistant: "commercial", message: body },
   });
   if (error) {
-    return {
-      text: "El asistente no está disponible. Puedes solicitar atención humana.",
-      handoff: null,
-      providerCalls: 0,
-      blockedAutonomous: false,
-      medical: false,
-      model: null,
-      products: [],
-      pendingAction: null,
-    };
+    throw new Error("El asistente no está disponible. Puedes solicitar atención humana.");
   }
   return data as AssistantReply;
 }

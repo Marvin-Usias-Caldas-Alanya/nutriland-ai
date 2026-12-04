@@ -71,6 +71,7 @@ const harness = vi.hoisted(() => {
     emptyCart: false,
     openCart: false,
     failSearch: false,
+    assistantDown: false,
   };
 
   function row(table: string) {
@@ -300,24 +301,26 @@ const harness = vi.hoisted(() => {
     },
     functions: {
       invoke: async () => ({
-        data: {
-          text: "Encontré creatina de 300 g a 89 PEN.",
-          products: [
-            {
-              name: "Creatina",
-              slug: "creatina",
-              effective_price: 89,
-              availability_status: "unknown",
+        data: mode.assistantDown
+          ? null
+          : {
+              text: "Encontré creatina de 300 g a 89 PEN.",
+              products: [
+                {
+                  name: "Creatina",
+                  slug: "creatina",
+                  effective_price: 89,
+                  availability_status: "unknown",
+                },
+              ],
+              pendingAction: { pendingId: USER_ID, name: "Creatina", quantity: 1, pricePen: 89 },
+              handoff: null,
+              providerCalls: 0,
+              blockedAutonomous: false,
+              medical: false,
+              model: null,
             },
-          ],
-          pendingAction: { pendingId: USER_ID, name: "Creatina", quantity: 1, pricePen: 89 },
-          handoff: null,
-          providerCalls: 0,
-          blockedAutonomous: false,
-          medical: false,
-          model: null,
-        },
-        error: null,
+        error: mode.assistantDown ? { message: "method_not_allowed" } : null,
       }),
     },
     channel: () => {
@@ -359,6 +362,7 @@ beforeEach(() => {
   harness.mode.emptyCart = false;
   harness.mode.openCart = false;
   harness.mode.failSearch = false;
+  harness.mode.assistantDown = false;
   if (!URL.createObjectURL) URL.createObjectURL = () => "blob:test";
   if (!URL.revokeObjectURL) URL.revokeObjectURL = () => undefined;
   Object.defineProperty(navigator, "clipboard", {
@@ -657,6 +661,17 @@ describe("pantallas", () => {
     await user.click(screen.getByRole("button", { name: "Confirmar" }));
     await user.click(screen.getByRole("button", { name: "Quiero hablar con una persona" }));
     assistant.unmount();
+
+    harness.mode.assistantDown = true;
+    const failed = render(providers(<AssistantPage />));
+    await user.click(await screen.findByRole("button", { name: "Nueva conversación" }));
+    await user.type(screen.getByLabelText("Mensaje"), "busco proteina");
+    await user.click(screen.getByRole("button", { name: "Enviar" }));
+    expect(
+      await screen.findByText("El asistente no está disponible. Puedes solicitar atención humana."),
+    ).toBeInTheDocument();
+    failed.unmount();
+    harness.mode.assistantDown = false;
 
     const inbox = render(providers(<InboxPage />));
     await user.click(await screen.findByRole("button", { name: /QUEUED/ }));

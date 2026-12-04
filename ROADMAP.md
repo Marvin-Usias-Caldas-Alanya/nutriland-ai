@@ -50,4 +50,4 @@ Propuesta: la recolección se hace con el instrumento oficial. No forma parte de
 
 - Primer commit, remoto y ejecución real de GitHub Actions.
 - Análisis SonarQube cuando existan los secretos. El análisis de `v1.0.0` sobre `0bf604d` aprobó el Quality Gate el 2026-11-30. El de `v1.0.1` sobre `825b56c` lo aprobó el 2026-12-03.
-- Despliegue en Vercel y Supabase, sin hacerlo durante la fase 01. Vercel sirve `v1.0.1` en el commit `825b56c`. La migración `20261203180000` está aplicada. `assistant` está en la versión 16.
+- Despliegue en Vercel y Supabase, sin hacerlo durante la fase 01. Vercel sirve `v1.0.1` en el commit `825b56c`. La migración `20261203180000` está aplicada. `assistant` está en la versión 16. El 2026-12-04 el navegador recibió HTTP 405 en el preflight de `assistant`; la corrección está en `fix/v1.0.2-chatbot-cors` y no está desplegada.

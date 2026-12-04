@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 
 import {
+  assistantCorsHeaders,
   handleAssistantRequest,
   type AssistantDatabase,
   type AssistantQuery,
@@ -62,6 +63,23 @@ const base = {
   model: "gemini-3.5-flash-lite",
   env: (name: string) => (name === "GEMINI_API_KEY" ? "test-key" : undefined),
 };
+
+describe("orígenes del asistente", () => {
+  it("autoriza el sitio público y rechaza el resto", () => {
+    const allowed = assistantCorsHeaders("https://nutriland-ai.vercel.app", undefined);
+    expect(allowed?.["access-control-allow-origin"]).toBe("https://nutriland-ai.vercel.app");
+    expect(allowed?.["access-control-allow-methods"]).toBe("POST, OPTIONS");
+    expect(JSON.stringify(allowed)).not.toContain("*");
+    expect(assistantCorsHeaders("https://otro.example", undefined)).toBeNull();
+    expect(assistantCorsHeaders(null, undefined)).toEqual({});
+    expect(
+      assistantCorsHeaders("https://preview.example", "https://preview.example")?.[
+        "access-control-allow-origin"
+      ],
+    ).toBe("https://preview.example");
+    expect(assistantCorsHeaders("https://otro.example", "*")).toBeNull();
+  });
+});
 
 describe("solicitud del asistente", () => {
   it("rechaza método, sesión, configuración y cuerpo", async () => {
