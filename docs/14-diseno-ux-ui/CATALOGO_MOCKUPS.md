@@ -179,10 +179,10 @@ Cada SVG permanece editable en `mockups/`. El PNG de alta resolución, 2880 px d
 - **Objetivo:** Conversar, confirmar y pedir una persona
 - **Componentes:** Mensajes, confirmación y handoff
 - **Requisitos:** RF-011, RF-027
-- **Interacciones:** Historial, confirmación, solicitud y respuesta humana son estados de esta ruta Reconstrucción visual de la interfaz publicada. No es un diseño anterior al desarrollo.
+- **Interacciones:** Historial con título y fecha, burbujas, Markdown, compositor y solicitud humana. El PNG sigue siendo la reconstrucción anterior; el SVG es el del 2026-12-04.
 - **Archivo fuente:** `frontend/src/features/ai-assistant/pages/AssistantPage.tsx`
 - **Mockup editable:** [MK-012.svg](mockups/03-cliente/MK-012.svg)
-- **Estado:** Reconstrucción. Captura pendiente. Detalle visual del 2026-12-03
+- **Estado:** SVG local del 2026-12-04. Captura autenticada pendiente. No está publicada.
 
 ## Autenticado
 
@@ -263,10 +263,10 @@ Cada SVG permanece editable en `mockups/`. El PNG de alta resolución, 2880 px d
 - **Objetivo:** Atender, usar copiloto y resolver
 - **Componentes:** Cola, conversación y copiloto
 - **Requisitos:** RF-012, RF-028
-- **Interacciones:** Cola, asignación, copiloto, resolución y devolución son estados de esta ruta Reconstrucción visual de la interfaz publicada. No es un diseño anterior al desarrollo.
+- **Interacciones:** Cola con estado legible, respuesta del empleado, resolución, devolución y copiloto privado. El PNG sigue siendo la reconstrucción anterior; el SVG es el del 2026-12-04.
 - **Archivo fuente:** `frontend/src/features/employee-inbox/pages/InboxPage.tsx`
 - **Mockup editable:** [MK-016.svg](mockups/04-empleado/MK-016.svg)
-- **Estado:** Reconstrucción. Captura pendiente. Detalle visual del 2026-12-03
+- **Estado:** SVG local del 2026-12-04. Captura autenticada pendiente. No está publicada.
 
 ## Administrador
 

@@ -1,15 +1,35 @@
 # Registro de cambios
 
-El formato se inspira en Keep a Changelog. La aplicación publicada y la etiqueta `v1.0.0` corresponden al commit `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`. Un commit posterior de documentación en `develop` no mueve esa etiqueta ni cambia el despliegue.
+El formato se inspira en Keep a Changelog. La aplicación publicada es la etiqueta `v1.0.1`, commit `825b56c2c1883320740abafaa6ab937d657f0e69`. La etiqueta `v1.0.0` permanece en `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`.
 
-## [Sin etiquetar] — preparación de 1.0.1 — 2026-12-03
+## [Sin publicar] — asistente y handoff v1.0.2 — 2026-12-04
 
-Esta versión no está publicada, no tiene etiqueta Git y no tiene análisis de SonarQube. La etiqueta `v1.0.0` no se mueve.
+La rama `fix/v1.0.2-chatbot-cors` no está fusionada, no mueve `v1.0.1` y no está desplegada. No se cambiaron secretos ni el límite de 40 llamadas por hora.
 
-### Corregido en local
+### Corregido en la rama
 
-- Las políticas de lectura del catálogo publicado dejan de llamar a `private.has_permission` para el rol anónimo. La migración `20261203180000_public_catalog_filters.sql` se aplicó el 2026-12-03 en el proyecto `kcqnainnntrnmyoqvyna`. El frontend público y `assistant` siguen en v1.0.0.
-- El orquestador añade un aviso determinista cuando una herramienta devuelve existencia `unknown`. `assistant` se redesplegó el 2026-12-03 como versión 16. El frontend público sigue en v1.0.0.
+- La función `assistant` responde al preflight `OPTIONS` del navegador. En producción, la versión 16 respondió 405 y el `POST` no se envió.
+- Un fallo de invocación queda visible. Un 403 explica que la cuenta no está habilitada para la intervención.
+- El modo `authenticated_customer` existe en el código y permanece apagado. El valor por defecto sigue siendo la lista de cuentas controladas.
+- La pantalla del cliente y la bandeja muestran historial, estados, Markdown seguro y el handoff sin anunciar un tiempo de espera.
+- El marco de la aplicación usa la altura visible. El compositor y el botón de atención humana quedan dentro de la pantalla en escritorio, laptop y teléfono.
+
+### Verificado en local el 2026-12-04
+
+- `npm run check` terminó con código 0: formato, tipos, ESLint, 121 pruebas unitarias y compilación.
+- Cobertura de Vitest, en una corrida aparte: 15 archivos, 121 pruebas, 0 fallos. Sentencias 87.13 % (1740/1997), ramas 73.03 % (1211/1658), funciones 91.32 % (516/565), líneas 92.94 % (1607/1729).
+- Playwright `tests/e2e/home.spec.ts`: 7 pruebas aprobadas. `handoff.spec.ts` no se ejecutó porque escribe conversaciones.
+- Lectura con la cuenta fixture en `127.0.0.1:5173`, sin enviar mensajes ni asumir conversaciones. Las imágenes están en `docs/14-diseno-ux-ui/capturas-implementacion/v102-local/`.
+- No se hizo el recorrido de dos sesiones en producción ni se llamó a Gemini desde esta corrección.
+
+## [1.0.1] — 2026-12-03
+
+Publicada en https://nutriland-ai.vercel.app/. El Quality Gate de `main` sobre `825b56c` quedó OK el 2026-12-03T23:27:53Z.
+
+### Corregido
+
+- Las políticas de lectura del catálogo publicado dejan de llamar a `private.has_permission` para el rol anónimo. La migración `20261203180000_public_catalog_filters.sql` está aplicada en `kcqnainnntrnmyoqvyna`.
+- El orquestador añade un aviso determinista cuando una herramienta devuelve existencia `unknown`. `assistant` está redesplegada como versión 16.
 - El recorrido de rutas de la prueba unitaria queda aislado por pantalla. En Node.js 24.15.0 la ruta `/admin/productos` resolvió sola en 760 ms y el bucle único superaba el segundo de espera.
 
 ### Documentado

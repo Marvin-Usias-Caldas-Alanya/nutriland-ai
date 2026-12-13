@@ -170,6 +170,20 @@ No afirma que una herramienta haya desarrollado sola la aplicación. No hay porc
 - **Riesgo:** Afirmar stock inexistente
 - **Limitación:** Si el modelo ya dice que la existencia no está confirmada, el servidor no repite la frase preparada. La consulta del 2026-12-03 siguió esa regla
 - **Evidencia:** EV-015, EV-037, EV-043, EV-044
+
+## Cierre de v1.0.1
+
+- **Herramienta:** GitHub, Vercel y SonarQube Cloud
+- **Finalidad:** Congelar la versión evaluable
+- **Entrada:** Fusión manual del Pull Request #3
+- **Procesamiento:** Verificación del commit desplegado y de la calidad de `main`
+- **Salida:** Etiqueta `v1.0.1`
+- **Intervención humana:** El investigador fusionó y autorizó la etiqueta
+- **Verificación:** Catálogo público, Actions 47227398147 y Quality Gate OK
+- **Riesgo:** Tomar la cobertura nueva como cobertura global
+- **Limitación:** La cobertura global de `825b56c` es 83.8 %. La nueva es 95.6 %
+- **Evidencia:** EV-046
+- **Control:** `v1.0.0` permanece en `0bf604d`
 - **Control:** `discloseUnknownAvailability` añade el aviso si el resultado trae `unknown` y el texto no lo dice
 
 ## Auditoría y corrección posterior
@@ -184,3 +198,16 @@ No afirma que una herramienta haya desarrollado sola la aplicación. No hay porc
 - **Riesgo:** Presentar la corrección local como publicada
 - **Limitación:** Los informes de auditoría están fuera de Git
 - **Evidencia:** EV-033, EV-035
+
+## Preflight del navegador
+
+- **Herramienta:** Navegador y función `assistant`
+- **Finalidad:** Llegar a Gemini desde la aplicación publicada
+- **Entrada:** OPTIONS cross-origin con Authorization, apikey y content-type
+- **Procesamiento:** La versión 16 respondió 405 antes del POST
+- **Salida:** Mensaje del cliente persistido y ninguna respuesta
+- **Intervención humana:** El investigador autoriza el redespliegue por separado
+- **Verificación:** Logs del 2026-12-04 y pruebas locales de CP-022
+- **Riesgo:** Abrir el modelo a cualquier cuenta o subir la cuota
+- **Limitación:** `AI_ACCESS_MODE` no se configuró en el proyecto remoto. El límite horario sigue en 40
+- **Evidencia:** EV-047

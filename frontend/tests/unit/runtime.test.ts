@@ -23,6 +23,9 @@ describe("lógica del asistente independiente del entorno", () => {
     expect(modelAccessAllowed("cliente@nutriland.invalid", "")).toBe(true);
     expect(modelAccessAllowed("Ana@Tienda.pe", "ana@tienda.pe")).toBe(true);
     expect(modelAccessAllowed("ana@tienda.pe", "")).toBe(false);
+    expect(modelAccessAllowed("ana@tienda.pe", "", "authenticated_customer")).toBe(true);
+    expect(modelAccessAllowed("  ", "", "authenticated_customer")).toBe(false);
+    expect(modelAccessAllowed("ana@tienda.pe", "", "otro")).toBe(false);
   });
 
   it("valida el cuerpo y el límite de mensajes", () => {

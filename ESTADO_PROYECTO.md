@@ -144,6 +144,34 @@ Estas cifras son de esta computadora. No sustituyen las del 2026-11-30 ni un an�
 - `npm run check` terminó con código 0. Vitest: 14 archivos, 112 pruebas, 0 fallos. Líneas 93.1 % (1444/1551), sentencias 87.29 % (1553/1779), ramas 72.83 % (1051/1443), funciones 91.66 % (473/516).
 - `npm run build` terminó con código 0. Índice 241.98 kB, gzip 74.68 kB. Supabase 217.49 kB, gzip 56.22 kB.
 - Playwright de extremo a extremo no se ejecutó. La configuración carga credenciales de prueba y `handoff.spec.ts` escribe conversaciones. Las cinco pruebas públicas quedan pendientes de una corrida que no arrastre esas credenciales.
-- La migración `20261203180000_public_catalog_filters.sql` se aplicó el 2026-12-03 en `nutriland-ai` (`kcqnainnntrnmyoqvyna`), producción. `db push --skip-vault` informó una migración aplicada. El historial quedó en 28 versiones locales y 28 remotas, todas coincidentes. `assistant` se redesplegó el 2026-12-03 con `node scripts/deploy-assistant.mjs`: versión 16, estado ACTIVE, en el mismo proyecto. Una consulta fixture devolvió HTTP 200, modelo `gemini-3.5-flash-lite`, `providerCalls` 2 y `search_products`. El evento `ai_response_generated` quedó con `data_origin` `test`. No se creó la etiqueta `v1.0.1`. `main` sigue en `0bf604d`.
+- La migración `20261203180000_public_catalog_filters.sql` se aplicó el 2026-12-03 en `nutriland-ai` (`kcqnainnntrnmyoqvyna`), producción. `assistant` se redesplegó ese día como versión 16.
 - 16 diagramas Mermaid parsearon con Mermaid 11. No se exportó SVG de esos diagramas.
 - Los 29 mockups tienen SVG y PNG. No se añadieron capturas autenticadas.
+
+## Cierre publicado de v1.0.1
+
+El Pull Request #3 se fusionó el 2026-12-03T23:26:50Z. El commit de fusión es `825b56c2c1883320740abafaa6ab937d657f0e69`. Su segundo padre es `e847840` y el árbol no difiere de ese commit. `origin/main` quedó en ese SHA. La etiqueta `v1.0.0` sigue en `0bf604d`.
+
+Vercel informó `Deployment has completed` sobre `825b56c` a las 23:27:29Z. https://nutriland-ai.vercel.app/ respondió HTTP 200, con HSTS y `Last-Modified` 23:28:03Z. El paquete público contiene el texto de la corrección de filtros. El panel de Vercel pidió autenticación, así que la palabra Ready no se leyó en pantalla.
+
+En el catálogo público se vieron 237 productos, 11 categorías y 34 marcas. Proteínas devolvió 86, Cbum 8, la combinación con la búsqueda «chocolate» devolvió 1 y el restablecimiento volvió a 237. El detalle mostró fotografía, S/ 12.00, precio regular S/ 14.00 y «Existencia no registrada». `/admin` redirigió a `/iniciar-sesion`. El tema oscuro y el ancho de 390 px se comprobaron. No hubo 401 en categorías ni marcas.
+
+Supabase sigue en `kcqnainnntrnmyoqvyna`, con 28 migraciones coincidentes y sin pendientes. `assistant` sigue en la versión 16, ACTIVE y con JWT. No se hizo otra llamada a Gemini.
+
+El Quality Gate de ese análisis de `main` está OK. Cobertura global 83.8 %, cobertura nueva 95.6 %, duplicidad global y nueva 0.0 %, fiabilidad, seguridad y mantenibilidad A, 0 bugs, 0 vulnerabilidades, 117 code smells, 0 security hotspots, deuda 607 min y 6210 líneas. Vitest de la corrección se conserva aparte: 112 pruebas, 0 fallos, líneas 93.10 %, sentencias 87.29 %, ramas 72.83 % y funciones 91.66 %.
+
+GitHub Actions [47227398147](https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai/actions/runs/47227398147) terminó en éxito. Playwright aprobó. El workflow no define credenciales E2E, así que las 3 pruebas que las exigen se omiten y corren las 5 públicas. La etiqueta anotada `v1.0.1` apunta a `825b56c`.
+
+## Diagnóstico del asistente — 2026-12-04
+
+Producción sigue en `v1.0.1`. `assistant` versión 16 recibió, a las 2026-12-04T00:45:23Z, un `OPTIONS` desde Chrome y respondió HTTP 405. No hubo `POST` posterior ni una reserva en `private.ai_call_log` durante esa hora. La conversación nueva quedó `AI_ACTIVE`, con un mensaje de cliente, cero mensajes del asistente, cero herramientas y cero handoffs. La cuenta no es fixture. La llamada fixture anterior, hecha con Node a las 23:19:45Z, sí respondió HTTP 200.
+
+La pantalla solo muestra el texto devuelto cuando hay handoff. Un fallo de invocación devolvía un texto local y la página lo descartaba. La rama `fix/v1.0.2-chatbot-cors` corrige el preflight y muestra el fallo. No está desplegada. `main` y `v1.0.1` no se movieron.
+
+## Corrección local v1.0.2 — 2026-12-04
+
+La causa del silencio en el navegador es el preflight. `assistant` versión 16 respondió HTTP 405 a `OPTIONS` desde `https://nutriland-ai.vercel.app`, sin cabeceras CORS, y Chrome no envió el `POST`. La llamada fixture de Node no pasa por ese preflight. En la rama, `OPTIONS` de un origen permitido responde 204 y un origen desconocido responde 403 sin reflejar el origen. El `POST` sigue exigiendo JWT. El modo `authenticated_customer` está en el código y no se activó en el secreto remoto. El límite horario sigue en 40.
+
+`npm run check` terminó con código 0. Vitest en la corrida de cobertura: 15 archivos, 121 pruebas, 0 fallos. Sentencias 87.13 % (1740/1997), ramas 73.03 % (1211/1658), funciones 91.32 % (516/565), líneas 92.94 % (1607/1729). La corrida anterior de la corrección de filtros tenía 112 pruebas y líneas 93.10 % (1444/1551). El porcentaje de líneas baja porque el denominador creció con la interfaz; las líneas cubiertas suben de 1444 a 1607. No se excluyeron archivos ni se borraron pruebas.
+
+Playwright ejecutó `tests/e2e/home.spec.ts`: 7 aprobadas. `handoff.spec.ts` no se ejecutó. Una lectura local con la cuenta fixture abrió `/cliente/asistente` y `/equipo/bandeja` sin enviar mensajes, sin crear conversaciones y sin asumir la cola. Las capturas están en `docs/14-diseno-ux-ui/capturas-implementacion/v102-local/`. El recorrido de dos sesiones en producción no se hizo. No hubo llamada a Gemini ni cambio de secretos.

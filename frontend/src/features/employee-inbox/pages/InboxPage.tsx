@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 
+import { Button } from "@/components/ui/button.tsx";
+import { AssistantMarkdown } from "@/features/ai-assistant/assistant-markdown.tsx";
+import {
+  conversationStatus,
+  formatMessageTime,
+  messageAuthor,
+} from "@/features/ai-assistant/assistant-status.ts";
 import {
   askCopilot,
   claimConversation,
@@ -26,6 +33,7 @@ export function InboxPage() {
   const [activeId, setActiveId] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [notice, setNotice] = useState("");
+  const [busy, setBusy] = useState(false);
   const queue = useQuery({
     queryKey: ["attention-queue"],
     queryFn: listQueue,
@@ -35,6 +43,7 @@ export function InboxPage() {
     queryKey: ["staff-messages", activeId],
     queryFn: () => listMessages(activeId ?? ""),
     enabled: Boolean(activeId),
+    refetchInterval: 4000,
   });
   const suggestions = useQuery({
     queryKey: ["copilot", activeId],
@@ -50,6 +59,9 @@ export function InboxPage() {
       return data ?? [];
     },
   });
+  const active = ((queue.data ?? []) as QueueItem[]).find(
+    (item) => item.conversationId === activeId,
+  );
 
   async function refresh() {
     await queryClient.invalidateQueries({ queryKey: ["attention-queue"] });
@@ -57,99 +69,154 @@ export function InboxPage() {
     await queryClient.invalidateQueries({ queryKey: ["copilot", activeId] });
   }
 
+  async function run(action: () => Promise<unknown>) {
+    if (!activeId || busy) return;
+    setBusy(true);
+    setNotice("");
+    try {
+      await action();
+      await refresh();
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "No se pudo completar la acción.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
-    <section className="grid gap-4 xl:grid-cols-[18rem_1fr_18rem]">
-      <div>
+    <section className="grid min-h-0 flex-1 gap-3 lg:grid-cols-[15rem_minmax(0,1fr)_15rem] lg:grid-rows-[minmax(0,1fr)] lg:overflow-hidden">
+      <div className="min-h-0 overflow-y-auto rounded-xl border border-border bg-card p-3">
         <h1 className="text-2xl font-semibold">Bandeja</h1>
         <p className="text-sm text-muted-foreground">
-          La cola muestra el motivo y el estado, sin datos personales innecesarios.
+          La cola muestra el motivo y el estado. No hay un tiempo de espera confirmado.
         </p>
-        {(queue.data ?? []).map((item: QueueItem) => (
-          <button
-            className="mt-2 block w-full rounded-lg border border-border p-3 text-left text-sm"
-            key={item.conversationId}
-            onClick={() => setActiveId(item.conversationId)}
-            type="button"
-          >
-            <strong>{item.status}</strong>
-            <span> · {item.category}</span>
-            <p>{item.reason}</p>
-          </button>
-        ))}
+        {((queue.data ?? []) as QueueItem[]).map((item) => {
+          const selected = item.conversationId === activeId;
+          return (
+            <button
+              aria-current={selected ? "true" : undefined}
+              className={`mt-2 block w-full rounded-lg border p-3 text-left text-sm ${selected ? "border-primary bg-primary/10" : "border-border"}`}
+              key={item.conversationId}
+              onClick={() => setActiveId(item.conversationId)}
+              type="button"
+            >
+              <StatusText status={item.status} />
+              <span className="mt-1 block text-xs text-muted-foreground">
+                {formatMessageTime(item.requestedAt)} · {categoryLabel(item.category)}
+              </span>
+              <p>{item.reason}</p>
+            </button>
+          );
+        })}
         {queue.data?.length === 0 ? <p>No hay conversaciones en cola.</p> : null}
       </div>
-      <div className="grid content-start gap-3">
-        {(messages.data ?? []).map((message) => (
-          <article className="rounded-lg border border-border p-3" key={message.id}>
-            <p className="text-xs text-muted-foreground">{message.author_kind}</p>
-            <p>{message.body}</p>
-          </article>
-        ))}
+      <div className="flex min-h-0 flex-col gap-3">
+        {active ? <StatusText status={active.status} /> : <p>Elige una solicitud de la cola.</p>}
+        <div
+          aria-live="polite"
+          className="min-h-0 flex-1 space-y-2 overflow-y-auto rounded-xl border border-border p-3"
+        >
+          {(messages.data ?? []).map((message) => (
+            <article
+              className={`w-fit max-w-[85%] rounded-2xl px-3 py-2 ${
+                message.author_kind === "employee"
+                  ? "ml-auto bg-primary text-primary-foreground"
+                  : message.author_kind === "customer"
+                    ? "bg-muted"
+                    : "border border-border bg-card"
+              }`}
+              key={message.id}
+            >
+              <p className="text-xs opacity-80">
+                {messageAuthor(message.author_kind)}
+                {message.visibility === "staff_only" ? " · solo equipo" : ""}
+                {formatMessageTime(message.created_at)
+                  ? ` · ${formatMessageTime(message.created_at)}`
+                  : ""}
+              </p>
+              <AssistantMarkdown text={message.body} />
+            </article>
+          ))}
+        </div>
+        <label className="sr-only" htmlFor="staff-reply">
+          Respuesta
+        </label>
         <textarea
-          className="min-h-24 rounded-lg border border-border bg-background p-3"
+          className="max-h-40 min-h-20 rounded-lg border border-border bg-background p-3"
+          id="staff-reply"
           onChange={(event) => setDraft(event.target.value)}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && !event.shiftKey) {
+              event.preventDefault();
+              if (activeId && draft.trim())
+                void run(() => sendStaffMessage(activeId, draft).then(() => setDraft("")));
+            }
+          }}
+          placeholder="Escribe la respuesta para el cliente"
           value={draft}
         />
         <div className="flex flex-wrap gap-2">
-          <button
-            className="rounded-lg border border-border px-3 py-2 text-sm"
-            disabled={!activeId}
-            onClick={() => activeId && void claimConversation(activeId).then(refresh)}
+          <Button
+            disabled={!activeId || busy}
+            onClick={() => activeId && void run(() => claimConversation(activeId))}
             type="button"
+            variant="outline"
           >
             Tomar conversación
-          </button>
-          <button
-            className="rounded-lg bg-primary px-3 py-2 text-sm text-primary-foreground"
-            disabled={!activeId}
-            onClick={() => activeId && void sendStaffMessage(activeId, draft).then(refresh)}
+          </Button>
+          <Button
+            disabled={!activeId || busy || draft.trim().length === 0}
+            onClick={() =>
+              activeId && void run(() => sendStaffMessage(activeId, draft).then(() => setDraft("")))
+            }
             type="button"
           >
             Enviar respuesta
-          </button>
-          <button
-            className="rounded-lg border border-border px-3 py-2 text-sm"
-            disabled={!activeId}
-            onClick={() => activeId && void resolveConversation(activeId).then(refresh)}
+          </Button>
+          <Button
+            disabled={!activeId || busy}
+            onClick={() => activeId && void run(() => resolveConversation(activeId))}
             type="button"
+            variant="outline"
           >
             Resolver
-          </button>
-          <button
-            className="rounded-lg border border-border px-3 py-2 text-sm"
-            disabled={!activeId}
-            onClick={() => activeId && void resumeAi(activeId).then(refresh)}
+          </Button>
+          <Button
+            disabled={!activeId || busy}
+            onClick={() => activeId && void run(() => resumeAi(activeId))}
             type="button"
+            variant="outline"
           >
             Devolver a la IA
-          </button>
+          </Button>
         </div>
         {notice ? <p role="status">{notice}</p> : null}
       </div>
-      <aside className="grid content-start gap-2">
+      <aside className="grid content-start gap-2 rounded-xl border border-border bg-card p-3">
         <h2 className="font-medium">Copiloto privado</h2>
-        <button
-          className="rounded-lg border border-border px-3 py-2 text-sm"
-          disabled={!activeId}
+        <p className="text-sm text-muted-foreground">
+          La sugerencia solo la ve el equipo. El cliente no la recibe hasta que la envíes.
+        </p>
+        <Button
+          disabled={!activeId || busy}
           onClick={() => {
             if (!activeId) return;
-            void askCopilot(
-              activeId,
-              "Resume la conversación y propone una respuesta sin inventar precios ni existencias.",
-            )
-              .then(refresh)
-              .catch((error: unknown) =>
-                setNotice(error instanceof Error ? error.message : "Sin sugerencia."),
-              );
+            void run(() =>
+              askCopilot(
+                activeId,
+                "Resume la conversación y propone una respuesta sin inventar precios ni existencias.",
+              ),
+            );
           }}
           type="button"
+          variant="outline"
         >
           Pedir sugerencia
-        </button>
+        </Button>
         {(suggestions.data ?? []).map((suggestion) => (
           <article className="rounded-lg border border-border p-3 text-sm" key={suggestion.id}>
             <p>{suggestion.suggestion}</p>
-            <p className="text-xs">{suggestion.decision}</p>
+            <p className="text-xs text-muted-foreground">{suggestion.decision}</p>
             <button
               className="mr-2 underline"
               onClick={() => {
@@ -172,4 +239,22 @@ export function InboxPage() {
       </aside>
     </section>
   );
+}
+
+function StatusText({ status }: { status: string }) {
+  const presentation = conversationStatus(status);
+  return (
+    <strong
+      className={`inline-flex rounded-full px-2 py-0.5 text-xs font-medium ${presentation.className}`}
+    >
+      {presentation.label}
+    </strong>
+  );
+}
+
+function categoryLabel(category: string): string {
+  if (category === "requested") return "Solicitada";
+  if (category === "mandatory") return "Obligatoria";
+  if (category === "adaptive") return "Adaptativa";
+  return category;
 }

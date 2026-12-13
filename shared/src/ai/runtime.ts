@@ -15,8 +15,14 @@ export const ASSISTANT_RULES = [
 
 const ASSISTANTS = ["commercial", "marketing", "seller_copilot", "administrative"] as const;
 
-export function modelAccessAllowed(email: string, allowlist: string): boolean {
+export function modelAccessAllowed(
+  email: string,
+  allowlist: string,
+  accessMode = "allowlist",
+): boolean {
   const normalized = email.trim().toLowerCase();
+  if (normalized.length === 0) return false;
+  if (accessMode === "authenticated_customer") return true;
   if (normalized.endsWith("@nutriland.invalid")) return true;
   return allowlist
     .split(",")

@@ -124,4 +124,26 @@ La cobertura de ramas local es 71.95 % y no alcanza el objetivo interno de 85 %.
 
 ## Preparación de 1.0.1
 
-`sonar.projectVersion` quedó en `1.0.1` para el próximo análisis. El último análisis leído sigue siendo el de `0bf604d`, que informó la versión de proyecto `0.1.0`. No hay Quality Gate, cobertura, duplicidad, fiabilidad, seguridad, mantenibilidad, bugs, vulnerabilidades, code smells, hotspots ni deuda técnica medidos para la corrección del 2026-12-03. Los gráficos históricos no se modifican. Los 116 code smells del análisis etiquetado se conservan; no se cambiaron reglas para aprobarlos.
+`sonar.projectVersion` quedó en `1.0.1`. El párrafo siguiente registra el análisis posterior. Los gráficos de `0bf604d` no se reescriben. Los 116 code smells de ese análisis se conservan.
+
+## Análisis de `main` sobre `825b56c`
+
+Leído en la API pública. Fecha del análisis: 2026-12-03T23:27:53Z. Revisión `825b56c2c1883320740abafaa6ab937d657f0e69`. Versión de proyecto `1.0.1`. El periodo de código nuevo parte de la versión anterior `0.1.0`, el 2026-11-30T19:53:30Z. La cobertura nueva de 95.6 % no sustituye la cobertura global.
+
+| Medida                      | Global  | Código nuevo |
+| --------------------------- | ------- | ------------ |
+| Quality Gate                | OK      | OK           |
+| Fiabilidad                  | A       | A            |
+| Seguridad                   | A       | A            |
+| Mantenibilidad              | A       | A            |
+| Bugs                        | 0       | 0            |
+| Vulnerabilidades            | 0       | 0            |
+| Code smells                 | 117     | —            |
+| Cobertura                   | 83.8 %  | 95.6 %       |
+| Duplicidad                  | 0.0 %   | 0.0 %        |
+| Security hotspots           | 0       | —            |
+| Hotspots revisados          | —       | 100 %        |
+| Deuda técnica               | 607 min | —            |
+| Líneas de código analizadas | 6210    | —            |
+
+La API no devolvió el conteo de code smells nuevos ni la deuda nueva. No se inventan. No se corrigieron smells para forzar el resultado.
