@@ -147,3 +147,17 @@ Leído en la API pública. Fecha del análisis: 2026-12-03T23:27:53Z. Revisión 
 | Líneas de código analizadas | 6210    | —            |
 
 La API no devolvió el conteo de code smells nuevos ni la deuda nueva. No se inventan. No se corrigieron smells para forzar el resultado.
+
+## Análisis de main sobre v1.0.2
+
+Leído el 2026-12-13 en la API pública de SonarCloud, después de la fusión del Pull Request #4. El commit es `3ad7c18`.
+
+| Medida            | Resultado |
+| ----------------- | --------- |
+| Quality Gate      | OK        |
+| Cobertura global  | 83.6 %    |
+| Cobertura nueva   | 83.4 %    |
+| Duplicidad nueva  | 0.0 %     |
+| Líneas analizadas | 6736      |
+
+La cobertura nueva no sustituye a la global. El periodo de la cobertura nueva sigue anclado a la versión anterior registrada por SonarCloud.
