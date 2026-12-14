@@ -26,6 +26,7 @@ scripts/import-catalog/output/
 .vercel/
 .supabase/
 supabase/.temp/
+frontend/supabase/
 supabase/.branches/
 *.log
 npm-debug.log*

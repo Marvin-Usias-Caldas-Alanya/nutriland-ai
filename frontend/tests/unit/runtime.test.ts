@@ -28,6 +28,24 @@ describe("lógica del asistente independiente del entorno", () => {
     expect(modelAccessAllowed("ana@tienda.pe", "", "otro")).toBe(false);
   });
 
+  it("combina la lista original y la adicional sin abrir el resto de correos", () => {
+    const original = "ana@tienda.pe, otra@tienda.pe";
+    const additional = "74020389@continental.edu.pe";
+    expect(modelAccessAllowed("Ana@Tienda.pe", original, "allowlist", "")).toBe(true);
+    expect(modelAccessAllowed("otra@tienda.pe", original, "allowlist", additional)).toBe(true);
+    expect(
+      modelAccessAllowed("74020389@CONTINENTAL.edu.pe", original, "allowlist", additional),
+    ).toBe(true);
+    expect(modelAccessAllowed("74020389@continental.edu.pe", "", "allowlist", additional)).toBe(
+      true,
+    );
+    expect(modelAccessAllowed("otro@continental.edu.pe", original, "allowlist", additional)).toBe(
+      false,
+    );
+    expect(modelAccessAllowed("cliente@nutriland.invalid", "", "allowlist", "")).toBe(true);
+    expect(modelAccessAllowed("ana@tienda.pe", "", "allowlist", additional)).toBe(false);
+  });
+
   it("valida el cuerpo y el límite de mensajes", () => {
     expect(
       validateAssistantRequest({

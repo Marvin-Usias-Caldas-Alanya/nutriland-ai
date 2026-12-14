@@ -399,17 +399,24 @@ function valueMarksUnknownAvailability(value: unknown, depth = 0): boolean {
 export const UNKNOWN_AVAILABILITY_NOTICE =
   "La existencia de los productos consultados no está confirmada. El precio publicado no implica unidades disponibles.";
 
+function softenUnconfirmedAvailability(text: string): string {
+  return text.replace(/\b(disponible|disponibles)\b/gi, (match, _word, offset, source) => {
+    const before = source.slice(Math.max(0, offset - 16), offset).toLowerCase();
+    if (/(?:no|unidades|herramientas)\s+$/.test(before)) return match;
+    return "en el catálogo";
+  });
+}
+
 export function discloseUnknownAvailability(text: string, records: ToolRecord[]): string {
   const unknown = records.some(
     (record) => record.status === "succeeded" && valueMarksUnknownAvailability(record.output),
   );
-  if (
-    !unknown ||
-    /existencia no confirmada|no está confirmada|existencia no registrada/i.test(text)
-  ) {
-    return text;
+  if (!unknown) return text;
+  const softened = softenUnconfirmedAvailability(text);
+  if (/existencia no confirmada|no está confirmada|existencia no registrada/i.test(softened)) {
+    return softened;
   }
-  return `${text.trim()} ${UNKNOWN_AVAILABILITY_NOTICE}`;
+  return `${softened.trim()} ${UNKNOWN_AVAILABILITY_NOTICE}`;
 }
 
 function reconcileCatalogDenial(text: string, records: ToolRecord[], request: string): string {

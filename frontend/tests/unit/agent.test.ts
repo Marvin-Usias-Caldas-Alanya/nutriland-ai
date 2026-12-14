@@ -127,6 +127,39 @@ describe("decisión de handoff", () => {
     expect(text).not.toContain(UNKNOWN_AVAILABILITY_NOTICE);
   });
 
+  it("no presenta como disponibles productos con existencia no confirmada", () => {
+    const text = discloseUnknownAvailability(
+      "Aquí tienes algunas opciones de proteína disponibles. La existencia no está confirmada.",
+      [
+        {
+          name: "search_products",
+          status: "succeeded",
+          output: { items: [{ availability_status: "unknown" }] },
+        },
+      ],
+    );
+    expect(text).toContain("opciones de proteína en el catálogo");
+    expect(text).toContain("no está confirmada");
+    expect(text).not.toMatch(/\bdisponibles\b/i);
+    expect(text).not.toContain(UNKNOWN_AVAILABILITY_NOTICE);
+  });
+
+  it("conserva el aviso de herramientas y las unidades no disponibles", () => {
+    const text = discloseUnknownAvailability(
+      "No encontré información suficiente en las herramientas disponibles.",
+      [
+        {
+          name: "search_products",
+          status: "succeeded",
+          output: { items: [{ availability_status: "unknown" }] },
+        },
+      ],
+    );
+    expect(text).toContain("herramientas disponibles");
+    expect(text).toContain(UNKNOWN_AVAILABILITY_NOTICE);
+    expect(text).toContain("unidades disponibles");
+  });
+
   it("transfiere cuando las herramientas fallan dos veces", async () => {
     const result = await orchestrate({
       assistant: "commercial",

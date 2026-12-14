@@ -2,6 +2,25 @@
 
 El formato se inspira en Keep a Changelog. La aplicación publicada es la etiqueta `v1.0.2`, commit `3ad7c18fda4d7e5b391d871c22928557e19f69c3`. La etiqueta `v1.0.1` permanece en `825b56c2c1883320740abafaa6ab937d657f0e69`. La etiqueta `v1.0.0` permanece en `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`.
 
+## [1.0.3] — 2026-12-13
+
+Preparada en `fix/015-1-defectos-pendientes`. Pendiente de fusión. No mueve `v1.0.2`, `v1.0.1` ni `v1.0.0`. `AI_ALLOWED_EMAILS` no se sobrescribió. El límite horario sigue en 40.
+
+### Corregido
+
+- Durante la atención humana, el mensaje del cliente se registra y el aviso ya no dice que el envío falló.
+- Si la existencia consultada es `unknown`, la respuesta no presenta esos productos como disponibles.
+- La prueba de handoff usa el botón y los avisos reales, y sigue exigiendo que el cliente vea la respuesta del equipo.
+- Gemini acepta un correo de `AI_ALLOWED_EMAILS` o de `AI_ADDITIONAL_ALLOWED_EMAILS`. Un correo ajeno a ambas listas sigue rechazado. El modo que abriría a cualquier cliente autenticado permanece apagado.
+- `package.json`, el lockfile y `sonar.projectVersion` quedan en `1.0.3`.
+
+### Verificado en local
+
+- `npm ci` instaló 310 paquetes.
+- `npm run check` terminó con código 0: formato, tipos, ESLint, 124 pruebas y compilación.
+- Cobertura de Vitest: 15 archivos, 124 pruebas, 0 fallos. Sentencias 87.2 % (1758/2016), ramas 73.3 % (1225/1671), funciones 91.38 % (520/569), líneas 92.95 % (1624/1747).
+- Playwright local: 8 aprobadas. La corrida simultánea con la cobertura dejó el ingreso fixture sin completar en 5 segundos; repetida sola, `handoff.spec.ts` pasó en 18.6 segundos.
+
 ## [1.0.2] — 2026-12-13
 
 Publicada en https://nutriland-ai.vercel.app/. El Pull Request #4 se fusionó en `3ad7c18`. `assistant` está en la versión 18. El Quality Gate de `main` quedó OK. No se cambió `AI_ALLOWED_EMAILS` ni el límite de 40 llamadas por hora.

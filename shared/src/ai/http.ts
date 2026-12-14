@@ -238,6 +238,7 @@ export async function handleAssistantRequest(input: {
       email,
       input.env("AI_ALLOWED_EMAILS") ?? "",
       input.env("AI_ACCESS_MODE") ?? "allowlist",
+      input.env("AI_ADDITIONAL_ALLOWED_EMAILS") ?? "",
     )
   ) {
     return { status: 403, body: { error: "ai_limited_to_controlled_accounts" } };

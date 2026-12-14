@@ -110,15 +110,19 @@ export async function listMessages(conversationId: string): Promise<MessageRow[]
   return data ?? [];
 }
 
+export async function recordCustomerMessage(conversationId: string, body: string): Promise<void> {
+  await callCommerce(requiredClient(), "post_customer_message", {
+    p_conversation_id: conversationId,
+    p_body: body,
+  });
+}
+
 export async function sendCustomerMessage(
   conversationId: string,
   body: string,
 ): Promise<AssistantReply> {
   const client = requiredClient();
-  await callCommerce(client, "post_customer_message", {
-    p_conversation_id: conversationId,
-    p_body: body,
-  });
+  await recordCustomerMessage(conversationId, body);
   const decision = decideBeforeModel(body);
   if (decision?.kind === "handoff") {
     await callCommerce(client, "request_handoff", {
@@ -140,7 +144,26 @@ export async function sendCustomerMessage(
   const { data, error } = await client.functions.invoke("assistant", {
     body: { conversationId, assistant: "commercial", message: body },
   });
-  if (error) throw new Error(assistantFailureMessage(error));
+  if (error) {
+    const { data: conversation } = await client
+      .from("conversations")
+      .select("status")
+      .eq("id", conversationId)
+      .maybeSingle();
+    if (conversation?.status === "HUMAN_ACTIVE" || conversation?.status === "ASSIGNED") {
+      return {
+        text: "",
+        handoff: null,
+        providerCalls: 0,
+        blockedAutonomous: true,
+        medical: false,
+        model: null,
+        products: [],
+        pendingAction: null,
+      };
+    }
+    throw new Error(assistantFailureMessage(error));
+  }
   return data as AssistantReply;
 }
 

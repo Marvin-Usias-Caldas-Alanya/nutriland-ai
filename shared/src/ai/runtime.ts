@@ -15,20 +15,27 @@ export const ASSISTANT_RULES = [
 
 const ASSISTANTS = ["commercial", "marketing", "seller_copilot", "administrative"] as const;
 
+function allowlistIncludes(allowlist: string, email: string): boolean {
+  return allowlist
+    .split(",")
+    .map((item) => item.trim().toLowerCase())
+    .filter((item) => item.length > 0)
+    .includes(email);
+}
+
 export function modelAccessAllowed(
   email: string,
   allowlist: string,
   accessMode = "allowlist",
+  additionalAllowlist = "",
 ): boolean {
   const normalized = email.trim().toLowerCase();
   if (normalized.length === 0) return false;
   if (accessMode === "authenticated_customer") return true;
   if (normalized.endsWith("@nutriland.invalid")) return true;
-  return allowlist
-    .split(",")
-    .map((item) => item.trim().toLowerCase())
-    .filter((item) => item.length > 0)
-    .includes(normalized);
+  return (
+    allowlistIncludes(allowlist, normalized) || allowlistIncludes(additionalAllowlist, normalized)
+  );
 }
 
 export function rateLimitExceeded(count: number | null): boolean {
