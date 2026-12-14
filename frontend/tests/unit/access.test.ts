@@ -81,6 +81,7 @@ describe("signInWithPassword", () => {
       signUp: async () => ({ error: null, session: null }),
       resetPasswordForEmail: async () => ({ error: null }),
       updatePassword: async () => ({ error: null }),
+      readRecoverySession: async () => ({ active: true, error: null }),
       signOut: async () => ({ error: null }),
     };
 

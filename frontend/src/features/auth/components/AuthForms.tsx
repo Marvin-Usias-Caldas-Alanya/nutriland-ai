@@ -14,6 +14,7 @@ import { Button } from "@/components/ui/button.tsx";
 import { FormMessage, TextField } from "@/components/ui/input.tsx";
 
 import {
+  mapAuthError,
   requestPasswordRecovery,
   signInWithPassword,
   signUpCustomer,
@@ -168,11 +169,26 @@ export function RecoveryForm() {
 }
 
 export function UpdatePasswordForm() {
-  const [message, setMessage] = useState<string | null>(null);
+  const [message, setMessage] = useState<string | null>(() =>
+    getPasswordAuthClient() ? null : "Supabase no configurado",
+  );
   const form = useForm({
     resolver: zodResolver(passwordUpdateSchema),
     defaultValues: { password: "" },
   });
+
+  useEffect(() => {
+    const client = getPasswordAuthClient();
+    if (!client) return;
+    let active = true;
+    void client.readRecoverySession().then((recovery) => {
+      if (!active || recovery.active) return;
+      setMessage(mapAuthError(recovery.error?.message ?? "Auth session missing!"));
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   return (
     <form

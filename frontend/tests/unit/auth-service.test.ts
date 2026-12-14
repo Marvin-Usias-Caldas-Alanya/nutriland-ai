@@ -22,16 +22,27 @@ function client(overrides: Partial<PasswordAuthClient> = {}): PasswordAuthClient
     signUp: async () => ({ error: null, session: null }),
     resetPasswordForEmail: async () => ({ error: null }),
     updatePassword: async () => ({ error: null }),
+    readRecoverySession: async () => ({ active: true, error: null }),
     signOut: async () => ({ error: null }),
     ...overrides,
   };
 }
 
 describe("servicio de autenticación", () => {
-  it("traduce los errores frecuentes y conserva un mensaje genérico", () => {
+  it("traduce los errores frecuentes y muestra el error específico sin secretos", () => {
     expect(mapAuthError("Invalid login credentials")).toBe("Correo o contraseña incorrectos.");
     expect(mapAuthError("User already registered")).toBe("Ya existe una cuenta con ese correo.");
-    expect(mapAuthError("timeout")).toBe("No se pudo completar la operación de autenticación.");
+    expect(mapAuthError("Email not confirmed")).toBe("El correo todavía no está confirmado.");
+    expect(mapAuthError("Auth session missing!")).toBe(
+      "No hay una sesión de recuperación vigente. Abre de nuevo el enlace del correo.",
+    );
+    expect(mapAuthError("Email link is invalid or has expired")).toBe(
+      "El enlace expiró o ya se usó. Solicita uno nuevo.",
+    );
+    expect(mapAuthError("timeout")).toBe("timeout");
+    expect(mapAuthError("   ")).toBe("No se pudo completar la operación de autenticación.");
+    expect(mapAuthError("bearer eyJhbGciOi.payload.signature fallo")).toBe("bearer [token] fallo");
+    expect(mapAuthError("sb_secret_supersecret")).toBe("[secret]");
   });
 
   it("no informa éxito cuando no hay cliente", async () => {
@@ -79,7 +90,7 @@ describe("servicio de autenticación", () => {
     expect(result).toEqual({ status: "ok", hasSession: false });
   });
 
-  it("propaga el fallo del SDK al actualizar la contraseña", async () => {
+  it("propaga el fallo específico del SDK al actualizar la contraseña", async () => {
     const result = await updatePassword(
       client({
         updatePassword: async () => ({ error: { message: "Auth session missing" } }),
@@ -87,6 +98,32 @@ describe("servicio de autenticación", () => {
       input,
     );
 
-    expect(result.status).toBe("error");
+    expect(result).toEqual({
+      status: "error",
+      message: "No hay una sesión de recuperación vigente. Abre de nuevo el enlace del correo.",
+    });
+  });
+
+  it("no llama a updateUser si no hay sesión de recuperación", async () => {
+    let updates = 0;
+    const result = await updatePassword(
+      client({
+        readRecoverySession: async () => ({
+          active: false,
+          error: { message: "Auth session missing!" },
+        }),
+        updatePassword: async () => {
+          updates += 1;
+          return { error: null };
+        },
+      }),
+      input,
+    );
+
+    expect(updates).toBe(0);
+    expect(result).toEqual({
+      status: "error",
+      message: "No hay una sesión de recuperación vigente. Abre de nuevo el enlace del correo.",
+    });
   });
 });

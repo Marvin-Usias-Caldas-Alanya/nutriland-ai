@@ -2,7 +2,7 @@
 
 ## Contraseña
 
-En `/recuperar-contrasena` el correo recibe un enlace si la cuenta existe. La nueva contraseña se guarda en `/actualizar-contrasena`. Supabase puede limitar el envío en el plan gratuito. Si el mensaje no llega, el propietario reenvía la invitación desde Authentication > Users, sin anotar la contraseña en un archivo.
+En `/recuperar-contrasena` el correo recibe un enlace si la cuenta existe. La nueva contraseña se guarda en `/actualizar-contrasena` solo cuando ese enlace dejó una sesión de recuperación vigente. Sin esa sesión, el formulario no llama a `updateUser` y muestra el motivo. Un error concreto de Auth se muestra saneado, sin tokens ni claves. Supabase puede limitar el envío en el plan gratuito. Si el mensaje no llega, el propietario reenvía la invitación desde Authentication > Users, sin anotar la contraseña en un archivo.
 
 ## Aplicación
 

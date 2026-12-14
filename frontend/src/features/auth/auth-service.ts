@@ -5,6 +5,8 @@ import type {
   PasswordUpdateInput,
 } from "@nutriland/shared";
 
+import { sanitizeAuthMessage } from "./recovery-session.ts";
+
 export type AuthActionResult =
   | { status: "unconfigured" }
   | { status: "ok"; hasSession: boolean }
@@ -27,18 +29,36 @@ export type PasswordAuthClient = {
     options: { redirectTo: string },
   ) => Promise<{ error: AuthError }>;
   updatePassword: (password: string) => Promise<{ error: AuthError }>;
+  readRecoverySession: () => Promise<{ active: boolean; error: AuthError }>;
   signOut: () => Promise<{ error: AuthError }>;
 };
 
 export function mapAuthError(message: string): string {
-  const normalized = message.toLowerCase();
+  const sanitized = sanitizeAuthMessage(message);
+  const normalized = sanitized.toLowerCase();
   if (normalized.includes("invalid login") || normalized.includes("invalid credentials")) {
     return "Correo o contraseña incorrectos.";
   }
-  if (normalized.includes("already")) {
+  if (normalized.includes("already") && !normalized.includes("expired")) {
     return "Ya existe una cuenta con ese correo.";
   }
-  return "No se pudo completar la operación de autenticación.";
+  if (normalized.includes("not confirmed")) {
+    return "El correo todavía no está confirmado.";
+  }
+  if (normalized.includes("session missing")) {
+    return "No hay una sesión de recuperación vigente. Abre de nuevo el enlace del correo.";
+  }
+  if (normalized.includes("expired") || normalized.includes("otp_expired")) {
+    return "El enlace expiró o ya se usó. Solicita uno nuevo.";
+  }
+  if (
+    normalized.includes("redirect") &&
+    (normalized.includes("not allowed") || normalized.includes("invalid"))
+  ) {
+    return "La dirección de retorno no está permitida para recuperar la contraseña.";
+  }
+  if (sanitized.length === 0) return "No se pudo completar la operación de autenticación.";
+  return sanitized;
 }
 
 export async function signInWithPassword(
@@ -81,6 +101,13 @@ export async function updatePassword(
   input: PasswordUpdateInput,
 ): Promise<AuthActionResult> {
   if (!client) return { status: "unconfigured" };
+  const recovery = await client.readRecoverySession();
+  if (!recovery.active) {
+    return {
+      status: "error",
+      message: mapAuthError(recovery.error?.message ?? "Auth session missing!"),
+    };
+  }
   const result = await client.updatePassword(input.password);
   if (result.error) return { status: "error", message: mapAuthError(result.error.message) };
   return { status: "ok", hasSession: true };

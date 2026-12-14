@@ -51,3 +51,7 @@ Propuesta: la recolección se hace con el instrumento oficial. No forma parte de
 - Primer commit, remoto y ejecución real de GitHub Actions.
 - Análisis SonarQube cuando existan los secretos. El análisis de `v1.0.0` sobre `0bf604d` aprobó el Quality Gate el 2026-11-30. El de `v1.0.1` sobre `825b56c` lo aprobó el 2026-12-03.
 - Despliegue en Vercel y Supabase, sin hacerlo durante la fase 01. Vercel sirve `v1.0.2` en el commit `3ad7c18`. `assistant` está en la versión 18. El Quality Gate de `main` está OK, con cobertura global 83.6 % y nueva 83.4 %. El modo de clientes autenticados permanece apagado y el límite horario sigue en 40.
+
+## Hotfix v1.0.4
+
+Estado: preparado el 2026-12-14 en `fix/v1.0.4-auth-recovery`, desde `4343bf3`. Corrige la sesión de recuperación y el mensaje concreto de Auth. No está fusionado. `assistant` sigue en la versión 20 y la cuota horaria sigue en 40.

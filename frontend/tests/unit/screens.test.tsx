@@ -7,6 +7,10 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AuthProvider } from "@/features/auth/auth-context.tsx";
 import {
+  PASSWORD_RECOVERY_MARKER,
+  resetAuthCallbackState,
+} from "@/features/auth/recovery-session.ts";
+import {
   createDraftProduct,
   listBalances,
   listCustomers,
@@ -76,6 +80,7 @@ const harness = vi.hoisted(() => {
     assistantGate: null as Promise<void> | null,
     humanActive: false,
     invokeCount: 0,
+    updateUserCalls: 0,
   };
 
   function row(table: string) {
@@ -305,7 +310,10 @@ const harness = vi.hoisted(() => {
       }),
       signUp: async () => ({ data: { session: null }, error: null }),
       resetPasswordForEmail: async () => ({ data: {}, error: null }),
-      updateUser: async () => ({ data: { user: { id: USER_ID } }, error: null }),
+      updateUser: async () => {
+        mode.updateUserCalls += 1;
+        return { data: { user: { id: USER_ID } }, error: null };
+      },
       signOut: async () => ({ error: null }),
     },
     functions: {
@@ -380,6 +388,8 @@ beforeEach(() => {
   harness.mode.assistantGate = null;
   harness.mode.humanActive = false;
   harness.mode.invokeCount = 0;
+  harness.mode.updateUserCalls = 0;
+  resetAuthCallbackState();
   if (!URL.createObjectURL) URL.createObjectURL = () => "blob:test";
   if (!URL.revokeObjectURL) URL.revokeObjectURL = () => undefined;
   Object.defineProperty(navigator, "clipboard", {
@@ -840,7 +850,13 @@ describe("pantallas", () => {
     const update = render(providers(<UpdatePasswordForm />));
     await user.type(screen.getByLabelText("Nueva contraseña"), "clave1234");
     await user.click(screen.getByRole("button", { name: "Actualizar contraseña" }));
+    expect(await screen.findByText(/sesión de recuperación/)).toBeInTheDocument();
+    expect(harness.mode.updateUserCalls).toBe(0);
+    sessionStorage.setItem(PASSWORD_RECOVERY_MARKER, "1");
+    harness.mode.authenticated = true;
+    await user.click(screen.getByRole("button", { name: "Actualizar contraseña" }));
     expect(await screen.findByText("Contraseña actualizada.")).toBeInTheDocument();
+    expect(harness.mode.updateUserCalls).toBe(1);
     update.unmount();
 
     document.body.replaceChildren();

@@ -1,5 +1,6 @@
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 
+import { rememberAuthCallback } from "@/features/auth/recovery-session.ts";
 import type { Database } from "@/types/database.generated.ts";
 
 import { getPublicEnv, isSupabaseConfigured } from "./env.ts";
@@ -22,6 +23,7 @@ export function getSupabaseClient(): SupabaseClient<Database> | null {
   }
 
   if (!browserClient) {
+    if (typeof window !== "undefined") rememberAuthCallback(window.location.href);
     browserClient = createClient(url, anonKey, {
       auth: {
         persistSession: true,

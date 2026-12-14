@@ -189,3 +189,21 @@ Hay una sola cuenta que no es fixture y tiene el rol `customer`. También tiene 
 El 2026-12-13, con cuentas fixture, el dominio público mostró una respuesta de Gemini con precio del catálogo y existencia no confirmada. Dos `POST` a `assistant` respondieron 200 y no hubo fallo CORS. La solicitud humana apareció en la bandeja, el empleado respondió, el cliente recibió el mensaje y el conteo de respuestas del asistente no aumentó durante la atención humana. Al devolver el control, la conversación quedó en «Atención por IA». Las capturas están en `docs/14-diseno-ux-ui/capturas-implementacion/v102-produccion/`. No muestran correos.
 
 GitHub Actions [49173893562](https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai/actions/runs/49173893562) terminó en éxito. El Quality Gate de `main` está OK. Cobertura global 83.6 % y cobertura nueva 83.4 %. Duplicación nueva 0.0 %.
+
+## Hotfix v1.0.4 — 2026-12-14
+
+### Confirmado
+
+- `origin/main` y la etiqueta `v1.0.3` siguen en `4343bf36a8cee8afb34070c12684dc10af7ee4e0`. Esta corrección sale de esa revisión en `fix/v1.0.4-auth-recovery`. No mueve `v1.0.0`, `v1.0.1`, `v1.0.2` ni `v1.0.3`.
+- La causa del formulario de nueva contraseña es que llamaba a `updateUser` sin comprobar una sesión `PASSWORD_RECOVERY`. `mapAuthError` convertía el resto de errores de Auth en «No se pudo completar la operación de autenticación.».
+- La cuenta `74020389@continental.edu.pe` está confirmada, no está bloqueada, ya tuvo un ingreso y conserva activos los roles `customer` y `administrator`. No se cambiaron roles ni se borró la cuenta.
+- `assistant` sigue en la versión 20, ACTIVE, `verify_jwt` verdadero, id `02d8b518-196d-41fc-8ab7-568465571d57`. No se redesplegó. `OPTIONS` desde `https://nutriland-ai.vercel.app` respondió 204. Un origen desconocido respondió 403 `origin_not_allowed`. `POST` sin JWT respondió 401.
+- El resumen de `AI_ADDITIONAL_ALLOWED_EMAILS` coincide con el de `AI_ALLOWED_EMAILS` y con el correo institucional exacto. No se leyeron ni se modificaron los valores. `GEMINI_API_KEY` no se modificó.
+- `private.ai_call_log` tiene 40 llamadas entre `2026-12-14 19:15:48+00` y `2026-12-14 19:15:59+00`. La cuota horaria sigue en 40 y no se amplió. No se hizo una llamada nueva a Gemini.
+- `npm run check` terminó con código 0. Vitest: 16 archivos, 128 pruebas, 0 fallos. Índice 242.20 kB, gzip 74.79 kB.
+- En el navegador local, el formulario sin sesión de recuperación no llamó a `updateUser`. El sitio publicado todavía no contiene esa corrección: `/actualizar-contrasena` mostró «Cargando…» y no se envió el formulario.
+
+### Pendiente de validación
+
+- La sesión del propietario no se inició. El ingreso y el chatbot de esa cuenta quedan para después de publicar el hotfix y de que la ventana de 40 llamadas deje un cupo, a partir de `2026-12-14 20:15:48+00`.
+- Un `GET` público a `/auth/v1/verify` sin clave respondió 400 y sin `Location`. No se volvió a leer el panel de redirecciones. La lista declarada sigue en `docs/12-despliegue/GUIA_DESPLIEGUE.md`.

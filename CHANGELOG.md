@@ -1,6 +1,22 @@
 # Registro de cambios
 
-El formato se inspira en Keep a Changelog. La aplicación publicada es la etiqueta `v1.0.2`, commit `3ad7c18fda4d7e5b391d871c22928557e19f69c3`. La etiqueta `v1.0.1` permanece en `825b56c2c1883320740abafaa6ab937d657f0e69`. La etiqueta `v1.0.0` permanece en `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`.
+El formato se inspira en Keep a Changelog. La aplicación publicada sigue en la etiqueta `v1.0.3`, commit `4343bf36a8cee8afb34070c12684dc10af7ee4e0`, hasta que este hotfix se fusione. La etiqueta `v1.0.2` permanece en `3ad7c18fda4d7e5b391d871c22928557e19f69c3`. La etiqueta `v1.0.1` permanece en `825b56c2c1883320740abafaa6ab937d657f0e69`. La etiqueta `v1.0.0` permanece en `0bf604d8cd790ea8e4e68e0c874192d4cac8a766`. Este hotfix no mueve esas etiquetas.
+
+## [1.0.4] — 2026-12-14
+
+Preparado en `fix/v1.0.4-auth-recovery` desde `origin/main` `4343bf3`. No está fusionado ni publicado en Vercel. No redespliega `assistant`. No modifica listas de Gemini, la clave del modelo ni la cuota de 40.
+
+### Corregido
+
+- `/actualizar-contrasena` no llama a `updateUser` si no hay una sesión de recuperación vigente.
+- `mapAuthError` muestra el error concreto de Auth, ya saneado, en lugar de ocultarlo tras un mensaje genérico.
+
+### Verificado en local
+
+- `npm run check` terminó con código 0. Vitest: 16 archivos, 128 pruebas, 0 fallos. Índice de producción 242.20 kB, gzip 74.79 kB.
+- En el navegador local, un ingreso con credenciales inexistentes mostró «Correo o contraseña incorrectos.» y permaneció en `/iniciar-sesion`.
+- Sin enlace de recuperación, el formulario mostró «No hay una sesión de recuperación vigente. Abre de nuevo el enlace del correo.» No dijo «Contraseña actualizada.» y no hubo `PUT` a `/auth/v1/user`.
+- `/cliente/asistente` sin sesión redirigió a `/iniciar-sesion`.
 
 ## [1.0.3] — 2026-12-13
 

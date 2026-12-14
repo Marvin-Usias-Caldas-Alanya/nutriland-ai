@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { getSupabaseClient } from "@/config/supabase.ts";
 
 import { AuthContext, type AuthState } from "./auth-state.ts";
+import { applyRecoveryAuthEvent } from "./recovery-session.ts";
 
 async function loadRoles(userId: string): Promise<SystemRole[]> {
   const client = getSupabaseClient();
@@ -70,7 +71,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       void applySession(data.session?.user.id, data.session?.user.email ?? null);
     });
 
-    const { data: subscription } = client.auth.onAuthStateChange((_event, session) => {
+    const { data: subscription } = client.auth.onAuthStateChange((event, session) => {
+      if (
+        applyRecoveryAuthEvent(event) === "redirect" &&
+        window.location.pathname !== "/actualizar-contrasena"
+      ) {
+        window.location.assign("/actualizar-contrasena");
+      }
       void applySession(session?.user.id, session?.user.email ?? null);
     });
 
