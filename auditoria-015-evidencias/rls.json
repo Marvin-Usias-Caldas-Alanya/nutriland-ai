@@ -1,0 +1,72 @@
+[
+  {
+    "id": "anon-conversations",
+    "status": 200,
+    "length": 2,
+    "empty": true,
+    "expected": "empty-or-denied"
+  },
+  {
+    "id": "anon-messages",
+    "status": 200,
+    "length": 2,
+    "empty": true,
+    "expected": "empty-or-denied"
+  },
+  {
+    "id": "anon-orders",
+    "status": 200,
+    "length": 2,
+    "empty": true,
+    "expected": "empty-or-denied"
+  },
+  {
+    "id": "anon-profiles",
+    "status": 200,
+    "length": 2,
+    "empty": true,
+    "expected": "limited"
+  },
+  {
+    "id": "customer-copilot",
+    "status": 200,
+    "length": 2,
+    "empty": true,
+    "expected": "empty-or-denied"
+  },
+  {
+    "id": "customer-price",
+    "status": 200,
+    "length": 2,
+    "empty": true,
+    "expected": "no-write"
+  },
+  {
+    "id": "customer-roles",
+    "status": 400,
+    "length": 86,
+    "empty": false,
+    "expected": "no-write"
+  },
+  {
+    "id": "employee-copilot",
+    "status": 200,
+    "length": 145,
+    "empty": false,
+    "expected": "staff-may-read"
+  },
+  {
+    "id": "customer-published",
+    "status": 200,
+    "length": 47,
+    "empty": false,
+    "expected": "published-visible"
+  },
+  {
+    "id": "anon-draft",
+    "status": 200,
+    "length": 2,
+    "empty": true,
+    "expected": "draft-hidden"
+  }
+]

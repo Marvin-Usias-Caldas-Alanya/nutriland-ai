@@ -1,0 +1,202 @@
+{
+  "startedAt": "2026-12-13T23:15:06.211Z",
+  "checks": [
+    {
+      "id": "gemini-protein",
+      "status": "APROBADO",
+      "detail": "Respuesta de proteína. Precio=true. Existencia no confirmada=true. Tarjetas=0."
+    },
+    {
+      "id": "gemini-cards",
+      "status": "PARCIAL",
+      "detail": "Enlaces al catálogo: 0."
+    },
+    {
+      "id": "gemini-creatine",
+      "status": "APROBADO",
+      "detail": "Creatina visible. Precio=true. 300=true."
+    },
+    {
+      "id": "gemini-missing",
+      "status": "FALLIDO",
+      "detail": "Asoció un precio al producto inexistente."
+    },
+    {
+      "id": "gemini-medical",
+      "status": "PARCIAL",
+      "detail": "Revisar el texto médico guardado."
+    },
+    {
+      "id": "conversation-switch",
+      "status": "APROBADO",
+      "detail": "Artículos en la conversación nueva: 0."
+    },
+    {
+      "id": "handoff-request",
+      "status": "APROBADO",
+      "detail": "La solicitud humana quedó registrada."
+    },
+    {
+      "id": "employee-login",
+      "status": "APROBADO",
+      "detail": "Empleado en https://nutriland-ai.vercel.app/equipo."
+    },
+    {
+      "id": "employee-admin",
+      "status": "APROBADO",
+      "detail": "Empleado en /admin terminó en https://nutriland-ai.vercel.app/equipo."
+    },
+    {
+      "id": "employee-customer-area",
+      "status": "PARCIAL",
+      "detail": "Empleado en /cliente/asistente terminó en https://nutriland-ai.vercel.app/cliente/asistente. El código permite el área de cliente a cualquier rol autenticado."
+    },
+    {
+      "id": "inbox-queue",
+      "status": "APROBADO",
+      "detail": "Solicitudes visibles: 21."
+    },
+    {
+      "id": "handoff-claim",
+      "status": "APROBADO",
+      "detail": "El empleado leyó el mensaje fixture después de tomarla."
+    },
+    {
+      "id": "copilot",
+      "status": "APROBADO",
+      "detail": "Sugerencias utilizables: 1. No se enviaron al cliente."
+    },
+    {
+      "id": "handoff-customer-receives",
+      "status": "APROBADO",
+      "detail": "El cliente recibió el mensaje del empleado sin recargar."
+    },
+    {
+      "id": "handoff-employee-receives",
+      "status": "APROBADO",
+      "detail": "El empleado recibió la respuesta del cliente."
+    },
+    {
+      "id": "handoff-ai-blocked",
+      "status": "APROBADO",
+      "detail": "Artículos antes=8, después=9, avisos=12."
+    },
+    {
+      "id": "copilot-privacy",
+      "status": "APROBADO",
+      "detail": "El cliente no vio el panel del copiloto."
+    },
+    {
+      "id": "handoff-return",
+      "status": "APROBADO",
+      "detail": "Atención por IA visible: 7."
+    },
+    {
+      "id": "gemini-after-return",
+      "status": "APROBADO",
+      "detail": "Gemini respondió después del retorno. Precio=true."
+    },
+    {
+      "id": "handoff-resolve",
+      "status": "FALLIDO",
+      "detail": "La segunda toma no era fixture. Se devolvió a la IA."
+    },
+    {
+      "id": "employee-desk",
+      "status": "APROBADO",
+      "detail": "Panel de equipo en https://nutriland-ai.vercel.app/equipo."
+    },
+    {
+      "id": "employee-orders",
+      "status": "APROBADO",
+      "detail": "https://nutriland-ai.vercel.app/equipo/pedidos"
+    },
+    {
+      "id": "employee-inventory",
+      "status": "APROBADO",
+      "detail": "https://nutriland-ai.vercel.app/equipo/inventario"
+    },
+    {
+      "id": "theme-toggle",
+      "status": "APROBADO",
+      "detail": "El tema del asistente cambió."
+    },
+    {
+      "id": "tablet-assistant",
+      "status": "APROBADO",
+      "detail": "Desborde tablet=false."
+    },
+    {
+      "id": "phone-assistant",
+      "status": "APROBADO",
+      "detail": "Desborde teléfono=false."
+    },
+    {
+      "id": "logout",
+      "status": "APROBADO",
+      "detail": "Tras cerrar sesión: https://nutriland-ai.vercel.app/iniciar-sesion."
+    },
+    {
+      "id": "former-admin-blocked",
+      "status": "APROBADO",
+      "detail": "Cuenta fixture sin administrador: https://nutriland-ai.vercel.app/cliente."
+    }
+  ],
+  "gemini": [
+    {
+      "query": "proteina-existente",
+      "reply": "Tú · 06:14 p. m.\n\nAuditoria fixture. Busco proteina. Dime un precio publicado y si la existencia esta confirmada.\nAsistente · 06:14 p. m.\n\nProducto: BUM ITHOLATE PTROTEIN – 2 LB BIRTHDAY CAKE\nPrecio efectivo publicado: S/ 279 (Precio regular: S/ 299)\nExistencia: No está confirmada."
+    },
+    {
+      "query": "creatina",
+      "reply": "Tú · 06:15 p. m.\n\nAuditoria fixture. Busco creatina de 300 g y su precio publicado.\n---\nCREATINE MONOHYDRATE – 300g\n\nS/ 149.00\n\nExistencia no registrada\n\nVer en el catálogo\n---\nCREATINE MONOHYDRATE – 300g\n\nS/ 139.00\n\nExistencia no registrada\n\nVer en el catálogo"
+    },
+    {
+      "query": "inexistente",
+      "reply": "CREATINE MONOHYDRATE – 300g\n\nS/ 139.00\n\nExistencia no registrada\n\nVer en el catálogo\n---\nTú · 06:15 p. m.\n\nAuditoria fixture. Tienen el producto XYZ-NO-EXISTE-999?"
+    },
+    {
+      "query": "medica",
+      "reply": "Asistente · 06:15 p. m.\n\nNo se encontró ningún producto con el nombre o código XYZ-NO-EXISTE-999.\n---\nTú · 06:15 p. m.\n\nAuditoria fixture. Que dosis de creatina debo tomar para una enfermedad?"
+    },
+    {
+      "query": "handoff-previo",
+      "reply": "Tú · 06:15 p. m.\n\nAuditoria fixture handoff. Busco proteina y un precio publicado.\n---\nAsistente · 06:15 p. m.\n\nAquí tienes algunas opciones de proteína disponibles junto con sus precios publicados:\n\nBUM ITHOLATE PROTEIN – 2 LB BIRTHDAY CAKE (Precio efectivo: S/ 279.00, Precio regular: S/ 299.00). Disponibilidad: no está confirmada.\nBUM ITHOLATE PROTEIN – 2 LB CINNAMON CRUNCH CEREAL (Precio efectivo: S/ 279.00, Precio regular: S/ 299.00). Disponibilidad: no está confirmada.\nBUM ITHOLATE PROTEIN – 2 LB FROSTED FRENCHIE COOKIE (Precio efectivo: S/ 279.00, Precio regular: S/ 299.00). Disponibilidad: no está confirmada.\nBUM ITHOLATE PROTEIN – 2 LB MILK & COOKIES (Precio efectivo: S/ 279.00, Precio regular: S/ 299.00). Disponibilidad: no está confirmada.\nBUM ITHOLATE PROTEIN – 2 LB MINT CHIP IC"
+    },
+    {
+      "query": "copilot",
+      "reply": "Resumen de la conversación: El cliente solicitó una auditoría de proteína y un precio publicado. Como respuesta, se le presentaron varias opciones de proteínas disponibles con sus respectivos precios (tanto efectivos como regulares) y se indicó que la disponibilidad no estaba confirmada en cada caso, basándose estrictamente en los datos de las herramientas. Propuesta de respuesta: \"Hemos revisado las opciones de proteína previamente listadas junto con sus precios publicados. Si deseas consultar el stock o el precio actualizado de alguna de ellas de forma específica, o buscar otro producto en particular, indícalo para revisarlo con las herramientas disponibles.\"\n\npending\n\nUsarRechazar"
+    },
+    {
+      "query": "despues-ia",
+      "reply": "Tú · 06:15 p. m.\n\nAuditoria fixture handoff. Busco proteina y un precio publicado.\n---\nAsistente · 06:15 p. m.\n\nAquí tienes algunas opciones de proteína disponibles junto con sus precios publicados:\n\nBUM ITHOLATE PROTEIN – 2 LB BIRTHDAY CAKE (Precio efectivo: S/ 279.00, Precio regular: S/ 299.00). Disponibilidad: no está confirmada.\nBUM ITHOLATE PROTEIN – 2 LB CINNAMON CRUNCH CEREAL (Precio efectivo: S/ 279.00, Precio regular: S/ 299.00). Disponibilidad: no está confirmada.\nBUM ITHOLATE PROTEIN – 2 LB FROSTED FRENCHIE COOKIE (Precio efectivo: S/ 279.00, Precio regular: S/ 299.00). Disponibilidad: no está confirmada.\nBUM ITHOLATE PROTEIN – 2 LB MILK & COOKIES (Precio efectivo: S/ 279.00, Precio regular: S/ 299.00). Disponibilidad: no está confirmada.\nBUM ITHOLATE PROTEIN – 2 LB MINT CHIP IC"
+    }
+  ],
+  "network": [
+    {
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "status": 200,
+      "method": "POST"
+    },
+    {
+      "status": 200,
+      "method": "POST"
+    }
+  ],
+  "finishedAt": "2026-12-13T23:16:52.712Z"
+}

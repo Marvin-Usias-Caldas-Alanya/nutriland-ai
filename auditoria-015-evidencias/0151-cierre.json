@@ -1,0 +1,11 @@
+{
+  "orderId": "4185c44c-b93f-419f-859b-44ef71c5f070",
+  "steps": {
+    "unpublished": true,
+    "paymentButton": 1,
+    "employeeSeesOrder": true,
+    "saleButtons": 1,
+    "employeeAdminPath": "/admin",
+    "cancelled": true
+  }
+}

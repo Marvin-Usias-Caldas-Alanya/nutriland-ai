@@ -224,3 +224,16 @@ No afirma que una herramienta haya desarrollado sola la aplicación. No hay porc
 - **Riesgo:** Tomar la cobertura nueva como cobertura global
 - **Limitación:** La cobertura global es 83.6 %. La nueva es 83.4 %. El secreto de correos no se modificó
 - **Evidencia:** EV-049
+
+## Publicación de v1.0.3
+
+- **Herramienta:** Navegador, Vercel y SonarQube Cloud
+- **Finalidad:** Comprobar las correcciones publicadas y congelar la etiqueta
+- **Entrada:** Dominio público y cuentas fixture
+- **Procesamiento:** Mensaje durante atención humana y una consulta de creatina de 300 g
+- **Salida:** Etiqueta `v1.0.3`
+- **Intervención humana:** El investigador fusionó el Pull Request #5
+- **Verificación:** Actions 49193944817 y Quality Gate OK del commit `4343bf3`
+- **Riesgo:** Tomar la cobertura nueva de 95.9 % como cobertura global
+- **Limitación:** La cobertura global es 83.8 %. La sesión personal del propietario no se inició
+- **Evidencia:** EV-050

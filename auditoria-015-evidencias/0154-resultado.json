@@ -1,0 +1,33 @@
+{
+  "marker": "FIXTURE-0154-1797213185425",
+  "primaryConversationId": "1ffc933d-bce8-422a-9a9a-6955b6349b51",
+  "fixtureConversationIds": [
+    "1ffc933d-bce8-422a-9a9a-6955b6349b51"
+  ],
+  "loginCustomer": true,
+  "loginEmployee": true,
+  "staffReplyVisibleToCustomer": true,
+  "statusBeforeCustomerSend": true,
+  "draftCleared": true,
+  "falseErrorVisible": false,
+  "humanNotice": true,
+  "customerMessageVisible": true,
+  "assistantCallsDuringHuman": 0,
+  "returnedToAi": true,
+  "returnedIds": [
+    "1ffc933d-bce8-422a-9a9a-6955b6349b51"
+  ],
+  "catalogHttpStatus": null,
+  "catalogProviderCalls": null,
+  "catalogAssistantCalls": null,
+  "catalogText": null,
+  "catalogNotice": null,
+  "catalogLeftoverDisponible": null,
+  "catalogContexts": [],
+  "pendingCartCancelled": false,
+  "staffRpcStatus": null,
+  "error": "locator.waitFor: Timeout 120000ms exceeded.",
+  "queueScanned": 21,
+  "customerButtons": 8,
+  "openedButton": "Quiero hablar con una persona. Identificador FIXTURE-0154-1797213185425.\n08:56 p"
+}

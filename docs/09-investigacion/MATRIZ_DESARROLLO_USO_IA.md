@@ -807,3 +807,25 @@ Reconstrucción retrospectiva del 2026-11-30 a partir de commits, `ESTADO_PROYEC
 - **Criterio de aceptación:** El navegador público completa Gemini y el handoff fixture
 - **Estado:** Hecho el 2026-12-13
 - **Limitaciones:** La cuenta real de cliente no se añadió a la lista porque faltó la confirmación explícita
+
+## DES-039 — Publicación de v1.0.3
+
+- **Fase:** Publicación
+- **Actividad:** Verificar la fusión y etiquetar el commit desplegado
+- **Objetivo:** Publicar las correcciones de aceptación sin ampliar el producto
+- **Entrada requerida:** Pull Request #5 fusionado por el propietario
+- **Procedimiento realizado:** Se comprobó `4343bf3`, Vercel, Actions, el Quality Gate de `main`, `assistant` versión 20 y el recorrido fixture de DEF-001 y DEF-002
+- **Participación de ChatGPT:** No se archivó un prompt distinto del encargo
+- **Participación de Cursor:** Verificó la publicación, etiquetó `v1.0.3` y registró el resultado
+- **Participación del investigador:** Fusionó el Pull Request #5. No entregó la contraseña
+- **Tecnología utilizada:** GitHub, Vercel, Supabase CLI 3.4.0, SonarQube Cloud y Playwright
+- **Inteligencia artificial del producto:** Una consulta fixture de creatina de 300 g, HTTP 200, `providerCalls` 2
+- **Decisión humana:** No modificar secretos, no subir la cuota de 40 y no tomar conversaciones ajenas
+- **Resultado técnico:** Etiqueta `v1.0.3` en `4343bf3`. `develop` avanzó hasta ese commit
+- **Entregable:** https://nutriland-ai.vercel.app/cliente/asistente
+- **Archivos relacionados:** `auditoria-015-evidencias/0154-def001-hilo.png` y `0154-def002.json`
+- **Commit verificable:** `4343bf36a8cee8afb34070c12684dc10af7ee4e0`
+- **Evidencia:** EV-050
+- **Criterio de aceptación:** La etiqueta apunta al commit desplegado y las etiquetas anteriores no se mueven
+- **Estado:** Hecho el 2026-12-14
+- **Limitaciones:** La sesión personal, el panel administrativo y marketing siguen pendientes. No es una muestra académica ni una aprobación del 100 %

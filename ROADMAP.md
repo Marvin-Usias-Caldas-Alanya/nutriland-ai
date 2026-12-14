@@ -50,4 +50,4 @@ Propuesta: la recolección se hace con el instrumento oficial. No forma parte de
 
 - Primer commit, remoto y ejecución real de GitHub Actions.
 - Análisis SonarQube cuando existan los secretos. El análisis de `v1.0.0` sobre `0bf604d` aprobó el Quality Gate el 2026-11-30. El de `v1.0.1` sobre `825b56c` lo aprobó el 2026-12-03.
-- Despliegue en Vercel y Supabase, sin hacerlo durante la fase 01. Vercel sirve `v1.0.2` en el commit `3ad7c18`. `assistant` está en la versión 18. El Quality Gate de `main` está OK, con cobertura global 83.6 % y nueva 83.4 %. El modo de clientes autenticados permanece apagado y el límite horario sigue en 40.
+- Despliegue en Vercel y Supabase, sin hacerlo durante la fase 01. Vercel sirve `v1.0.3` en el commit `4343bf3`. `assistant` está en la versión 20. El Quality Gate de `main` está OK, con cobertura global 83.8 % y nueva 95.9 %. El modo de clientes autenticados permanece apagado y el límite horario sigue en 40.

@@ -1,0 +1,31 @@
+{
+  "startedAt": "2026-12-13T23:40:15.738Z",
+  "steps": {
+    "mandatory": {
+      "notice": [],
+      "queued": 1,
+      "assistantReplies": 2
+    },
+    "privacyBeforeClaim": {
+      "mandatoryCards": 1,
+      "messageVisibleBeforeClaim": false,
+      "articles": 0
+    },
+    "copilot": {
+      "suggestionLength": 340,
+      "copiedMatchesSuggestion": true,
+      "editedVisibleToCustomer": true,
+      "deliveryMs": 1399,
+      "websocketFramesBeforeSend": 2,
+      "websocketFramesAfterVisible": 4,
+      "websocketHosts": ["kcqnainnntrnmyoqvyna.supabase.co"]
+    },
+    "productionHumanSend": {
+      "falseError": true,
+      "blockNotice": false,
+      "draft": "Mensaje durante atencion humana 015.1."
+    }
+  },
+  "error": "locator.waitFor: Error: strict mode violation: getByText('Conversación resuelta') resolved to 2 elements:\n    1) <span class=\"mt-1 inline-flex rounded-full px-2 py-0.5 text-xs bg-muted text-muted-foreground\">Conversación resuelta</span> aka getByRole('button', { name: 'Busca creatina de 300 g y' }).first()\n    2) <span class=\"mt-1 inline-flex rounded-full px-2 py-0.5 text-xs bg-muted text-muted-foreground\">Conversación resuelta</span> aka getByRole('button', { name: 'Busca creatina de 300 g y' }).nth(1)\n\nCall log:\n  - waiting for getByText('Conversación resuelta') to be visible\n",
+  "finishedAt": "2026-12-13T23:40:55.799Z"
+}

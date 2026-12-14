@@ -1,0 +1,15 @@
+{
+  "conversationId": "1ffc933d-bce8-422a-9a9a-6955b6349b51",
+  "reusedExistingReply": false,
+  "catalogHttpStatus": 200,
+  "catalogProviderCalls": 2,
+  "catalogError": null,
+  "catalogNotice": true,
+  "catalogLeftoverDisponible": false,
+  "catalogContexts": [],
+  "catalogText": "Asistente · 09:02 p. m.\n\nEn el catálogo tenemos las siguientes creatinas de 300 g:\n\n1. CREATINE MONOHYDRATE – 300g (Gat Sport)\n- Precio efectivo: S/ 149 (Precio regular: S/ 169)\n- Existencia: No está confirmada.\n\n2. CREATINE MONOHYDRATE – 300g (Gaspari Nutrition)\n- Precio efectivo: S/ 139 (Precio regular: S/ 159)\n- Existencia: No está confirmada.\n\nCREATINE MONOHYDRATE – 300g\n\nS/ 149.00\n\nExistencia no registrada\n\nVer en el catálogo\nCREATINE MONOHYDRATE – 300g\n\nS/ 139.00\n\nExistencia no registrada\n\nVer en el catálogo",
+  "statusNotice": null,
+  "assistantPosts": 1,
+  "pendingCartCancelled": false,
+  "error": null
+}

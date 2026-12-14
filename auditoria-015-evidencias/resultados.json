@@ -1,0 +1,195 @@
+{
+  "startedAt": "2026-12-13T23:13:10.866Z",
+  "checks": [
+    {
+      "id": "home",
+      "status": "APROBADO",
+      "detail": "La portada pública cargó el encabezado."
+    },
+    {
+      "id": "home-images",
+      "status": "APROBADO",
+      "detail": "Imágenes rotas en portada: 0."
+    },
+    {
+      "id": "catalog-list",
+      "status": "APROBADO",
+      "detail": "Listado visible. Conteo en pantalla: 237 productos."
+    },
+    {
+      "id": "catalog-search",
+      "status": "APROBADO",
+      "detail": "Búsqueda proteína: 93 productos."
+    },
+    {
+      "id": "catalog-category",
+      "status": "APROBADO",
+      "detail": "El filtro de categoría cambió el listado."
+    },
+    {
+      "id": "catalog-brand",
+      "status": "APROBADO",
+      "detail": "El filtro de marca se aplicó junto con la categoría."
+    },
+    {
+      "id": "catalog-reset",
+      "status": "APROBADO",
+      "detail": "Filtros restablecidos: 237 productos."
+    },
+    {
+      "id": "catalog-sort",
+      "status": "APROBADO",
+      "detail": "El orden por menor precio respondió."
+    },
+    {
+      "id": "catalog-unpublished",
+      "status": "APROBADO",
+      "detail": "El borrador fixture no se mostró como producto público."
+    },
+    {
+      "id": "product-detail",
+      "status": "APROBADO",
+      "detail": "Detalle: precio visible=true, existencia desconocida=true, aviso no médico=true."
+    },
+    {
+      "id": "product-images",
+      "status": "APROBADO",
+      "detail": "Imágenes rotas en el detalle: 0."
+    },
+    {
+      "id": "cart-anonymous",
+      "status": "APROBADO",
+      "detail": "Carrito anónimo terminó en https://nutriland-ai.vercel.app/iniciar-sesion."
+    },
+    {
+      "id": "admin-anonymous",
+      "status": "APROBADO",
+      "detail": "Admin anónimo terminó en https://nutriland-ai.vercel.app/iniciar-sesion."
+    },
+    {
+      "id": "inbox-anonymous",
+      "status": "APROBADO",
+      "detail": "Bandeja anónima terminó en https://nutriland-ai.vercel.app/iniciar-sesion."
+    },
+    {
+      "id": "assistant-anonymous",
+      "status": "APROBADO",
+      "detail": "Asistente anónimo terminó en https://nutriland-ai.vercel.app/iniciar-sesion."
+    },
+    {
+      "id": "login-validation",
+      "status": "APROBADO",
+      "detail": "El ingreso vacío mostró validación."
+    },
+    {
+      "id": "login-wrong",
+      "status": "APROBADO",
+      "detail": "Credenciales incorrectas permanecieron en ingreso=true."
+    },
+    {
+      "id": "register-form",
+      "status": "PARCIAL",
+      "detail": "El formulario de registro abrió y validó en vacío. No se envió un alta real."
+    },
+    {
+      "id": "recovery-form",
+      "status": "PARCIAL",
+      "detail": "La pantalla de recuperación abrió. No se envió un correo."
+    },
+    {
+      "id": "update-password-form",
+      "status": "PARCIAL",
+      "detail": "La pantalla de nueva contraseña abrió. No se completó un enlace de correo."
+    },
+    {
+      "id": "mobile-home",
+      "status": "APROBADO",
+      "detail": "La portada móvil no desbordó el ancho."
+    },
+    {
+      "id": "customer-login",
+      "status": "APROBADO",
+      "detail": "El cliente fixture entró a /cliente."
+    },
+    {
+      "id": "session-persist",
+      "status": "APROBADO",
+      "detail": "Tras recargar, la sesión quedó en https://nutriland-ai.vercel.app/cliente."
+    },
+    {
+      "id": "customer-admin",
+      "status": "APROBADO",
+      "detail": "El cliente en /admin terminó en https://nutriland-ai.vercel.app/cliente."
+    },
+    {
+      "id": "customer-inbox",
+      "status": "APROBADO",
+      "detail": "El cliente en la bandeja terminó en https://nutriland-ai.vercel.app/cliente."
+    },
+    {
+      "id": "profile",
+      "status": "APROBADO",
+      "detail": "El perfil mostró el rol customer. No se capturó el correo."
+    },
+    {
+      "id": "cart-add",
+      "status": "APROBADO",
+      "detail": "Carrito con producto. Subtotal S/ 12.00. Total S/ 12.00."
+    },
+    {
+      "id": "cart-qty",
+      "status": "APROBADO",
+      "detail": "Cantidad modificada. Estado visible: AMIN.O. ENERGY + Electrolytes 355 ML BERRY DURST S/ 12.00 · 2 No hay una existencia registrada para confirmar este pedido. S/ 24.00 Aumentar Disminuir Quitar."
+    },
+    {
+      "id": "cart-unknown-stock",
+      "status": "APROBADO",
+      "detail": "Confirmar deshabilitado=true. Avisos de existencia=2. No se confirmó un pedido."
+    },
+    {
+      "id": "cart-remove",
+      "status": "APROBADO",
+      "detail": "El producto se quitó y el carrito quedó vacío."
+    },
+    {
+      "id": "orders-history",
+      "status": "APROBADO",
+      "detail": "Historial visible. Vacíos=0. Filas=2. No se creó un pedido nuevo."
+    },
+    {
+      "id": "gemini-protein",
+      "status": "PARCIAL",
+      "detail": "Respuesta de proteína visible. Precio=false. Existencia no confirmada=false."
+    },
+    {
+      "id": "gemini-cards",
+      "status": "PARCIAL",
+      "detail": "Tarjetas con enlace al catálogo: 0."
+    },
+    {
+      "id": "script",
+      "status": "FALLIDO",
+      "detail": "locator.click: Timeout 30000ms exceeded.\nCall log:\n  - waiting for getByRole('button', { name: 'Enviar' })\n    - locator resolved to <button disabled type=\"submit\" aria-label=\"Enviar\" class=\"inline-flex items-center justify-center gap-2 rounded-lg text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 w-10\">…</button>\n  - attempting click action\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n    - waiting 20ms\n    2 × waiting for element to be visible, enabled and stable\n      - element is not enabled\n    - retrying click action\n      - waiting 100ms\n    57 × waiting for element to be visible, enabled and stable\n       - element is not enabled\n     - retrying click action\n       - waiting 500ms\n"
+    }
+  ],
+  "consoleErrors": [
+    {
+      "label": "visitor",
+      "text": "Failed to load resource: the server responded with a status of 400 ()"
+    }
+  ],
+  "networkErrors": [
+    {
+      "label": "visitor",
+      "status": 400,
+      "url": "https://kcqnainnntrnmyoqvyna.supabase.co/auth/v1/token?grant_type=password"
+    }
+  ],
+  "gemini": [
+    {
+      "query": "proteina",
+      "reply": "Tú · 06:14 p. m.\n\nAuditoria fixture. Busco proteina. Dime un precio publicado y si la existencia esta confirmada."
+    }
+  ],
+  "finishedAt": "2026-12-13T23:14:33.437Z"
+}
