@@ -11,6 +11,7 @@ import {
   listMessages,
   listOwnConversations,
   openConversation,
+  recordCustomerMessage,
   requestHuman,
   sendCustomerMessage,
   type AssistantReply,
@@ -121,8 +122,17 @@ export function AssistantPage() {
       .map((message) => message.id);
     setBusy(true);
     setNotice("");
+    const outgoing = draft.trim();
     try {
-      const reply = await sendCustomerMessage(activeId, draft.trim());
+      if (humanAttention) {
+        await recordCustomerMessage(activeId, outgoing);
+        setDraft("");
+        setNotice(
+          "Esta conversación la atiende una persona. El asistente no responde hasta que el equipo la devuelva.",
+        );
+        return;
+      }
+      const reply = await sendCustomerMessage(activeId, outgoing);
       setDraft("");
       setPending(reply.pendingAction);
       if (reply.products.length > 0) {

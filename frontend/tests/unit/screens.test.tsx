@@ -74,6 +74,8 @@ const harness = vi.hoisted(() => {
     assistantDown: false,
     holdAssistant: false,
     assistantGate: null as Promise<void> | null,
+    humanActive: false,
+    invokeCount: 0,
   };
 
   function row(table: string) {
@@ -82,7 +84,12 @@ const harness = vi.hoisted(() => {
       name: table === "promotions" ? "Local 10" : "Creatina",
       title: "Política de tienda",
       slug: "creatina",
-      status: table === "payment_records" ? "pending" : "placed",
+      status:
+        table === "conversations" && mode.humanActive
+          ? "HUMAN_ACTIVE"
+          : table === "payment_records"
+            ? "pending"
+            : "placed",
       publication_status: "published",
       full_name: "Cliente de prueba",
       code: "instagram",
@@ -303,6 +310,7 @@ const harness = vi.hoisted(() => {
     },
     functions: {
       invoke: async () => {
+        mode.invokeCount += 1;
         if (mode.holdAssistant && mode.assistantGate) await mode.assistantGate;
         return {
           data: mode.assistantDown
@@ -370,6 +378,8 @@ beforeEach(() => {
   harness.mode.assistantDown = false;
   harness.mode.holdAssistant = false;
   harness.mode.assistantGate = null;
+  harness.mode.humanActive = false;
+  harness.mode.invokeCount = 0;
   if (!URL.createObjectURL) URL.createObjectURL = () => "blob:test";
   if (!URL.revokeObjectURL) URL.revokeObjectURL = () => undefined;
   Object.defineProperty(navigator, "clipboard", {
@@ -684,6 +694,25 @@ describe("pantallas", () => {
       await screen.findByText("El asistente no está disponible. Puedes solicitar atención humana."),
     ).toBeInTheDocument();
     failed.unmount();
+    harness.mode.assistantDown = false;
+
+    harness.mode.humanActive = true;
+    harness.mode.assistantDown = true;
+    harness.mode.invokeCount = 0;
+    const human = render(providers(<AssistantPage />));
+    await user.click(await screen.findByRole("button", { name: "Nueva conversación" }));
+    await user.type(screen.getByLabelText("Mensaje"), "Sigo con la atención humana");
+    await user.click(screen.getByRole("button", { name: "Enviar" }));
+    expect(
+      await screen.findByText(
+        "Esta conversación la atiende una persona. El asistente no responde hasta que el equipo la devuelva.",
+      ),
+    ).toBeInTheDocument();
+    expect(screen.queryByText("No se pudo enviar el mensaje.")).not.toBeInTheDocument();
+    expect(screen.getByLabelText("Mensaje")).toHaveValue("");
+    expect(harness.mode.invokeCount).toBe(0);
+    human.unmount();
+    harness.mode.humanActive = false;
     harness.mode.assistantDown = false;
 
     let releaseAssistant: (value?: void | PromiseLike<void>) => void = () => undefined;

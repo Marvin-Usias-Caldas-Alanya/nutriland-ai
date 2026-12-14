@@ -7,7 +7,7 @@ Este procedimiento transfiere permisos dentro de Nutriland AI. No transfiere la 
 1. La persona nueva se registra con su propio correo. El sistema le asigna `customer`.
 2. Con una conexión `postgres`, `supabase_admin` o `service_role`, se ejecuta `select private.grant_administrator('<uuid del perfil>');`.
 3. Esa persona define su propia contraseña y entra a `/admin`.
-4. Se añade su correo a `AI_ALLOWED_EMAILS` si debe usar Gemini. No se comparte la cuenta anterior.
+4. Si debe usar Gemini, se añade su correo a `AI_ADDITIONAL_ALLOWED_EMAILS`. `AI_ALLOWED_EMAILS` no se sobrescribe: su valor no se puede recuperar desde la CLI. No se comparte la cuenta anterior.
 5. Cuando el nuevo acceso esté comprobado, se revoca el rol anterior. El disparador `last_administrator` impide dejar el sistema sin ningún administrador activo.
 6. Productos, pedidos, conversaciones, pagos y auditoría permanecen. No se ejecuta `db reset`.
 

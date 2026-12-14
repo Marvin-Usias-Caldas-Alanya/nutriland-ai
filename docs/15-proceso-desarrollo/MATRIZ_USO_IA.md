@@ -211,3 +211,16 @@ No afirma que una herramienta haya desarrollado sola la aplicación. No hay porc
 - **Riesgo:** Abrir el modelo a cualquier cuenta o subir la cuota
 - **Limitación:** `AI_ACCESS_MODE` no se configuró en el proyecto remoto. El límite horario sigue en 40
 - **Evidencia:** EV-047
+
+## Publicación de v1.0.2
+
+- **Herramienta:** Navegador, Vercel y SonarQube Cloud
+- **Finalidad:** Comprobar el chatbot publicado y congelar la etiqueta
+- **Entrada:** Dominio público y cuentas fixture
+- **Procesamiento:** Consulta de proteínas, handoff y devolución a la IA
+- **Salida:** Etiqueta `v1.0.2`
+- **Intervención humana:** El investigador fusionó el Pull Request #4
+- **Verificación:** Actions 49173893562 y Quality Gate OK
+- **Riesgo:** Tomar la cobertura nueva como cobertura global
+- **Limitación:** La cobertura global es 83.6 %. La nueva es 83.4 %. El secreto de correos no se modificó
+- **Evidencia:** EV-049

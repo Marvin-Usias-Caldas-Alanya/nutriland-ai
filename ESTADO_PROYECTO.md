@@ -175,3 +175,17 @@ La causa del silencio en el navegador es el preflight. `assistant` versión 16 r
 `npm run check` terminó con código 0. Vitest en la corrida de cobertura: 15 archivos, 121 pruebas, 0 fallos. Sentencias 87.13 % (1740/1997), ramas 73.03 % (1211/1658), funciones 91.32 % (516/565), líneas 92.94 % (1607/1729). La corrida anterior de la corrección de filtros tenía 112 pruebas y líneas 93.10 % (1444/1551). El porcentaje de líneas baja porque el denominador creció con la interfaz; las líneas cubiertas suben de 1444 a 1607. No se excluyeron archivos ni se borraron pruebas.
 
 Playwright ejecutó `tests/e2e/home.spec.ts`: 7 aprobadas. `handoff.spec.ts` no se ejecutó. Una lectura local con la cuenta fixture abrió `/cliente/asistente` y `/equipo/bandeja` sin enviar mensajes, sin crear conversaciones y sin asumir la cola. Las capturas están en `docs/14-diseno-ux-ui/capturas-implementacion/v102-local/`. El recorrido de dos sesiones en producción no se hizo. No hubo llamada a Gemini ni cambio de secretos.
+
+## Cierre publicado de v1.0.2
+
+El Pull Request #4 se fusionó el 2026-12-13. El commit de `main` es `3ad7c18fda4d7e5b391d871c22928557e19f69c3`. Sus padres son `825b56c` y `939fcb6`. La etiqueta anotada `v1.0.2` apunta a ese commit. `v1.0.1` sigue en `825b56c` y `v1.0.0` en `0bf604d`.
+
+Vercel informó `Deployment has completed` sobre `3ad7c18`. https://nutriland-ai.vercel.app/ respondió HTTP 200 y el paquete público contiene «Hablar con una persona». El chatbot está en https://nutriland-ai.vercel.app/cliente/asistente y la bandeja en https://nutriland-ai.vercel.app/equipo/bandeja.
+
+`assistant` sigue en la versión 18, ACTIVE y con JWT. `OPTIONS` desde el origen de producción respondió 204. Un origen desconocido respondió 403.
+
+Hay una sola cuenta que no es fixture y tiene el rol `customer`. También tiene el rol `administrator`. No se modificó `AI_ALLOWED_EMAILS` porque el propietario no confirmó todavía esa incorporación. El límite horario sigue en 40.
+
+El 2026-12-13, con cuentas fixture, el dominio público mostró una respuesta de Gemini con precio del catálogo y existencia no confirmada. Dos `POST` a `assistant` respondieron 200 y no hubo fallo CORS. La solicitud humana apareció en la bandeja, el empleado respondió, el cliente recibió el mensaje y el conteo de respuestas del asistente no aumentó durante la atención humana. Al devolver el control, la conversación quedó en «Atención por IA». Las capturas están en `docs/14-diseno-ux-ui/capturas-implementacion/v102-produccion/`. No muestran correos.
+
+GitHub Actions [49173893562](https://github.com/Marvin-Usias-Caldas-Alanya/nutriland-ai/actions/runs/49173893562) terminó en éxito. El Quality Gate de `main` está OK. Cobertura global 83.6 % y cobertura nueva 83.4 %. Duplicación nueva 0.0 %.

@@ -162,6 +162,41 @@ describe("acceso de clientes autenticados", () => {
       clients: { user: external, service: external },
     });
     expect(opened.status).toBe(400);
+    const owner = database({ user: { id: "owner-1", email: "74020389@continental.edu.pe" } });
+    const additionalOnly = (name: string) =>
+      name === "AI_ADDITIONAL_ALLOWED_EMAILS" ? "74020389@continental.edu.pe" : undefined;
+    expect(
+      (
+        await handleAssistantRequest({
+          ...base,
+          env: additionalOnly,
+          bodyText: "{}",
+          clients: { user: owner, service: owner },
+        })
+      ).status,
+    ).toBe(400);
+    const classmate = database({ user: { id: "other-1", email: "otro@continental.edu.pe" } });
+    expect(
+      (
+        await handleAssistantRequest({
+          ...base,
+          env: additionalOnly,
+          bodyText: "{}",
+          clients: { user: classmate, service: classmate },
+        })
+      ).status,
+    ).toBe(403);
+    const listed = database({ user: { id: "listed-1", email: "ana@tienda.pe" } });
+    expect(
+      (
+        await handleAssistantRequest({
+          ...base,
+          env: (name: string) => (name === "AI_ALLOWED_EMAILS" ? "ana@tienda.pe" : undefined),
+          bodyText: "{}",
+          clients: { user: listed, service: listed },
+        })
+      ).status,
+    ).toBe(400);
     const blank = database({ user: { id: "user-1", email: " " } });
     expect(
       (

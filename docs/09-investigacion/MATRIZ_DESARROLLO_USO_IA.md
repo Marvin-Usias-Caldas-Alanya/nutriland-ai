@@ -785,3 +785,25 @@ Reconstrucción retrospectiva del 2026-11-30 a partir de commits, `ESTADO_PROYEC
 - **Criterio de aceptación:** La prueba local cubre el preflight y el error visible
 - **Estado:** Hecho en local el 2026-12-04, sin publicar
 - **Limitaciones:** No se recorrieron dos sesiones en producción
+
+## DES-038 — Publicación de v1.0.2
+
+- **Fase:** Publicación
+- **Actividad:** Verificar la fusión y etiquetar el commit desplegado
+- **Objetivo:** Cerrar el chatbot y el handoff en producción
+- **Entrada requerida:** Pull Request #4 fusionado
+- **Procedimiento realizado:** Se comprobó `3ad7c18`, Vercel, `assistant` 18, el dominio público con cuentas fixture y el Quality Gate
+- **Participación de ChatGPT:** No se archivó un prompt distinto del encargo
+- **Participación de Cursor:** Verificó la publicación y registró el resultado
+- **Participación del investigador:** Fusionó el Pull Request #4
+- **Tecnología utilizada:** GitHub, Vercel, Supabase y SonarQube Cloud
+- **Inteligencia artificial del producto:** Una consulta fixture recibió precio y existencia no confirmada
+- **Decisión humana:** No cambiar `AI_ALLOWED_EMAILS` ni el límite de 40 llamadas por hora
+- **Resultado técnico:** Etiqueta `v1.0.2` en `3ad7c18`
+- **Entregable:** https://nutriland-ai.vercel.app/cliente/asistente
+- **Archivos relacionados:** Capturas de `v102-produccion`
+- **Commit verificable:** `3ad7c18fda4d7e5b391d871c22928557e19f69c3`
+- **Evidencia:** EV-049
+- **Criterio de aceptación:** El navegador público completa Gemini y el handoff fixture
+- **Estado:** Hecho el 2026-12-13
+- **Limitaciones:** La cuenta real de cliente no se añadió a la lista porque faltó la confirmación explícita
